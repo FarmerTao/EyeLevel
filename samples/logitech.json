@@ -1,0 +1,1095 @@
+{
+  "product": "AgentShelf",
+  "version": "0.1.0",
+  "layer": "audit",
+  "audited_at": "2026-11-30T17:59:42.713311+00:00",
+  "input_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+  "normalized_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+  "probe_ua": false,
+  "disclaimer": "该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。",
+  "limitations": [
+    "该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。",
+    "没有执行无头浏览器，也没有运行页面里的 JavaScript。",
+    "分数只根据这次抓到并解析出的内容计算。",
+    "Shopify Catalog 是否开通，不能从店面 HTML 看出来。",
+    "sitemap 本次最多抓取 4 个文件，扫描到 1441 个 URL。",
+    "这次没有用 AI UA 重新请求页面。robots.txt 规则不等于 WAF 是否放行。"
+  ],
+  "elapsed_ms": 4149,
+  "platform": {
+    "name": "unknown",
+    "signals": [],
+    "endpoints": [
+      {
+        "name": "products.json",
+        "url": "https://www.logitech.com/products.json?limit=10",
+        "status": 200,
+        "error": null,
+        "sample": {
+          "count": 0
+        }
+      }
+    ],
+    "ucp": null
+  },
+  "scores": {
+    "overall": 89,
+    "formula": "总体分 = 各有效分类得分 × 权重 / 权重之和。不适用的检查不进入该分类分母；没有得分的分类不进入总体分。",
+    "weights": {
+      "access": 0.2,
+      "rendering": 0.15,
+      "structured_data": 0.3,
+      "consistency": 0.15,
+      "discovery": 0.1,
+      "content": 0.1
+    },
+    "categories": [
+      {
+        "id": "access",
+        "label": "可访问性",
+        "score": 100,
+        "weight": 0.2,
+        "heuristic": false,
+        "rubric": "按本次 HTTP 状态、耗时、meta robots、X-Robots-Tag，以及购物/问答相关 robots token 是否允许该路径计分。训练类 token 只做记录，不因为商家拒绝训练而扣分。未开启 UA 探测时，不把现场拦截算进这一项。",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "access.https",
+            "label": "最终 URL 使用 HTTPS",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+          },
+          {
+            "id": "access.status",
+            "label": "HTTP 状态",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: HTTP 200"
+          },
+          {
+            "id": "access.timing",
+            "label": "响应时间",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 445 ms"
+          },
+          {
+            "id": "access.challenge",
+            "label": "浏览器 UA 未被挑战页拦住",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有看到挑战页标记"
+          },
+          {
+            "id": "access.meta_robots",
+            "label": "meta robots",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: robots: index,follow"
+          },
+          {
+            "id": "access.x_robots",
+            "label": "X-Robots-Tag",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 X-Robots-Tag"
+          },
+          {
+            "id": "access.robots_shopping",
+            "label": "购物/问答相关 robots token",
+            "earned": 25.0,
+            "max_points": 25,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/robots.txt: 计分 token 10 个。被拒绝: 无。"
+          }
+        ]
+      },
+      {
+        "id": "rendering",
+        "label": "原始 HTML",
+        "score": 100,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "只看原始 HTML，不执行 JavaScript。价格或库存若只出现在 JSON-LD 或内嵌 JSON 里，会如实注明，不会被当成浏览器里已经看见。",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "rendering.title",
+            "label": "title",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech"
+          },
+          {
+            "id": "rendering.h1",
+            "label": "h1",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "rendering.visible_text",
+            "label": "可见文本长度",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 去掉 script/style 后约 7284 个字符。摘录：MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech SKIP TO MAIN CONTENT Cyber Monday: Up to 60% off Logitech G Business Education Outlet Support US,en Shop Shop by category"
+          },
+          {
+            "id": "rendering.price_visible",
+            "label": "原始 HTML 中的可见或 meta 价格",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本=75.99 $; 可见文本=99.99 $; 可见文本=250 $"
+          },
+          {
+            "id": "rendering.price_machine",
+            "label": "原始 HTML 中的机器可读价格",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 结构化数据或内嵌 JSON 价格: 75.99"
+          },
+          {
+            "id": "rendering.availability",
+            "label": "原始 HTML 中的库存信号",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本=in stock"
+          },
+          {
+            "id": "rendering.js_shell",
+            "label": "不是只有 JavaScript 壳",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本 7284 字符；结构化商品 1 个；内嵌商品 JSON 0 个"
+          }
+        ]
+      },
+      {
+        "id": "structured_data",
+        "label": "结构化数据",
+        "score": 86,
+        "weight": 0.3,
+        "heuristic": false,
+        "rubric": "对照 Google merchant listing 文档里的 required / recommended 属性，检查原始 HTML 中的 Product / ProductGroup。文档：https://developers.google.com/search/docs/appearance/structured-data/merchant-listing 。这不是 Google 的审核结果。",
+        "earned": 86.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "structured.product",
+            "label": "Product 或 ProductGroup",
+            "earned": 12.0,
+            "max_points": 12,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 1 个商品节点，语法: json-ld；类型: ['Product']"
+          },
+          {
+            "id": "structured.name",
+            "label": "name",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "structured.image",
+            "label": "image",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png"
+          },
+          {
+            "id": "structured.offers",
+            "label": "offers",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2 个 Offer，类型 ['AggregateOffer', 'Offer']"
+          },
+          {
+            "id": "structured.price",
+            "label": "offers.price",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 价格: 75.99"
+          },
+          {
+            "id": "structured.currency",
+            "label": "offers.priceCurrency",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 币种: USD"
+          },
+          {
+            "id": "structured.description",
+            "label": "description",
+            "earned": 0.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 description"
+          },
+          {
+            "id": "structured.brand",
+            "label": "brand",
+            "earned": 5.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Logitech"
+          },
+          {
+            "id": "structured.sku",
+            "label": "sku",
+            "earned": 4.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 910-007500"
+          },
+          {
+            "id": "structured.identifier",
+            "label": "gtin 或 mpn",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: gtin=无; mpn=910-007500"
+          },
+          {
+            "id": "structured.availability",
+            "label": "offers.availability",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2/2 个 Offer 有 availability；示例 https://schema.org/InStock"
+          },
+          {
+            "id": "structured.condition",
+            "label": "offers.itemCondition",
+            "earned": 2.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 商品 itemCondition=NewCondition；0/2 个 Offer 有该字段"
+          },
+          {
+            "id": "structured.shipping",
+            "label": "shippingDetails",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 shippingDetails"
+          },
+          {
+            "id": "structured.returns",
+            "label": "hasMerchantReturnPolicy",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 hasMerchantReturnPolicy"
+          },
+          {
+            "id": "structured.rating",
+            "label": "aggregateRating 或 review",
+            "earned": 2.0,
+            "max_points": 2,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 有评分或评论"
+          },
+          {
+            "id": "structured.attributes",
+            "label": "color / size / material",
+            "earned": 3.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: color=Black"
+          },
+          {
+            "id": "structured.variants",
+            "label": "变体",
+            "earned": 4.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 有 ProductGroup、hasVariant 或 model"
+          }
+        ]
+      },
+      {
+        "id": "consistency",
+        "label": "一致性",
+        "score": 90,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "只比较这次实际解析到的结构化价格、可见价格、Open Graph 和 Shopify .json。对不上就记差异；缺一边就记为无法比对，不编造一致。",
+        "earned": 90.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "consistency.price",
+            "label": "价格一致",
+            "earned": 40.0,
+            "max_points": 40,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 结构化价格 ['75.99']；可见/meta ['75.99', '99.99', '250']；Shopify JSON 无"
+          },
+          {
+            "id": "consistency.availability",
+            "label": "库存一致",
+            "earned": 30.0,
+            "max_points": 30,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 两边都有 ['in']"
+          },
+          {
+            "id": "consistency.title",
+            "label": "name 与 h1",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: name 与 h1 对齐：MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "consistency.og_title",
+            "label": "og:title",
+            "earned": 0.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech"
+          }
+        ]
+      },
+      {
+        "id": "discovery",
+        "label": "可发现性",
+        "score": 72,
+        "weight": 0.1,
+        "heuristic": false,
+        "rubric": "看 robots.txt、实际抓到的 sitemap 分片、canonical 和 hreflang。sitemap 没扫完时，不会把“未找到”说成“没有收录”。llms.txt 只做信息，不计分。",
+        "earned": 65.0,
+        "max_points": 90,
+        "checks": [
+          {
+            "id": "discovery.canonical",
+            "label": "canonical",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s"
+          },
+          {
+            "id": "discovery.hreflang",
+            "label": "语言",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 20 个 hreflang，示例 {'lang': 'es-ar', 'href': 'https://www.logitech.com/es-ar/shop/p/mx-master-3s'}"
+          },
+          {
+            "id": "discovery.robots_file",
+            "label": "robots.txt",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/robots.txt: HTTP 200，规则组已解析。Sitemap 指令 3 条。"
+          },
+          {
+            "id": "discovery.sitemap",
+            "label": "sitemap",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/sitemap.xml: https://www.logitech.com/sitemap.xml 是 urlset，读到 828 个 URL；https://www.logitech.com/sitemap_index.xml 是索引，含 104 个子地址；https://www.logitech.com/sitemap-image.xml → HTTP 404；https://www.logitech.com/fr-fr/sitemap.xml 是 urlset，读到 613 个 URL"
+          },
+          {
+            "id": "discovery.url_listed",
+            "label": "商品 URL 是否出现在已抓取的 sitemap 分片",
+            "earned": 0.0,
+            "max_points": 25,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 在已抓取的 sitemap 中找到 0/1。 未在已抓分片出现: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+          },
+          {
+            "id": "discovery.lastmod",
+            "label": "lastmod",
+            "earned": 0,
+            "max_points": 10,
+            "applicable": false,
+            "heuristic": false,
+            "evidence": "没有匹配项，不评价 lastmod"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "内容质量",
+        "score": 76,
+        "weight": 0.1,
+        "heuristic": true,
+        "rubric": "启发式。用标题长度、描述长度、规格、兼容信息和政策链接估计代理能不能对上购买意图。失败不等于页面不能被推荐。",
+        "earned": 65.0,
+        "max_points": 85,
+        "checks": [
+          {
+            "id": "content.title_length",
+            "label": "标题长度",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 用作判断的标题（30 字符）: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "content.title_specific",
+            "label": "标题不是占位词",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "content.description",
+            "label": "描述长度",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 156 字符。来源摘录: Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more"
+          },
+          {
+            "id": "content.specs",
+            "label": "规格表或规格标题",
+            "earned": 0.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 table / dl / 规格标题"
+          },
+          {
+            "id": "content.compatibility",
+            "label": "兼容信息",
+            "earned": 0,
+            "max_points": 15,
+            "applicable": false,
+            "heuristic": true,
+            "evidence": "页面文本里有机型或接口。不像配件页，这项不计分。"
+          },
+          {
+            "id": "content.faq",
+            "label": "FAQ",
+            "earned": 0.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 FAQ"
+          },
+          {
+            "id": "content.policy",
+            "label": "退货或配送政策链接",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/my-account/order-faqs#returns-and-cancellations"
+          }
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "consistency.og_title",
+      "severity": "medium",
+      "category": "consistency",
+      "title": "og:title 与商品名不一致",
+      "evidence": "og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech",
+      "why": "部分抓取会先读 Open Graph。它和页面商品名冲突时，引用标题会错。",
+      "fix": "og:title 使用商品名，不要只写站点口号。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "discovery.url_listed",
+      "severity": "medium",
+      "category": "discovery",
+      "title": "已抓取的 sitemap 分片里没有这个商品 URL",
+      "evidence": "在已抓取的 sitemap 中找到 0/1。 未在已抓分片出现: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "why": "这里只报告实际下载的分片。没有全量抓取时，不能说该 URL 一定不在 sitemap 中。",
+      "fix": "把商品最终 URL 放进 sitemap，并在下次审计时确认它出现在抓到的分片里。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.description",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "缺少 description",
+      "evidence": "没有 description",
+      "why": "描述帮助代理区分相近商品。",
+      "fix": "写一段真实的商品描述，不要只重复标题。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.returns",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "缺少 hasMerchantReturnPolicy",
+      "evidence": "没有 hasMerchantReturnPolicy",
+      "why": "退货条件是购物代理展示购买建议时常用的字段。",
+      "fix": "把退货天数、费用和方式写进 MerchantReturnPolicy，并链到真实政策页。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.shipping",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "缺少 shippingDetails",
+      "evidence": "没有 shippingDetails",
+      "why": "运费和到货时间会影响代理能不能把商品放进可购买的答案里。",
+      "fix": "按商家真实运费填写 OfferShippingDetails，不要留空对象充数。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "content.specs",
+      "severity": "low",
+      "category": "content",
+      "title": "没有明显的规格区",
+      "evidence": "没有 table / dl / 规格标题",
+      "why": "启发式：配件是否匹配，常常取决于接口、尺寸和兼容列表，而不是营销句。",
+      "fix": "用表格或定义列表写出规格，并给它一个 Specifications 或“规格”标题。",
+      "heuristic": true,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.condition",
+      "severity": "low",
+      "category": "structured_data",
+      "title": "itemCondition 写在商品上，没有写在每个 Offer 上",
+      "evidence": "商品 itemCondition=NewCondition；0/2 个 Offer 有该字段",
+      "why": "新品和翻新的价格不能混在同一个未说明的 Offer 里。",
+      "fix": "把页面上的真实成色写到每个 Offer 的 itemCondition，使用 schema.org 的成色枚举，不要猜。",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "content.faq",
+      "severity": "info",
+      "category": "content",
+      "title": "没有 FAQ",
+      "evidence": "没有 FAQ",
+      "why": "启发式：问答块能直接回答退货、兼容和包装问题。",
+      "fix": "增加真实 FAQ。如果用 FAQPage，问题和答案必须在页面上可见。",
+      "heuristic": true,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "llms",
+      "text": "/llms.txt 返回 200。开头：# Logitech United States\n\nDiscover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.\n\n## Product Catalog\n\n- [Product Catalog](https://www.logitech"
+    }
+  ],
+  "suggested_jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"MX Master 3S Bluetooth Edition\",\n  \"image\": [\n    \"https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\"\n  ],\n  \"description\": \"Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\",\n  \"sku\": \"REPLACE_WITH_REAL_SKU\",\n  \"gtin13\": \"REPLACE_WITH_REAL_GTIN\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Logitech\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\",\n    \"price\": \"75.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}",
+  "robots": {
+    "url": "https://www.logitech.com/robots.txt",
+    "status": 200,
+    "parseable": true,
+    "error": null,
+    "sitemaps": [
+      "https://www.logitech.com/sitemap.xml",
+      "https://www.logitech.com/sitemap_index.xml",
+      "https://www.logitech.com/sitemap-image.xml"
+    ],
+    "entries": [
+      {
+        "id": "gptbot",
+        "operator": "OpenAI",
+        "token": "GPTBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "oai-searchbot",
+        "operator": "OpenAI",
+        "token": "OAI-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "chatgpt-user",
+        "operator": "OpenAI",
+        "token": "ChatGPT-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "perplexitybot",
+        "operator": "Perplexity",
+        "token": "PerplexityBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "perplexity-user",
+        "operator": "Perplexity",
+        "token": "Perplexity-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "googlebot",
+        "operator": "Google",
+        "token": "Googlebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "storebot-google",
+        "operator": "Google",
+        "token": "Storebot-Google",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "google-extended",
+        "operator": "Google",
+        "token": "Google-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/google-extended",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claudebot",
+        "operator": "Anthropic",
+        "token": "ClaudeBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claude-searchbot",
+        "operator": "Anthropic",
+        "token": "Claude-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claude-user",
+        "operator": "Anthropic",
+        "token": "Claude-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "bingbot",
+        "operator": "Microsoft",
+        "token": "Bingbot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "applebot",
+        "operator": "Apple",
+        "token": "Applebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "applebot-extended",
+        "operator": "Apple",
+        "token": "Applebot-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "ccbot",
+        "operator": "Common Crawl",
+        "token": "CCBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "amazonbot",
+        "operator": "Amazon",
+        "token": "Amazonbot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "meta-externalagent",
+        "operator": "Meta",
+        "token": "Meta-ExternalAgent",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      }
+    ]
+  },
+  "discovery": {
+    "sitemaps_fetched": [
+      "https://www.logitech.com/sitemap.xml 是 urlset，读到 828 个 URL",
+      "https://www.logitech.com/sitemap_index.xml 是索引，含 104 个子地址",
+      "https://www.logitech.com/sitemap-image.xml → HTTP 404",
+      "https://www.logitech.com/fr-fr/sitemap.xml 是 urlset，读到 613 个 URL"
+    ],
+    "urls_scanned": 1441,
+    "truncated": false,
+    "sitemap_found": true,
+    "matches": [],
+    "llms_txt": {
+      "url": "https://www.logitech.com/llms.txt",
+      "status": 200,
+      "excerpt": "# Logitech United States\n\nDiscover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.\n\n## Product Catalog\n\n- [Product Catalog](https://www.logitech",
+      "error": null
+    }
+  },
+  "probe": null,
+  "pages": [
+    {
+      "requested_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+      "final_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "status": 200,
+      "elapsed_ms": 445,
+      "content_type": "text/html",
+      "redirects": [
+        "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+      ],
+      "challenge": false,
+      "readable": true,
+      "is_product": true,
+      "truncated": false,
+      "error": null,
+      "title": "MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech",
+      "h1": "MX Master 3S Bluetooth Edition",
+      "canonical": "https://www.logitech.com/en-us/shop/p/mx-master-3s",
+      "visible_text_len": 7284,
+      "syntaxes": [
+        "json-ld"
+      ],
+      "product_names": [
+        "MX Master 3S Bluetooth Edition"
+      ],
+      "shopify_prices": [],
+      "shopify_json_status": null
+    }
+  ],
+  "fetches": [
+    {
+      "url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+      "final_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "status": 200,
+      "elapsed_ms": 445,
+      "label": "browser",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.logitech.com/robots.txt",
+      "final_url": "https://www.logitech.com/robots.txt",
+      "status": 200,
+      "elapsed_ms": 110,
+      "label": "robots.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/products.json?limit=10",
+      "final_url": "https://www.logitech.com/en-us/products.json.html?limit=10",
+      "status": 200,
+      "elapsed_ms": 701,
+      "label": "products.json",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/llms.txt",
+      "final_url": "https://www.logitech.com/llms.txt",
+      "status": 200,
+      "elapsed_ms": 348,
+      "label": "llms.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/plain; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/.well-known/ucp",
+      "final_url": "https://www.logitech.com/en-us/.well-known/ucp.html",
+      "status": 502,
+      "elapsed_ms": 787,
+      "label": "ucp",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap.xml",
+      "final_url": "https://www.logitech.com/sitemap.xml",
+      "status": 200,
+      "elapsed_ms": 263,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap_index.xml",
+      "final_url": "https://www.logitech.com/sitemap_index.xml",
+      "status": 200,
+      "elapsed_ms": 341,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap-image.xml",
+      "final_url": "https://www.logitech.com/sitemap-image.xml",
+      "status": 404,
+      "elapsed_ms": 381,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/fr-fr/sitemap.xml",
+      "final_url": "https://www.logitech.com/fr-fr/sitemap.xml",
+      "status": 200,
+      "elapsed_ms": 537,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    }
+  ],
+  "page_count": 1,
+  "product_page_count": 1,
+  "markdown": "# AgentShelf 审计报告\n\n> 该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。\n\n- 输入 URL：https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html\n- 审计时间：2026-11-30T17:59:42.713311+00:00\n- 平台：unknown\n- 抓取页面：1，其中商品页 1\n- UA 探测：未执行\n- 优先级分数：**89** / 100\n\n总体分 = 各有效分类得分 × 权重 / 权重之和。不适用的检查不进入该分类分母；没有得分的分类不进入总体分。\n\n## 分项\n\n| 分类 | 分数 | 权重 | 说明 |\n| --- | --- | --- | --- |\n| 可访问性 | 100 | 0.2 | 按抓取结果 |\n\n**可访问性的计分办法。** 按本次 HTTP 状态、耗时、meta robots、X-Robots-Tag，以及购物/问答相关 robots token 是否允许该路径计分。训练类 token 只做记录，不因为商家拒绝训练而扣分。未开启 UA 探测时，不把现场拦截算进这一项。\n\n- `access.https` 最终 URL 使用 HTTPS：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- `access.status` HTTP 状态：20.0/20\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: HTTP 200\n- `access.timing` 响应时间：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 445 ms\n- `access.challenge` 浏览器 UA 未被挑战页拦住：15.0/15\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有看到挑战页标记\n- `access.meta_robots` meta robots：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: robots: index,follow\n- `access.x_robots` X-Robots-Tag：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 X-Robots-Tag\n- `access.robots_shopping` 购物/问答相关 robots token：25.0/25\n  - 证据：https://www.logitech.com/robots.txt: 计分 token 10 个。被拒绝: 无。\n\n| 原始 HTML | 100 | 0.15 | 按抓取结果 |\n\n**原始 HTML的计分办法。** 只看原始 HTML，不执行 JavaScript。价格或库存若只出现在 JSON-LD 或内嵌 JSON 里，会如实注明，不会被当成浏览器里已经看见。\n\n- `rendering.title` title：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n- `rendering.h1` h1：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `rendering.visible_text` 可见文本长度：15.0/15\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 去掉 script/style 后约 7284 个字符。摘录：MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech SKIP TO MAIN CONTENT Cyber Monday: Up to 60% off Logitech G Business Education Outlet Support US,en Shop Shop by category\n- `rendering.price_visible` 原始 HTML 中的可见或 meta 价格：15.0/15\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本=75.99 $; 可见文本=99.99 $; 可见文本=250 $\n- `rendering.price_machine` 原始 HTML 中的机器可读价格：15.0/15\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 结构化数据或内嵌 JSON 价格: 75.99\n- `rendering.availability` 原始 HTML 中的库存信号：15.0/15\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本=in stock\n- `rendering.js_shell` 不是只有 JavaScript 壳：20.0/20\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 可见文本 7284 字符；结构化商品 1 个；内嵌商品 JSON 0 个\n\n| 结构化数据 | 86 | 0.3 | 按抓取结果 |\n\n**结构化数据的计分办法。** 对照 Google merchant listing 文档里的 required / recommended 属性，检查原始 HTML 中的 Product / ProductGroup。文档：https://developers.google.com/search/docs/appearance/structured-data/merchant-listing 。这不是 Google 的审核结果。\n\n- `structured.product` Product 或 ProductGroup：12.0/12\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 1 个商品节点，语法: json-ld；类型: ['Product']\n- `structured.name` name：8.0/8\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `structured.image` image：8.0/8\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\n- `structured.offers` offers：8.0/8\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2 个 Offer，类型 ['AggregateOffer', 'Offer']\n- `structured.price` offers.price：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 价格: 75.99\n- `structured.currency` offers.priceCurrency：8.0/8\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 币种: USD\n- `structured.description` description：0.0/5\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 description\n- `structured.brand` brand：5.0/5\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Logitech\n- `structured.sku` sku：4.0/4\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 910-007500\n- `structured.identifier` gtin 或 mpn：6.0/6\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: gtin=无; mpn=910-007500\n- `structured.availability` offers.availability：6.0/6\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2/2 个 Offer 有 availability；示例 https://schema.org/InStock\n- `structured.condition` offers.itemCondition：2.0/3\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 商品 itemCondition=NewCondition；0/2 个 Offer 有该字段\n- `structured.shipping` shippingDetails：0.0/4\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 shippingDetails\n- `structured.returns` hasMerchantReturnPolicy：0.0/4\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 hasMerchantReturnPolicy\n- `structured.rating` aggregateRating 或 review：2.0/2\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 有评分或评论\n- `structured.attributes` color / size / material：3.0/3\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: color=Black\n- `structured.variants` 变体：4.0/4\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 有 ProductGroup、hasVariant 或 model\n\n| 一致性 | 90 | 0.15 | 按抓取结果 |\n\n**一致性的计分办法。** 只比较这次实际解析到的结构化价格、可见价格、Open Graph 和 Shopify .json。对不上就记差异；缺一边就记为无法比对，不编造一致。\n\n- `consistency.price` 价格一致：40.0/40\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 结构化价格 ['75.99']；可见/meta ['75.99', '99.99', '250']；Shopify JSON 无\n- `consistency.availability` 库存一致：30.0/30\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 两边都有 ['in']\n- `consistency.title` name 与 h1：20.0/20\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: name 与 h1 对齐：MX Master 3S Bluetooth Edition\n- `consistency.og_title` og:title：0.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n\n| 可发现性 | 72 | 0.1 | 按抓取结果 |\n\n**可发现性的计分办法。** 看 robots.txt、实际抓到的 sitemap 分片、canonical 和 hreflang。sitemap 没扫完时，不会把“未找到”说成“没有收录”。llms.txt 只做信息，不计分。\n\n- `discovery.canonical` canonical：20.0/20\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s\n- `discovery.hreflang` 语言：10.0/10\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 20 个 hreflang，示例 {'lang': 'es-ar', 'href': 'https://www.logitech.com/es-ar/shop/p/mx-master-3s'}\n- `discovery.robots_file` robots.txt：15.0/15\n  - 证据：https://www.logitech.com/robots.txt: HTTP 200，规则组已解析。Sitemap 指令 3 条。\n- `discovery.sitemap` sitemap：20.0/20\n  - 证据：https://www.logitech.com/sitemap.xml: https://www.logitech.com/sitemap.xml 是 urlset，读到 828 个 URL；https://www.logitech.com/sitemap_index.xml 是索引，含 104 个子地址；https://www.logitech.com/sitemap-image.xml → HTTP 404；https://www.logitech.com/fr-fr/sitemap.xml 是 urlset，读到 613 个 URL\n- `discovery.url_listed` 商品 URL 是否出现在已抓取的 sitemap 分片：0.0/25\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 在已抓取的 sitemap 中找到 0/1。 未在已抓分片出现: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- `discovery.lastmod` lastmod：不适用\n  - 证据：没有匹配项，不评价 lastmod\n\n| 内容质量 | 76 | 0.1 | 启发式 |\n\n**内容质量的计分办法。** 启发式。用标题长度、描述长度、规格、兼容信息和政策链接估计代理能不能对上购买意图。失败不等于页面不能被推荐。\n\n- `content.title_length` 标题长度：20.0/20，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 用作判断的标题（30 字符）: MX Master 3S Bluetooth Edition\n- `content.title_specific` 标题不是占位词：15.0/15，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `content.description` 描述长度：20.0/20，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 156 字符。来源摘录: Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\n- `content.specs` 规格表或规格标题：0.0/15，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 table / dl / 规格标题\n- `content.compatibility` 兼容信息：不适用，启发式\n  - 证据：页面文本里有机型或接口。不像配件页，这项不计分。\n- `content.faq` FAQ：0.0/5，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 没有 FAQ\n- `content.policy` 退货或配送政策链接：10.0/10，启发式\n  - 证据：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/my-account/order-faqs#returns-and-cancellations\n\n## 问题\n\n### [medium] og:title 与商品名不一致\n\n- 分类：`consistency`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n- 为什么和代理有关：部分抓取会先读 Open Graph。它和页面商品名冲突时，引用标题会错。\n- 修复：og:title 使用商品名，不要只写站点口号。\n\n### [medium] 已抓取的 sitemap 分片里没有这个商品 URL\n\n- 分类：`discovery`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：在已抓取的 sitemap 中找到 0/1。 未在已抓分片出现: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 为什么和代理有关：这里只报告实际下载的分片。没有全量抓取时，不能说该 URL 一定不在 sitemap 中。\n- 修复：把商品最终 URL 放进 sitemap，并在下次审计时确认它出现在抓到的分片里。\n\n### [medium] 缺少 description\n\n- 分类：`structured_data`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：没有 description\n- 为什么和代理有关：描述帮助代理区分相近商品。\n- 修复：写一段真实的商品描述，不要只重复标题。\n\n### [medium] 缺少 hasMerchantReturnPolicy\n\n- 分类：`structured_data`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：没有 hasMerchantReturnPolicy\n- 为什么和代理有关：退货条件是购物代理展示购买建议时常用的字段。\n- 修复：把退货天数、费用和方式写进 MerchantReturnPolicy，并链到真实政策页。\n\n### [medium] 缺少 shippingDetails\n\n- 分类：`structured_data`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：没有 shippingDetails\n- 为什么和代理有关：运费和到货时间会影响代理能不能把商品放进可购买的答案里。\n- 修复：按商家真实运费填写 OfferShippingDetails，不要留空对象充数。\n\n### [low] 没有明显的规格区\n\n- 分类：`content`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：启发式\n- 证据：没有 table / dl / 规格标题\n- 为什么和代理有关：启发式：配件是否匹配，常常取决于接口、尺寸和兼容列表，而不是营销句。\n- 修复：用表格或定义列表写出规格，并给它一个 Specifications 或“规格”标题。\n\n### [low] itemCondition 写在商品上，没有写在每个 Offer 上\n\n- 分类：`structured_data`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：按抓取结果\n- 证据：商品 itemCondition=NewCondition；0/2 个 Offer 有该字段\n- 为什么和代理有关：新品和翻新的价格不能混在同一个未说明的 Offer 里。\n- 修复：把页面上的真实成色写到每个 Offer 的 itemCondition，使用 schema.org 的成色枚举，不要猜。\n\n### [info] 没有 FAQ\n\n- 分类：`content`\n- 页面：https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- 性质：启发式\n- 证据：没有 FAQ\n- 为什么和代理有关：启发式：问答块能直接回答退货、兼容和包装问题。\n- 修复：增加真实 FAQ。如果用 FAQPage，问题和答案必须在页面上可见。\n\n## JSON-LD 骨架\n\n下面只填了这次抓到的值。`REPLACE_WITH_*` 不是真实数据，不能原样上线。价格和库存若已填入，也请再对一次后台。\n\n```json\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"MX Master 3S Bluetooth Edition\",\n  \"image\": [\n    \"https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\"\n  ],\n  \"description\": \"Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\",\n  \"sku\": \"REPLACE_WITH_REAL_SKU\",\n  \"gtin13\": \"REPLACE_WITH_REAL_GTIN\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Logitech\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\",\n    \"price\": \"75.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}\n```\n\n## robots.txt\n\n文件：https://www.logitech.com/robots.txt ，HTTP 200 ，可解析：True\n\n| token | 运营商 | 用途 | 计入分数 | 已核实 | 结果 |\n| --- | --- | --- | --- | --- | --- |\n| `GPTBot` | OpenAI | training | 否 | 是 | 允许 |\n| `OAI-SearchBot` | OpenAI | search_index | 是 | 是 | 允许 |\n| `ChatGPT-User` | OpenAI | user_triggered_fetch | 是 | 是 | 允许 |\n| `PerplexityBot` | Perplexity | search_index | 是 | 是 | 允许 |\n| `Perplexity-User` | Perplexity | user_triggered_fetch | 是 | 是 | 允许 |\n| `Googlebot` | Google | search_index | 是 | 是 | 允许 |\n| `Storebot-Google` | Google | search_index | 是 | 是 | 允许 |\n| `Google-Extended` | Google | training | 否 | 是 | 允许 |\n| `ClaudeBot` | Anthropic | training | 否 | 否 | 允许 |\n| `Claude-SearchBot` | Anthropic | search_index | 是 | 否 | 允许 |\n| `Claude-User` | Anthropic | user_triggered_fetch | 是 | 否 | 允许 |\n| `Bingbot` | Microsoft | search_index | 是 | 否 | 允许 |\n| `Applebot` | Apple | search_index | 是 | 否 | 允许 |\n| `Applebot-Extended` | Apple | training | 否 | 否 | 允许 |\n| `CCBot` | Common Crawl | training | 否 | 否 | 允许 |\n| `Amazonbot` | Amazon | training | 否 | 否 | 允许 |\n| `Meta-ExternalAgent` | Meta | training | 否 | 否 | 允许 |\n\n## 发现\n\n- sitemap：https://www.logitech.com/sitemap.xml 是 urlset，读到 828 个 URL；https://www.logitech.com/sitemap_index.xml 是索引，含 104 个子地址；https://www.logitech.com/sitemap-image.xml → HTTP 404；https://www.logitech.com/fr-fr/sitemap.xml 是 urlset，读到 613 个 URL\n- 扫描 URL 数：1441，截断：False\n- llms.txt：HTTP 200 # Logitech United States\n\nDiscover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.\n\n## Product Catalog\n\n- [Product Catalog](https://www.logitech\n\n## 平台\n\n- 判断：unknown。信号：无\n- `products.json` HTTP 200 https://www.logitech.com/products.json?limit=10\n  - 抽样：{'count': 0}\n\n## 页面\n\n- https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560 HTTP 200 ，445 ms ，商品页=True ，可读=True ，标题=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n\n## 备注\n\n- /llms.txt 返回 200。开头：# Logitech United States\n\nDiscover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.\n\n## Product Catalog\n\n- [Product Catalog](https://www.logitech\n\n## 局限\n\n- 该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。\n- 没有执行无头浏览器，也没有运行页面里的 JavaScript。\n- 分数只根据这次抓到并解析出的内容计算。\n- Shopify Catalog 是否开通，不能从店面 HTML 看出来。\n- sitemap 本次最多抓取 4 个文件，扫描到 1441 个 URL。\n- 这次没有用 AI UA 重新请求页面。robots.txt 规则不等于 WAF 是否放行。\n\n## 抓取记录\n\n- `browser` https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html → HTTP 200 ，445 ms\n- `robots.txt` https://www.logitech.com/robots.txt → HTTP 200 ，110 ms\n- `products.json` https://www.logitech.com/products.json?limit=10 → HTTP 200 ，701 ms\n- `llms.txt` https://www.logitech.com/llms.txt → HTTP 200 ，348 ms\n- `ucp` https://www.logitech.com/.well-known/ucp → HTTP 502 ，787 ms\n- `sitemap` https://www.logitech.com/sitemap.xml → HTTP 200 ，263 ms\n- `sitemap` https://www.logitech.com/sitemap_index.xml → HTTP 200 ，341 ms\n- `sitemap` https://www.logitech.com/sitemap-image.xml → HTTP 404 ，381 ms\n- `sitemap` https://www.logitech.com/fr-fr/sitemap.xml → HTTP 200 ，537 ms\n"
+}
