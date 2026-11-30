@@ -119,7 +119,8 @@ def render_markdown(report: dict) -> str:
     for match in discovery.get("matches") or []:
         lines.append(f"- 命中 {match.get('url')} ，lastmod={match.get('lastmod') or '无'} ，来源 {match.get('sitemap')}")
     llms = discovery.get("llms_txt") or {}
-    lines.append(f"- llms.txt：HTTP {llms.get('status')} {llms.get('excerpt') or llms.get('error') or ''}")
+    llms_text = " ".join(str(llms.get("excerpt") or llms.get("error") or "").split())
+    lines.append(f"- llms.txt：HTTP {llms.get('status')} {llms_text}".rstrip())
     lines.append("")
 
     platform = report.get("platform") or {}
@@ -143,7 +144,7 @@ def render_markdown(report: dict) -> str:
     lines.append("")
     lines.extend(["## 备注", ""])
     for note in report.get("notes") or []:
-        lines.append(f"- {note.get('text')}")
+        lines.append(f"- {' '.join(str(note.get('text') or '').split())}")
     lines.append("")
     lines.extend(["## 局限", ""])
     for item in report.get("limitations") or []:

@@ -272,7 +272,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
     llms = grab(origin + "/llms.txt", BROWSER_UA, "llms.txt")
     llms_excerpt = ""
     if llms.status == 200 and llms.text and "html" not in (llms.content_type or "").lower():
-        llms_excerpt = llms.text.strip()[:240]
+        llms_excerpt = " ".join(llms.text.split())[:240]
         notes.append({"kind": "llms", "text": f"/llms.txt 返回 200。开头：{llms_excerpt}"})
     else:
         notes.append({"kind": "llms", "text": f"/llms.txt 返回 {llms.status or llms.error}。这只是信息，不计分，也不代表站点是否对代理友好。"})

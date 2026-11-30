@@ -273,13 +273,7 @@
 
 - sitemap：https://www.logitech.com/sitemap.xml 是 urlset，读到 828 个 URL；https://www.logitech.com/sitemap_index.xml 是索引，含 104 个子地址；https://www.logitech.com/sitemap-image.xml → HTTP 404；https://www.logitech.com/fr-fr/sitemap.xml 是 urlset，读到 613 个 URL
 - 扫描 URL 数：1441，截断：False
-- llms.txt：HTTP 200 # Logitech United States
-
-Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.
-
-## Product Catalog
-
-- [Product Catalog](https://www.logitech
+- llms.txt：HTTP 200 # Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech
 
 ## 平台
 
@@ -293,13 +287,7 @@ Discover the innovative world of Logitech United States and shop workspace produ
 
 ## 备注
 
-- /llms.txt 返回 200。开头：# Logitech United States
-
-Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more.
-
-## Product Catalog
-
-- [Product Catalog](https://www.logitech
+- /llms.txt 返回 200。开头：# Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech
 
 ## 局限
 
