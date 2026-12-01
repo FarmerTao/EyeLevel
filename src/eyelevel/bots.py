@@ -8,7 +8,8 @@ from pathlib import Path
 
 PURPOSES = {"training", "search_index", "user_triggered_fetch"}
 SOURCE_KINDS = {"official_docs", "operator_help_center", "operator_ip_list", "third_party"}
-VERIFIED_OPERATORS = {"OpenAI", "Perplexity", "Google"}
+VERIFIED_OPERATORS = {"OpenAI", "Perplexity", "Google", "Microsoft", "Amazon", "Anthropic"}
+VERIFIED_SOURCES = {"official_docs", "operator_help_center"}
 REQUIRED = {
     "id",
     "operator",
@@ -72,8 +73,8 @@ def validate_catalog(data: dict) -> list[str]:
         if bot["verified"]:
             if bot["operator"] not in VERIFIED_OPERATORS:
                 errors.append(f"{label} verified 但运营商不在已核对名单")
-            if bot["source_kind"] != "official_docs" or not bot.get("docs_url"):
-                errors.append(f"{label} verified 但没有官方文档")
+            if bot["source_kind"] not in VERIFIED_SOURCES or not bot.get("docs_url"):
+                errors.append(f"{label} verified 但没有运营商文档")
         if bot["http_probe"] and not bot.get("example_ua"):
             errors.append(f"{label} 需要探测却没有 example_ua")
         if bot["example_ua_official"] and not bot["verified"]:

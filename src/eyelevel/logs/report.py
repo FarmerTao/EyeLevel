@@ -6,7 +6,7 @@ from __future__ import annotations
 def render_log_markdown(report: dict) -> str:
     summary = report.get("summary") or {}
     lines = [
-        "# AgentShelf 访问日志核对",
+        "# EyeLevel 访问日志核对",
         "",
         f"> {report.get('disclaimer')}",
         "",

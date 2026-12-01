@@ -1,0 +1,1845 @@
+{
+  "product": "EyeLevel",
+  "version": "0.1.0",
+  "layer": "audit",
+  "audited_at": "2026-12-01T03:05:10.150573+00:00",
+  "input_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+  "normalized_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+  "probe_ua": false,
+  "disclaimer": "该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。",
+  "limitations": [
+    "该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。",
+    "没有执行无头浏览器，也没有运行页面里的 JavaScript。",
+    "分数只根据这次抓到并解析出的内容计算。",
+    "Shopify Catalog 是否开通，不能从店面 HTML 看出来。",
+    "厂商小节只引用已核对的官方文档。Feed 文件和结账 API 没有在这次商品页审计里调用。",
+    "sitemap 本次最多抓取 4 个文件，扫描到 0 个 URL。",
+    "这次没有用 AI UA 重新请求页面。robots.txt 规则不等于 WAF 是否放行。"
+  ],
+  "elapsed_ms": 446,
+  "platform": {
+    "name": "shopify",
+    "signals": [
+      "shopify"
+    ],
+    "endpoints": [
+      {
+        "name": "products.json",
+        "url": "https://www.nativeunion.com/products.json?limit=10",
+        "status": 403,
+        "error": null,
+        "sample": {
+          "count": 0
+        }
+      }
+    ],
+    "ucp": null
+  },
+  "scores": {
+    "overall": 84,
+    "formula": "总体分 = 各有效分类得分 × 权重 / 权重之和。不适用的检查不进入该分类分母；没有得分的分类不进入总体分。",
+    "weights": {
+      "access": 0.2,
+      "rendering": 0.15,
+      "structured_data": 0.3,
+      "consistency": 0.15,
+      "discovery": 0.1,
+      "content": 0.1
+    },
+    "categories": [
+      {
+        "id": "access",
+        "label": "可访问性",
+        "score": 75,
+        "weight": 0.2,
+        "heuristic": false,
+        "rubric": "按本次 HTTP 状态、耗时、meta robots、X-Robots-Tag，以及购物/问答相关 robots token 是否允许该路径计分。训练类 token 只做记录，不因为商家拒绝训练而扣分。未开启 UA 探测时，不把现场拦截算进这一项。",
+        "earned": 75.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "access.https",
+            "label": "最终 URL 使用 HTTPS",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/products/reclassic-case-for-iphone"
+          },
+          {
+            "id": "access.status",
+            "label": "HTTP 状态",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: HTTP 200"
+          },
+          {
+            "id": "access.timing",
+            "label": "响应时间",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 重放的 HTML，没有实测耗时"
+          },
+          {
+            "id": "access.challenge",
+            "label": "浏览器 UA 未被挑战页拦住",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有看到挑战页标记"
+          },
+          {
+            "id": "access.meta_robots",
+            "label": "meta robots",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 meta robots"
+          },
+          {
+            "id": "access.x_robots",
+            "label": "X-Robots-Tag",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 X-Robots-Tag"
+          },
+          {
+            "id": "access.robots_shopping",
+            "label": "购物/问答相关 robots token",
+            "earned": 0.0,
+            "max_points": 25,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/robots.txt: 正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "rendering",
+        "label": "原始 HTML",
+        "score": 100,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "只看原始 HTML，不执行 JavaScript。价格或库存若只出现在 JSON-LD 或内嵌 JSON 里，会如实注明，不会被当成浏览器里已经看见。",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "rendering.title",
+            "label": "title",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone"
+          },
+          {
+            "id": "rendering.h1",
+            "label": "h1",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone"
+          },
+          {
+            "id": "rendering.visible_text",
+            "label": "可见文本长度",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 去掉 script/style 后约 16049 个字符。摘录：(Re)Classic Case for iPhone Skip to content Previous Cyber Monday: up to 30% off on selected lines. Ends tonight Learn more Free Gift on All Orders Over $150 Shop Now Free Worldwid"
+          },
+          {
+            "id": "rendering.price_visible",
+            "label": "原始 HTML 中的可见或 meta 价格",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: meta product:price:amount=59.99 USD; class*=price=59.99 $; 可见文本=150 $; 可见文本=69 $; 可见文本=59.99 $"
+          },
+          {
+            "id": "rendering.price_machine",
+            "label": "原始 HTML 中的机器可读价格",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 结构化数据或内嵌 JSON 价格: 59.99"
+          },
+          {
+            "id": "rendering.availability",
+            "label": "原始 HTML 中的库存信号",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 可见文本=add to cart"
+          },
+          {
+            "id": "rendering.js_shell",
+            "label": "不是只有 JavaScript 壳",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 可见文本 16049 字符；结构化商品 2 个；内嵌商品 JSON 0 个"
+          }
+        ]
+      },
+      {
+        "id": "structured_data",
+        "label": "结构化数据",
+        "score": 84,
+        "weight": 0.3,
+        "heuristic": false,
+        "rubric": "对照 Google merchant listing 文档里的 required / recommended 属性，检查原始 HTML 中的 Product / ProductGroup。文档：https://developers.google.com/search/docs/appearance/structured-data/merchant-listing 。这不是 Google 的审核结果。",
+        "earned": 84.4,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "structured.product",
+            "label": "Product 或 ProductGroup",
+            "earned": 12.0,
+            "max_points": 12,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 2 个商品节点，语法: json-ld；类型: ['Product']"
+          },
+          {
+            "id": "structured.name",
+            "label": "name",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone"
+          },
+          {
+            "id": "structured.image",
+            "label": "image",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/cdn/shop/files/Air_Tan_Overlap_WithPhone.png?v=1767599526&width=1024"
+          },
+          {
+            "id": "structured.offers",
+            "label": "offers",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 73 个 Offer，类型 ['Offer']"
+          },
+          {
+            "id": "structured.price",
+            "label": "offers.price",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 价格: 59.99"
+          },
+          {
+            "id": "structured.currency",
+            "label": "offers.priceCurrency",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 币种: USD"
+          },
+          {
+            "id": "structured.description",
+            "label": "description",
+            "earned": 5.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w"
+          },
+          {
+            "id": "structured.brand",
+            "label": "brand",
+            "earned": 5.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: Native Union"
+          },
+          {
+            "id": "structured.sku",
+            "label": "sku",
+            "earned": 4.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: RECLA-BLK-NP26P"
+          },
+          {
+            "id": "structured.identifier",
+            "label": "gtin 或 mpn",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: gtin=846654093643; mpn=无"
+          },
+          {
+            "id": "structured.availability",
+            "label": "offers.availability",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 73/73 个 Offer 有 availability；示例 https://schema.org/InStock"
+          },
+          {
+            "id": "structured.condition",
+            "label": "offers.itemCondition",
+            "earned": 0.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 0/73 个 Offer 有 itemCondition"
+          },
+          {
+            "id": "structured.shipping",
+            "label": "shippingDetails",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 shippingDetails"
+          },
+          {
+            "id": "structured.returns",
+            "label": "hasMerchantReturnPolicy",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 hasMerchantReturnPolicy"
+          },
+          {
+            "id": "structured.rating",
+            "label": "aggregateRating 或 review",
+            "earned": 2.0,
+            "max_points": 2,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 有评分或评论"
+          },
+          {
+            "id": "structured.attributes",
+            "label": "color / size / material",
+            "earned": 0.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 这三个属性都没有"
+          },
+          {
+            "id": "structured.variants",
+            "label": "变体",
+            "earned": 2.4,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 73 个 Offer，没有 ProductGroup / hasVariant"
+          }
+        ]
+      },
+      {
+        "id": "consistency",
+        "label": "一致性",
+        "score": 100,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "只比较这次实际解析到的结构化价格、可见价格、Open Graph 和 Shopify .json。对不上就记差异；缺一边就记为无法比对，不编造一致。",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "consistency.price",
+            "label": "价格一致",
+            "earned": 40.0,
+            "max_points": 40,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 结构化价格 ['59.99']；可见/meta ['59.99', '150', '69']；Shopify JSON 无"
+          },
+          {
+            "id": "consistency.availability",
+            "label": "库存一致",
+            "earned": 30.0,
+            "max_points": 30,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 两边都有 ['in']"
+          },
+          {
+            "id": "consistency.title",
+            "label": "name 与 h1",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: name 与 h1 对齐：(Re)Classic Case for iPhone"
+          },
+          {
+            "id": "consistency.og_title",
+            "label": "og:title",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: og:title=(Re)Classic Case for iPhone"
+          }
+        ]
+      },
+      {
+        "id": "discovery",
+        "label": "可发现性",
+        "score": 46,
+        "weight": 0.1,
+        "heuristic": false,
+        "rubric": "看 robots.txt、实际抓到的 sitemap 分片、canonical 和 hreflang。sitemap 没扫完时，不会把“未找到”说成“没有收录”。llms.txt 只做信息，不计分。",
+        "earned": 30.0,
+        "max_points": 65,
+        "checks": [
+          {
+            "id": "discovery.canonical",
+            "label": "canonical",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/products/reclassic-case-for-iphone"
+          },
+          {
+            "id": "discovery.hreflang",
+            "label": "语言",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 3 个 hreflang，示例 {'lang': 'x-default', 'href': 'https://www.nativeunion.com/products/reclassic-case-for-iphone'}"
+          },
+          {
+            "id": "discovery.robots_file",
+            "label": "robots.txt",
+            "earned": 0.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/robots.txt: 正文是 HTML，不是 robots.txt"
+          },
+          {
+            "id": "discovery.sitemap",
+            "label": "sitemap",
+            "earned": 0.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.nativeunion.com/sitemap.xml: https://www.nativeunion.com/sitemap.xml → HTTP 403"
+          },
+          {
+            "id": "discovery.url_listed",
+            "label": "商品 URL 是否出现在已抓取的 sitemap 分片",
+            "earned": 0,
+            "max_points": 25,
+            "applicable": false,
+            "heuristic": false,
+            "evidence": "没有拿到 sitemap，所以没有查找商品 URL"
+          },
+          {
+            "id": "discovery.lastmod",
+            "label": "lastmod",
+            "earned": 0,
+            "max_points": 10,
+            "applicable": false,
+            "heuristic": false,
+            "evidence": "没有已匹配的 sitemap URL，不评价 lastmod"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "内容质量",
+        "score": 95,
+        "weight": 0.1,
+        "heuristic": true,
+        "rubric": "启发式。用标题长度、描述长度、规格、兼容信息和政策链接估计代理能不能对上购买意图。失败不等于页面不能被推荐。",
+        "earned": 95.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "content.title_length",
+            "label": "标题长度",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 用作判断的标题（27 字符）: (Re)Classic Case for iPhone"
+          },
+          {
+            "id": "content.title_specific",
+            "label": "标题不是占位词",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone"
+          },
+          {
+            "id": "content.description",
+            "label": "描述长度",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 1182 字符。来源摘录: Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leathe"
+          },
+          {
+            "id": "content.specs",
+            "label": "规格表或规格标题",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 找到 table、dl 或规格标题"
+          },
+          {
+            "id": "content.compatibility",
+            "label": "兼容信息",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 页面文本里有机型或接口。已按配件页计分。"
+          },
+          {
+            "id": "content.faq",
+            "label": "FAQ",
+            "earned": 0.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 FAQ"
+          },
+          {
+            "id": "content.policy",
+            "label": "退货或配送政策链接",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/pages/returns"
+          }
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "discovery.robots_file",
+      "severity": "high",
+      "category": "discovery",
+      "title": "robots.txt 不可用",
+      "evidence": "正文是 HTML，不是 robots.txt",
+      "why": "抓不到规则文件时，无法确认购物爬虫是否被明确允许。挑战页也不等于一份 robots.txt。",
+      "fix": "在站点根目录提供文本 robots.txt，并为购物/问答 token 写明 Allow。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/robots.txt"
+    },
+    {
+      "id": "discovery.sitemap",
+      "severity": "medium",
+      "category": "discovery",
+      "title": "没有拿到 sitemap",
+      "evidence": "https://www.nativeunion.com/sitemap.xml → HTTP 403",
+      "why": "商品 URL 如果不在 sitemap 里，新页面会更慢被发现。代理也会少一条核对 lastmod 的途径。",
+      "fix": "在 robots.txt 里声明 Sitemap，并为商品 URL 提供带 lastmod 的 urlset。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/sitemap.xml"
+    },
+    {
+      "id": "platform.products_json",
+      "severity": "medium",
+      "category": "discovery",
+      "title": "Shopify 店面的 /products.json 没有返回商品列表",
+      "evidence": "HTTP 403",
+      "why": "很多抓取会试这个公开目录。它不是 Shopify Catalog，也不是后台 API。打不开只说明这个公开接口不可用。",
+      "fix": "如果是密码页或应用拦截，确认你是否真的想对未登录请求隐藏目录。Shopify Catalog 的资格要在后台看，不能从这里推断。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products.json?limit=10"
+    },
+    {
+      "id": "structured.returns",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "缺少 hasMerchantReturnPolicy",
+      "evidence": "没有 hasMerchantReturnPolicy",
+      "why": "退货条件是购物代理展示购买建议时常用的字段。",
+      "fix": "把退货天数、费用和方式写进 MerchantReturnPolicy，并链到真实政策页。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    },
+    {
+      "id": "structured.shipping",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "缺少 shippingDetails",
+      "evidence": "没有 shippingDetails",
+      "why": "运费和到货时间会影响代理能不能把商品放进可购买的答案里。",
+      "fix": "按商家真实运费填写 OfferShippingDetails，不要留空对象充数。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    },
+    {
+      "id": "structured.condition",
+      "severity": "low",
+      "category": "structured_data",
+      "title": "Offer 缺少 itemCondition",
+      "evidence": "0/73 个 Offer 有 itemCondition",
+      "why": "新品和翻新的价格不能混在同一个未说明的 Offer 里。",
+      "fix": "把页面上的真实成色写到每个 Offer 的 itemCondition，使用 schema.org 的成色枚举，不要猜。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    },
+    {
+      "id": "structured.variants",
+      "severity": "low",
+      "category": "structured_data",
+      "title": "变体写成了多个 Offer，不是 ProductGroup",
+      "evidence": "73 个 Offer，没有 ProductGroup / hasVariant",
+      "why": "代理按变体匹配型号。只有一个 Offer 时，其它颜色或机型不会被单独报价。",
+      "fix": "用 ProductGroup，variesBy 标明 color 或 size，每个 hasVariant 带自己的 sku、offers.price 和 availability。多个 Offer 也能用，但不如 ProductGroup 清楚。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    },
+    {
+      "id": "content.faq",
+      "severity": "info",
+      "category": "content",
+      "title": "没有 FAQ",
+      "evidence": "没有 FAQ",
+      "why": "启发式：问答块能直接回答退货、兼容和包装问题。",
+      "fix": "增加真实 FAQ。如果用 FAQPage，问题和答案必须在页面上可见。",
+      "heuristic": true,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    },
+    {
+      "id": "structured.attributes",
+      "severity": "info",
+      "category": "structured_data",
+      "title": "没有 color / size / material",
+      "evidence": "这三个属性都没有",
+      "why": "配件类商品经常靠颜色、尺寸和材质区分变体。",
+      "fix": "变体属性写在对应的 Product 或 hasVariant 上，并与页面选项一致。",
+      "heuristic": false,
+      "page_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "capture",
+      "text": "商品 HTML 来自 2026-11-30 17:37 UTC 对同一 URL 的一次成功下载（HTTP 200，2,324,910 字节）。访问耗时未测量。生成这份样本时，同一环境再请求 Native Union 会被 Cloudflare 挑战（HTTP 403）或 Shopify 429，因此 robots.txt、sitemap、products.json 与 UCP 反映的是当前拦截。更早一次审计曾读到 robots.txt HTTP 200，且该商品 URL 出现在已抓 sitemap 分片中（lastmod 示例 2026-12-01T01:53:25+08:00）；那些正文没有保存，所以没有写进这次重放。"
+    },
+    {
+      "kind": "llms",
+      "text": "/llms.txt 返回 403。这只是信息，不计分，也不代表站点是否对代理友好。"
+    },
+    {
+      "kind": "ucp",
+      "text": "/.well-known/ucp 返回 403。这不能说明商店是否加入 Shopify Catalog，只能说明这个地址没有返回 UCP 清单。"
+    }
+  ],
+  "suggested_jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"(Re)Classic Case for iPhone\",\n  \"image\": [\n    \"https://www.nativeunion.com/cdn/shop/files/Air_Tan_Overlap_WithPhone.png?v=1767599526&width=1024\"\n  ],\n  \"description\": \"Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted with an animal-free leather alternative for low impact, long lasting protection. Precise cutout for easy access to the Camera Control button in (Re)Classic Case for iPhone 16 Crafted with a durable, recycled &amp; animal-free leather alternative 100% recycled frame, fully wrapped in a smooth &amp; cross-grained design for an elevated finish Protect your iPhone with highly resistant materials &amp; drop protection up to 6ft / 1.8m Recycled microfiber lining, raised edges, and a closed-bottom structure for extra care Compatible with MagSafe charging &amp; accessories Personalize your experience - pair with (Re)Classic Sling, City Sling, City Grip, or (Re)Classic Wallet for more versatility in your carry Please check below links for other iPhone models: iPhone 15 range iPhone 14 range (Re)Classic Case is made better for the Earth with 85% recycled materials, equivalent to saving 3 plastic bottles. Buy less, but better. Recycled Materials 2-Year Limited Warranty 14-Day Returns Secure Checkout\",\n  \"sku\": \"RECLA-BLK-NP26P\",\n  \"gtin13\": \"846654093643\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Native Union\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.nativeunion.com/products/reclassic-case-for-iphone\",\n    \"price\": \"59.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}",
+  "robots": {
+    "url": "https://www.nativeunion.com/robots.txt",
+    "status": 403,
+    "parseable": false,
+    "error": "正文是 HTML，不是 robots.txt",
+    "sitemaps": [],
+    "entries": [
+      {
+        "id": "gptbot",
+        "operator": "OpenAI",
+        "token": "GPTBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "oai-searchbot",
+        "operator": "OpenAI",
+        "token": "OAI-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "chatgpt-user",
+        "operator": "OpenAI",
+        "token": "ChatGPT-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "perplexitybot",
+        "operator": "Perplexity",
+        "token": "PerplexityBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "perplexity-user",
+        "operator": "Perplexity",
+        "token": "Perplexity-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "googlebot",
+        "operator": "Google",
+        "token": "Googlebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "storebot-google",
+        "operator": "Google",
+        "token": "Storebot-Google",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "google-extended",
+        "operator": "Google",
+        "token": "Google-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/google-extended",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "claudebot",
+        "operator": "Anthropic",
+        "token": "ClaudeBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "claude-searchbot",
+        "operator": "Anthropic",
+        "token": "Claude-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "claude-user",
+        "operator": "Anthropic",
+        "token": "Claude-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "bingbot",
+        "operator": "Microsoft",
+        "token": "Bingbot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": null,
+        "docs_url": "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "applebot",
+        "operator": "Apple",
+        "token": "Applebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "applebot-extended",
+        "operator": "Apple",
+        "token": "Applebot-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "ccbot",
+        "operator": "Common Crawl",
+        "token": "CCBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "amazonbot",
+        "operator": "Amazon",
+        "token": "Amazonbot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "amzn-searchbot",
+        "operator": "Amazon",
+        "token": "Amzn-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "amzn-user",
+        "operator": "Amazon",
+        "token": "Amzn-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      },
+      {
+        "id": "meta-externalagent",
+        "operator": "Meta",
+        "token": "Meta-ExternalAgent",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+            "allowed": null,
+            "rule": "正文是 HTML，不是 robots.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "discovery": {
+    "sitemaps_fetched": [
+      "https://www.nativeunion.com/sitemap.xml → HTTP 403"
+    ],
+    "urls_scanned": 0,
+    "truncated": false,
+    "sitemap_found": false,
+    "matches": [],
+    "llms_txt": {
+      "url": "https://www.nativeunion.com/llms.txt",
+      "status": 403,
+      "excerpt": "",
+      "error": null
+    }
+  },
+  "probe": null,
+  "pages": [
+    {
+      "requested_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+      "final_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+      "status": 200,
+      "elapsed_ms": 200,
+      "content_type": "text/html; charset=utf-8",
+      "redirects": [],
+      "challenge": false,
+      "readable": true,
+      "is_product": true,
+      "truncated": false,
+      "error": null,
+      "title": "(Re)Classic Case for iPhone",
+      "h1": "(Re)Classic Case for iPhone",
+      "canonical": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+      "visible_text_len": 16049,
+      "syntaxes": [
+        "json-ld"
+      ],
+      "product_names": [
+        "(Re)Classic Case for iPhone",
+        "(Re)Classic Case for iPhone"
+      ],
+      "shopify_prices": [],
+      "shopify_json_status": 403
+    }
+  ],
+  "fetches": [
+    {
+      "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+      "final_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone",
+      "status": 200,
+      "elapsed_ms": 200,
+      "label": "browser",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.nativeunion.com/robots.txt",
+      "final_url": "https://www.nativeunion.com/robots.txt",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "robots.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.nativeunion.com/products.json?limit=10",
+      "final_url": "https://www.nativeunion.com/products.json?limit=10",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "products.json",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.nativeunion.com/products/reclassic-case-for-iphone.json",
+      "final_url": "https://www.nativeunion.com/products/reclassic-case-for-iphone.json",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "product.json",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.nativeunion.com/llms.txt",
+      "final_url": "https://www.nativeunion.com/llms.txt",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "llms.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.nativeunion.com/.well-known/ucp",
+      "final_url": "https://www.nativeunion.com/.well-known/ucp",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "ucp",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.nativeunion.com/sitemap.xml",
+      "final_url": "https://www.nativeunion.com/sitemap.xml",
+      "status": 403,
+      "elapsed_ms": 180,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    }
+  ],
+  "page_count": 1,
+  "product_page_count": 1,
+  "vendors": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "partial",
+      "readiness_label": "必填项通过，推荐项有缺口",
+      "summary": "购物相关爬虫是 OAI-SearchBot 与 ChatGPT-User。GPTBot 只影响训练，不计入就绪。商品 feed 的页面字段按 OpenAI 的 file-upload 规范核对；ACP 结账 API 这次没有调用。",
+      "sources": [
+        "https://developers.openai.com/api/docs/bots",
+        "https://developers.openai.com/commerce/specs/file-upload/products",
+        "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol"
+      ],
+      "crawlers": [
+        {
+          "token": "GPTBot",
+          "role": "训练",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "OAI-SearchBot",
+          "role": "搜索索引",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "ChatGPT-User",
+          "role": "用户触发抓取",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "product_feed",
+          "name": "ChatGPT product feed",
+          "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+          "verified": true,
+          "result": "partial",
+          "result_label": "必填项通过，推荐项有缺口",
+          "note": "必填项里，seller_name、target_countries、store_country 属于 feed 文件，这次没有读取商家上传的 feed。item_id 只用页面上的 sku 当证据，没有 sku 就记缺失。",
+          "fields": [
+            {
+              "id": "title",
+              "label": "title",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "title=(Re)Classic Case for iPhone",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "url",
+              "label": "url",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "url=https://www.nativeunion.com/products/reclassic-case-for-iphone",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "brand",
+              "label": "brand",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "brand=Native Union",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "image_url",
+              "label": "image_url",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "有 image",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "price",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=59.99 USD",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "item_id",
+              "label": "item_id",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "用 sku 充当稳定 ID：RECLA-BLK-NP26P",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "seller_name",
+              "label": "seller_name",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "feed 字段。页面结构化数据没有单独核对卖家名。",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "target_countries",
+              "label": "target_countries",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "feed 地理字段。标准上传文档写明常用 US，这次没有读取 feed 文件。",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "store_country",
+              "label": "store_country",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "feed 地理字段，这次没有读取 feed 文件。",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "gtin",
+              "label": "gtin",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "gtin=846654093643",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "condition",
+              "label": "condition",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "condition=没有解析到",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "acp",
+          "name": "Agentic Commerce Protocol",
+          "source": "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol",
+          "verified": true,
+          "result": "not_checked",
+          "result_label": "这次商品页审计检查不到",
+          "note": "ACP 由 OpenAI 与 Stripe 维护，当前规格在 beta。结账是商家实现的 REST API（创建、更新、完成 checkout session）。商品页 HTML 上看不到这些端点，本次不调用，也不把“没看到”当成失败。",
+          "fields": [
+            {
+              "id": "checkout_api",
+              "label": "checkout session API",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "没有探测商家的 /checkout_sessions。",
+              "source": "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "partial",
+      "readiness_label": "必填项通过，推荐项有缺口",
+      "summary": "Merchant listing 的必填项来自 Google Search Central。Google-Extended 只记录训练偏好，不计入就绪，也不控制 AI Overviews。UCP 结账 API 和 AP2 授权凭证这次都没有调用。",
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+        "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended",
+        "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+        "https://ap2-protocol.org/ap2/specification/"
+      ],
+      "crawlers": [
+        {
+          "token": "Googlebot",
+          "role": "搜索索引",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Storebot-Google",
+          "role": "购物抓取",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Google-Extended",
+          "role": "训练偏好",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_listing",
+          "name": "Merchant listing 结构化数据",
+          "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+          "verified": true,
+          "result": "partial",
+          "result_label": "必填项通过，推荐项有缺口",
+          "note": "只对照文档里的 required / recommended。这不是 Google 的审核结果。AggregateOffer 不算商家自己出售时要求的 Offer。",
+          "fields": [
+            {
+              "id": "name",
+              "label": "name",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "name=(Re)Classic Case for iPhone",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "image",
+              "label": "image",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "有 image",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "offers",
+              "label": "Offer",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "有 Offer",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "offers.price",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=59.99",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "priceCurrency",
+              "label": "priceCurrency",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "priceCurrency=USD",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "brand",
+              "label": "brand",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "brand=Native Union",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "sku",
+              "label": "sku",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "sku=RECLA-BLK-NP26P",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "identifier",
+              "label": "gtin 或 mpn",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "gtin=846654093643; mpn=没有解析到",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "itemCondition",
+              "label": "itemCondition",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "itemCondition=没有解析到",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "shippingDetails",
+              "label": "shippingDetails",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "没有 shippingDetails",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "hasMerchantReturnPolicy",
+              "label": "hasMerchantReturnPolicy",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "没有 hasMerchantReturnPolicy",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ucp",
+          "name": "Universal Commerce Protocol",
+          "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+          "verified": true,
+          "result": "partial",
+          "result_label": "必填项通过，推荐项有缺口",
+          "note": "Google 的 UCP 结账要商家提供 REST checkout session API。本次只记录 /.well-known/ucp 是否返回了清单，没有调用结账接口。",
+          "fields": [
+            {
+              "id": "well_known",
+              "label": "/.well-known/ucp",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "没有解析到 UCP 清单（HTTP 403）。这只说明该 URL 这次没返回清单。",
+              "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+              "verified": true
+            },
+            {
+              "id": "native_checkout",
+              "label": "native checkout API",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "没有调用创建 checkout session 的接口。",
+              "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ap2",
+          "name": "Agent Payments Protocol",
+          "source": "https://ap2-protocol.org/ap2/specification/",
+          "verified": true,
+          "result": "not_checked",
+          "result_label": "这次商品页审计检查不到",
+          "note": "AP2 规范写明它兼容 UCP，并用 Checkout Mandate 与 Payment Mandate 做支付授权。本次没有验证任何签名凭证。缺少这些凭证不等于商品页不合格。",
+          "fields": [
+            {
+              "id": "mandates",
+              "label": "Checkout / Payment Mandate",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "没有看到或验证 mandate。商品页通常不会公开这些凭证。",
+              "source": "https://ap2-protocol.org/ap2/specification/",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI / Grok",
+      "verified": false,
+      "checked_on": "2026-12-01",
+      "readiness": "unknown",
+      "readiness_label": "官方没有公布可核对的要求，或这次无法判断",
+      "summary": "已核对 xAI Web Search 文档。该页只说明 Grok 可以搜索并浏览网页，没有公布 User-Agent、robots token、IP 段或购物字段。第三方日志里的名字没有写进目录。",
+      "sources": [
+        "https://docs.x.ai/developers/tools/web-search"
+      ],
+      "crawlers": [],
+      "protocols": [
+        {
+          "id": "crawler",
+          "name": "爬虫与购物字段",
+          "source": "https://docs.x.ai/developers/tools/web-search",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "官方没有公布可核对的要求，或这次无法判断",
+          "note": "没有官方爬虫身份，也没有可引用的商品字段表。就绪结果是未知，不是失败。",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "unknown",
+      "readiness_label": "官方没有公布可核对的要求，或这次无法判断",
+      "summary": "PerplexityBot 与 Perplexity-User 以官方爬虫文档为准。Merchant Program 的公告没有公布字段表，所以不编造 feed 必填项。",
+      "sources": [
+        "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "https://www.perplexity.ai/hub/blog/shop-like-a-pro"
+      ],
+      "crawlers": [
+        {
+          "token": "PerplexityBot",
+          "role": "搜索索引",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Perplexity-User",
+          "role": "用户触发抓取",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_program",
+          "name": "Perplexity Merchant Program",
+          "source": "https://www.perplexity.ai/hub/blog/shop-like-a-pro",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "官方没有公布可核对的要求，或这次无法判断",
+          "note": "2024-11-18 的公告说大型零售商可以提交商品规格，并提到 Buy with Pro。公告没有列出字段名或文件格式，本次只核对爬虫，不把缺字段当成不合规。",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft Copilot / Bing",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "ready",
+      "readiness_label": "已核对的项目通过",
+      "summary": "Bingbot 以 Bing Webmaster 的爬虫页为准。购物字段来自 Microsoft Advertising 的 AI shopping 指南，那里把标题、描述、GTIN/MPN、库存和价格称为最重要的起点，但不是一份会拒收的 schema 表，所以标成推荐。Merchant Center 的 feed 文件本身没有下载。",
+      "sources": [
+        "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+        "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf"
+      ],
+      "crawlers": [
+        {
+          "token": "Bingbot",
+          "role": "搜索索引",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_center",
+          "name": "Microsoft Merchant Center 指南",
+          "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+          "verified": true,
+          "result": "ready",
+          "result_label": "已核对的项目通过",
+          "note": "指南要求把完整目录送到 Merchant Center，并写明这些字段最影响 AI 推荐。本次只用页面上已经解析到的值对照，没有读取 Merchant Center。",
+          "fields": [
+            {
+              "id": "title",
+              "label": "title",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "title=(Re)Classic Case for iPhone",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "gtin_mpn",
+              "label": "GTIN 或 MPN",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "gtin=846654093643; mpn=没有解析到",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "price",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=59.99 USD",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "feed_file",
+              "label": "Merchant Center feed",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "没有下载或查询 Merchant Center 里的 feed。",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "unknown",
+      "readiness_label": "官方没有公布可核对的要求，或这次无法判断",
+      "summary": "ClaudeBot、Claude-SearchBot、Claude-User 的名字来自 Anthropic 帮助中心。该页没有给出完整 HTTP User-Agent 或 IP 列表，也没有商品 feed 字段。帮助中心不是第三方转载，但探针 UA 只含 token，因此目录里 example_ua_official 仍为 false。",
+      "sources": [
+        "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+      ],
+      "crawlers": [
+        {
+          "token": "ClaudeBot",
+          "role": "训练",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Claude-SearchBot",
+          "role": "搜索",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Claude-User",
+          "role": "用户触发抓取",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "fields",
+          "name": "商品字段",
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "官方没有公布可核对的要求，或这次无法判断",
+          "note": "帮助中心只说明如何用 robots.txt 管理这三个机器人，没有列出购物必填字段。",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "unknown",
+      "readiness_label": "官方没有公布可核对的要求，或这次无法判断",
+      "summary": "Amazonbot、Amzn-SearchBot、Amzn-User 以 Amazon 开发者文档为准。文档没有列出购物 feed 字段。Amazonbot 可能用于训练，不计入就绪；Amzn-User 可能不遵守全部 robots 规则。",
+      "sources": [
+        "https://developer.amazon.com/docs/amazonbot/amazonbot"
+      ],
+      "crawlers": [
+        {
+          "token": "Amazonbot",
+          "role": "产品改进 / 可能训练",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Amzn-SearchBot",
+          "role": "搜索",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        },
+        {
+          "token": "Amzn-User",
+          "role": "用户触发抓取",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "unknown",
+          "evidence": "正文是 HTML，不是 robots.txt"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "fields",
+          "name": "商品字段",
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "官方没有公布可核对的要求，或这次无法判断",
+          "note": "已核对的 Amazonbot 文档只讲爬虫控制与校验，没有商品字段表。",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "markdown": "# EyeLevel 审计报告\n\n> 该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。\n\n- 输入 URL：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 审计时间：2026-12-01T03:05:10.150573+00:00\n- 平台：shopify\n- 抓取页面：1，其中商品页 1\n- UA 探测：未执行\n- 优先级分数：**84** / 100\n\n总体分 = 各有效分类得分 × 权重 / 权重之和。不适用的检查不进入该分类分母；没有得分的分类不进入总体分。\n\n## 分项\n\n| 分类 | 分数 | 权重 | 说明 |\n| --- | --- | --- | --- |\n| 可访问性 | 75 | 0.2 | 按抓取结果 |\n\n**可访问性的计分办法。** 按本次 HTTP 状态、耗时、meta robots、X-Robots-Tag，以及购物/问答相关 robots token 是否允许该路径计分。训练类 token 只做记录，不因为商家拒绝训练而扣分。未开启 UA 探测时，不把现场拦截算进这一项。\n\n- `access.https` 最终 URL 使用 HTTPS：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/products/reclassic-case-for-iphone\n- `access.status` HTTP 状态：20.0/20\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: HTTP 200\n- `access.timing` 响应时间：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 重放的 HTML，没有实测耗时\n- `access.challenge` 浏览器 UA 未被挑战页拦住：15.0/15\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有看到挑战页标记\n- `access.meta_robots` meta robots：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 meta robots\n- `access.x_robots` X-Robots-Tag：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 X-Robots-Tag\n- `access.robots_shopping` 购物/问答相关 robots token：0.0/25\n  - 证据：https://www.nativeunion.com/robots.txt: 正文是 HTML，不是 robots.txt\n\n| 原始 HTML | 100 | 0.15 | 按抓取结果 |\n\n**原始 HTML的计分办法。** 只看原始 HTML，不执行 JavaScript。价格或库存若只出现在 JSON-LD 或内嵌 JSON 里，会如实注明，不会被当成浏览器里已经看见。\n\n- `rendering.title` title：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone\n- `rendering.h1` h1：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone\n- `rendering.visible_text` 可见文本长度：15.0/15\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 去掉 script/style 后约 16049 个字符。摘录：(Re)Classic Case for iPhone Skip to content Previous Cyber Monday: up to 30% off on selected lines. Ends tonight Learn more Free Gift on All Orders Over $150 Shop Now Free Worldwid\n- `rendering.price_visible` 原始 HTML 中的可见或 meta 价格：15.0/15\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: meta product:price:amount=59.99 USD; class*=price=59.99 $; 可见文本=150 $; 可见文本=69 $; 可见文本=59.99 $\n- `rendering.price_machine` 原始 HTML 中的机器可读价格：15.0/15\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 结构化数据或内嵌 JSON 价格: 59.99\n- `rendering.availability` 原始 HTML 中的库存信号：15.0/15\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 可见文本=add to cart\n- `rendering.js_shell` 不是只有 JavaScript 壳：20.0/20\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 可见文本 16049 字符；结构化商品 2 个；内嵌商品 JSON 0 个\n\n| 结构化数据 | 84 | 0.3 | 按抓取结果 |\n\n**结构化数据的计分办法。** 对照 Google merchant listing 文档里的 required / recommended 属性，检查原始 HTML 中的 Product / ProductGroup。文档：https://developers.google.com/search/docs/appearance/structured-data/merchant-listing 。这不是 Google 的审核结果。\n\n- `structured.product` Product 或 ProductGroup：12.0/12\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 2 个商品节点，语法: json-ld；类型: ['Product']\n- `structured.name` name：8.0/8\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone\n- `structured.image` image：8.0/8\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/cdn/shop/files/Air_Tan_Overlap_WithPhone.png?v=1767599526&width=1024\n- `structured.offers` offers：8.0/8\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 73 个 Offer，类型 ['Offer']\n- `structured.price` offers.price：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 价格: 59.99\n- `structured.currency` offers.priceCurrency：8.0/8\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 币种: USD\n- `structured.description` description：5.0/5\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w\n- `structured.brand` brand：5.0/5\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: Native Union\n- `structured.sku` sku：4.0/4\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: RECLA-BLK-NP26P\n- `structured.identifier` gtin 或 mpn：6.0/6\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: gtin=846654093643; mpn=无\n- `structured.availability` offers.availability：6.0/6\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 73/73 个 Offer 有 availability；示例 https://schema.org/InStock\n- `structured.condition` offers.itemCondition：0.0/3\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 0/73 个 Offer 有 itemCondition\n- `structured.shipping` shippingDetails：0.0/4\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 shippingDetails\n- `structured.returns` hasMerchantReturnPolicy：0.0/4\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 hasMerchantReturnPolicy\n- `structured.rating` aggregateRating 或 review：2.0/2\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 有评分或评论\n- `structured.attributes` color / size / material：0.0/3\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 这三个属性都没有\n- `structured.variants` 变体：2.4/4\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 73 个 Offer，没有 ProductGroup / hasVariant\n\n| 一致性 | 100 | 0.15 | 按抓取结果 |\n\n**一致性的计分办法。** 只比较这次实际解析到的结构化价格、可见价格、Open Graph 和 Shopify .json。对不上就记差异；缺一边就记为无法比对，不编造一致。\n\n- `consistency.price` 价格一致：40.0/40\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 结构化价格 ['59.99']；可见/meta ['59.99', '150', '69']；Shopify JSON 无\n- `consistency.availability` 库存一致：30.0/30\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 两边都有 ['in']\n- `consistency.title` name 与 h1：20.0/20\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: name 与 h1 对齐：(Re)Classic Case for iPhone\n- `consistency.og_title` og:title：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: og:title=(Re)Classic Case for iPhone\n\n| 可发现性 | 46 | 0.1 | 按抓取结果 |\n\n**可发现性的计分办法。** 看 robots.txt、实际抓到的 sitemap 分片、canonical 和 hreflang。sitemap 没扫完时，不会把“未找到”说成“没有收录”。llms.txt 只做信息，不计分。\n\n- `discovery.canonical` canonical：20.0/20\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/products/reclassic-case-for-iphone\n- `discovery.hreflang` 语言：10.0/10\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 3 个 hreflang，示例 {'lang': 'x-default', 'href': 'https://www.nativeunion.com/products/reclassic-case-for-iphone'}\n- `discovery.robots_file` robots.txt：0.0/15\n  - 证据：https://www.nativeunion.com/robots.txt: 正文是 HTML，不是 robots.txt\n- `discovery.sitemap` sitemap：0.0/20\n  - 证据：https://www.nativeunion.com/sitemap.xml: https://www.nativeunion.com/sitemap.xml → HTTP 403\n- `discovery.url_listed` 商品 URL 是否出现在已抓取的 sitemap 分片：不适用\n  - 证据：没有拿到 sitemap，所以没有查找商品 URL\n- `discovery.lastmod` lastmod：不适用\n  - 证据：没有已匹配的 sitemap URL，不评价 lastmod\n\n| 内容质量 | 95 | 0.1 | 启发式 |\n\n**内容质量的计分办法。** 启发式。用标题长度、描述长度、规格、兼容信息和政策链接估计代理能不能对上购买意图。失败不等于页面不能被推荐。\n\n- `content.title_length` 标题长度：20.0/20，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 用作判断的标题（27 字符）: (Re)Classic Case for iPhone\n- `content.title_specific` 标题不是占位词：15.0/15，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: (Re)Classic Case for iPhone\n- `content.description` 描述长度：20.0/20，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 1182 字符。来源摘录: Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leathe\n- `content.specs` 规格表或规格标题：15.0/15，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 找到 table、dl 或规格标题\n- `content.compatibility` 兼容信息：15.0/15，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 页面文本里有机型或接口。已按配件页计分。\n- `content.faq` FAQ：0.0/5，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: 没有 FAQ\n- `content.policy` 退货或配送政策链接：10.0/10，启发式\n  - 证据：https://www.nativeunion.com/products/reclassic-case-for-iphone: https://www.nativeunion.com/pages/returns\n\n## 问题\n\n### [high] robots.txt 不可用\n\n- 分类：`discovery`\n- 页面：https://www.nativeunion.com/robots.txt\n- 性质：按抓取结果\n- 证据：正文是 HTML，不是 robots.txt\n- 为什么和代理有关：抓不到规则文件时，无法确认购物爬虫是否被明确允许。挑战页也不等于一份 robots.txt。\n- 修复：在站点根目录提供文本 robots.txt，并为购物/问答 token 写明 Allow。\n\n### [medium] 没有拿到 sitemap\n\n- 分类：`discovery`\n- 页面：https://www.nativeunion.com/sitemap.xml\n- 性质：按抓取结果\n- 证据：https://www.nativeunion.com/sitemap.xml → HTTP 403\n- 为什么和代理有关：商品 URL 如果不在 sitemap 里，新页面会更慢被发现。代理也会少一条核对 lastmod 的途径。\n- 修复：在 robots.txt 里声明 Sitemap，并为商品 URL 提供带 lastmod 的 urlset。\n\n### [medium] Shopify 店面的 /products.json 没有返回商品列表\n\n- 分类：`discovery`\n- 页面：https://www.nativeunion.com/products.json?limit=10\n- 性质：按抓取结果\n- 证据：HTTP 403\n- 为什么和代理有关：很多抓取会试这个公开目录。它不是 Shopify Catalog，也不是后台 API。打不开只说明这个公开接口不可用。\n- 修复：如果是密码页或应用拦截，确认你是否真的想对未登录请求隐藏目录。Shopify Catalog 的资格要在后台看，不能从这里推断。\n\n### [medium] 缺少 hasMerchantReturnPolicy\n\n- 分类：`structured_data`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：按抓取结果\n- 证据：没有 hasMerchantReturnPolicy\n- 为什么和代理有关：退货条件是购物代理展示购买建议时常用的字段。\n- 修复：把退货天数、费用和方式写进 MerchantReturnPolicy，并链到真实政策页。\n\n### [medium] 缺少 shippingDetails\n\n- 分类：`structured_data`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：按抓取结果\n- 证据：没有 shippingDetails\n- 为什么和代理有关：运费和到货时间会影响代理能不能把商品放进可购买的答案里。\n- 修复：按商家真实运费填写 OfferShippingDetails，不要留空对象充数。\n\n### [low] Offer 缺少 itemCondition\n\n- 分类：`structured_data`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：按抓取结果\n- 证据：0/73 个 Offer 有 itemCondition\n- 为什么和代理有关：新品和翻新的价格不能混在同一个未说明的 Offer 里。\n- 修复：把页面上的真实成色写到每个 Offer 的 itemCondition，使用 schema.org 的成色枚举，不要猜。\n\n### [low] 变体写成了多个 Offer，不是 ProductGroup\n\n- 分类：`structured_data`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：按抓取结果\n- 证据：73 个 Offer，没有 ProductGroup / hasVariant\n- 为什么和代理有关：代理按变体匹配型号。只有一个 Offer 时，其它颜色或机型不会被单独报价。\n- 修复：用 ProductGroup，variesBy 标明 color 或 size，每个 hasVariant 带自己的 sku、offers.price 和 availability。多个 Offer 也能用，但不如 ProductGroup 清楚。\n\n### [info] 没有 FAQ\n\n- 分类：`content`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：启发式\n- 证据：没有 FAQ\n- 为什么和代理有关：启发式：问答块能直接回答退货、兼容和包装问题。\n- 修复：增加真实 FAQ。如果用 FAQPage，问题和答案必须在页面上可见。\n\n### [info] 没有 color / size / material\n\n- 分类：`structured_data`\n- 页面：https://www.nativeunion.com/products/reclassic-case-for-iphone\n- 性质：按抓取结果\n- 证据：这三个属性都没有\n- 为什么和代理有关：配件类商品经常靠颜色、尺寸和材质区分变体。\n- 修复：变体属性写在对应的 Product 或 hasVariant 上，并与页面选项一致。\n\n## 厂商\n\n每一家只列出已核对文档里的爬虫和字段。`not_checked` 表示 feed 或 API 这次没有调用，不是页面失败。\n\n### OpenAI · 必填项通过，推荐项有缺口 (partial)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：购物相关爬虫是 OAI-SearchBot 与 ChatGPT-User。GPTBot 只影响训练，不计入就绪。商品 feed 的页面字段按 OpenAI 的 file-upload 规范核对；ACP 结账 API 这次没有调用。\n- 来源：<https://developers.openai.com/api/docs/bots> <https://developers.openai.com/commerce/specs/file-upload/products> <https://github.com/agentic-commerce-protocol/agentic-commerce-protocol>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `GPTBot` | 训练 | 否 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `OAI-SearchBot` | 搜索索引 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `ChatGPT-User` | 用户触发抓取 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### ChatGPT product feed · 必填项通过，推荐项有缺口\n\n- 来源：<https://developers.openai.com/commerce/specs/file-upload/products>\n- 文档已核对：是\n- 说明：必填项里，seller_name、target_countries、store_country 属于 feed 文件，这次没有读取商家上传的 feed。item_id 只用页面上的 sku 当证据，没有 sku 就记缺失。\n- `title` required / page / present：title=(Re)Classic Case for iPhone\n- `description` required / page / present：description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w\n- `url` required / page / present：url=https://www.nativeunion.com/products/reclassic-case-for-iphone\n- `brand` required / page / present：brand=Native Union\n- `image_url` required / page / present：有 image\n- `availability` required / page / present：availability=https://schema.org/InStock\n- `price` required / page / present：price=59.99 USD\n- `item_id` required / page / present：用 sku 充当稳定 ID：RECLA-BLK-NP26P\n- `seller_name` required / feed / not_checked：feed 字段。页面结构化数据没有单独核对卖家名。\n- `target_countries` required / feed / not_checked：feed 地理字段。标准上传文档写明常用 US，这次没有读取 feed 文件。\n- `store_country` required / feed / not_checked：feed 地理字段，这次没有读取 feed 文件。\n- `gtin` recommended / page / present：gtin=846654093643\n- `condition` recommended / page / missing：condition=没有解析到\n\n#### Agentic Commerce Protocol · 这次商品页审计检查不到\n\n- 来源：<https://github.com/agentic-commerce-protocol/agentic-commerce-protocol>\n- 文档已核对：是\n- 说明：ACP 由 OpenAI 与 Stripe 维护，当前规格在 beta。结账是商家实现的 REST API（创建、更新、完成 checkout session）。商品页 HTML 上看不到这些端点，本次不调用，也不把“没看到”当成失败。\n- `checkout_api` required / api / not_checked：没有探测商家的 /checkout_sessions。\n\n### Google · 必填项通过，推荐项有缺口 (partial)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：Merchant listing 的必填项来自 Google Search Central。Google-Extended 只记录训练偏好，不计入就绪，也不控制 AI Overviews。UCP 结账 API 和 AP2 授权凭证这次都没有调用。\n- 来源：<https://developers.google.com/search/docs/appearance/structured-data/merchant-listing> <https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers> <https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended> <https://developers.google.com/merchant/ucp/guides/overview/native-checkout> <https://ap2-protocol.org/ap2/specification/>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `Googlebot` | 搜索索引 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Storebot-Google` | 购物抓取 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Google-Extended` | 训练偏好 | 否 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### Merchant listing 结构化数据 · 必填项通过，推荐项有缺口\n\n- 来源：<https://developers.google.com/search/docs/appearance/structured-data/merchant-listing>\n- 文档已核对：是\n- 说明：只对照文档里的 required / recommended。这不是 Google 的审核结果。AggregateOffer 不算商家自己出售时要求的 Offer。\n- `name` required / page / present：name=(Re)Classic Case for iPhone\n- `image` required / page / present：有 image\n- `offers` required / page / present：有 Offer\n- `price` required / page / present：price=59.99\n- `priceCurrency` required / page / present：priceCurrency=USD\n- `description` recommended / page / present：description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w\n- `brand` recommended / page / present：brand=Native Union\n- `sku` recommended / page / present：sku=RECLA-BLK-NP26P\n- `identifier` recommended / page / present：gtin=846654093643; mpn=没有解析到\n- `availability` recommended / page / present：availability=https://schema.org/InStock\n- `itemCondition` recommended / page / missing：itemCondition=没有解析到\n- `shippingDetails` recommended / page / missing：没有 shippingDetails\n- `hasMerchantReturnPolicy` recommended / page / missing：没有 hasMerchantReturnPolicy\n\n#### Universal Commerce Protocol · 必填项通过，推荐项有缺口\n\n- 来源：<https://developers.google.com/merchant/ucp/guides/overview/native-checkout>\n- 文档已核对：是\n- 说明：Google 的 UCP 结账要商家提供 REST checkout session API。本次只记录 /.well-known/ucp 是否返回了清单，没有调用结账接口。\n- `well_known` recommended / page / missing：没有解析到 UCP 清单（HTTP 403）。这只说明该 URL 这次没返回清单。\n- `native_checkout` required / api / not_checked：没有调用创建 checkout session 的接口。\n\n#### Agent Payments Protocol · 这次商品页审计检查不到\n\n- 来源：<https://ap2-protocol.org/ap2/specification/>\n- 文档已核对：是\n- 说明：AP2 规范写明它兼容 UCP，并用 Checkout Mandate 与 Payment Mandate 做支付授权。本次没有验证任何签名凭证。缺少这些凭证不等于商品页不合格。\n- `mandates` required / api / not_checked：没有看到或验证 mandate。商品页通常不会公开这些凭证。\n\n### xAI / Grok · 官方没有公布可核对的要求，或这次无法判断 (unknown)\n\n- 文档状态：爬虫身份未核实，核对日期 2026-12-01\n- 说明：已核对 xAI Web Search 文档。该页只说明 Grok 可以搜索并浏览网页，没有公布 User-Agent、robots token、IP 段或购物字段。第三方日志里的名字没有写进目录。\n- 来源：<https://docs.x.ai/developers/tools/web-search>\n\n没有写入爬虫 token。\n\n#### 爬虫与购物字段 · 官方没有公布可核对的要求，或这次无法判断\n\n- 来源：<https://docs.x.ai/developers/tools/web-search>\n- 文档已核对：是\n- 说明：没有官方爬虫身份，也没有可引用的商品字段表。就绪结果是未知，不是失败。\n- 字段：该来源没有给出可核对的字段表。\n\n### Perplexity · 官方没有公布可核对的要求，或这次无法判断 (unknown)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：PerplexityBot 与 Perplexity-User 以官方爬虫文档为准。Merchant Program 的公告没有公布字段表，所以不编造 feed 必填项。\n- 来源：<https://docs.perplexity.ai/docs/resources/perplexity-crawlers> <https://www.perplexity.ai/hub/blog/shop-like-a-pro>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `PerplexityBot` | 搜索索引 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Perplexity-User` | 用户触发抓取 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### Perplexity Merchant Program · 官方没有公布可核对的要求，或这次无法判断\n\n- 来源：<https://www.perplexity.ai/hub/blog/shop-like-a-pro>\n- 文档已核对：是\n- 说明：2024-11-18 的公告说大型零售商可以提交商品规格，并提到 Buy with Pro。公告没有列出字段名或文件格式，本次只核对爬虫，不把缺字段当成不合规。\n- 字段：该来源没有给出可核对的字段表。\n\n### Microsoft Copilot / Bing · 已核对的项目通过 (ready)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：Bingbot 以 Bing Webmaster 的爬虫页为准。购物字段来自 Microsoft Advertising 的 AI shopping 指南，那里把标题、描述、GTIN/MPN、库存和价格称为最重要的起点，但不是一份会拒收的 schema 表，所以标成推荐。Merchant Center 的 feed 文件本身没有下载。\n- 来源：<https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0> <https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `Bingbot` | 搜索索引 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### Microsoft Merchant Center 指南 · 已核对的项目通过\n\n- 来源：<https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf>\n- 文档已核对：是\n- 说明：指南要求把完整目录送到 Merchant Center，并写明这些字段最影响 AI 推荐。本次只用页面上已经解析到的值对照，没有读取 Merchant Center。\n- `title` recommended / page / present：title=(Re)Classic Case for iPhone\n- `description` recommended / page / present：description=Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted w\n- `gtin_mpn` recommended / page / present：gtin=846654093643; mpn=没有解析到\n- `availability` recommended / page / present：availability=https://schema.org/InStock\n- `price` recommended / page / present：price=59.99 USD\n- `feed_file` required / feed / not_checked：没有下载或查询 Merchant Center 里的 feed。\n\n### Anthropic · 官方没有公布可核对的要求，或这次无法判断 (unknown)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：ClaudeBot、Claude-SearchBot、Claude-User 的名字来自 Anthropic 帮助中心。该页没有给出完整 HTTP User-Agent 或 IP 列表，也没有商品 feed 字段。帮助中心不是第三方转载，但探针 UA 只含 token，因此目录里 example_ua_official 仍为 false。\n- 来源：<https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `ClaudeBot` | 训练 | 否 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Claude-SearchBot` | 搜索 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Claude-User` | 用户触发抓取 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### 商品字段 · 官方没有公布可核对的要求，或这次无法判断\n\n- 来源：<https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler>\n- 文档已核对：是\n- 说明：帮助中心只说明如何用 robots.txt 管理这三个机器人，没有列出购物必填字段。\n- 字段：该来源没有给出可核对的字段表。\n\n### Amazon · 官方没有公布可核对的要求，或这次无法判断 (unknown)\n\n- 文档状态：已核对官方文档，核对日期 2026-12-01\n- 说明：Amazonbot、Amzn-SearchBot、Amzn-User 以 Amazon 开发者文档为准。文档没有列出购物 feed 字段。Amazonbot 可能用于训练，不计入就绪；Amzn-User 可能不遵守全部 robots 规则。\n- 来源：<https://developer.amazon.com/docs/amazonbot/amazonbot>\n\n| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |\n| --- | --- | --- | --- | --- | --- |\n| `Amazonbot` | 产品改进 / 可能训练 | 否 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Amzn-SearchBot` | 搜索 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n| `Amzn-User` | 用户触发抓取 | 是 | 是 | unknown | 正文是 HTML，不是 robots.txt |\n\n#### 商品字段 · 官方没有公布可核对的要求，或这次无法判断\n\n- 来源：<https://developer.amazon.com/docs/amazonbot/amazonbot>\n- 文档已核对：是\n- 说明：已核对的 Amazonbot 文档只讲爬虫控制与校验，没有商品字段表。\n- 字段：该来源没有给出可核对的字段表。\n\n## JSON-LD 骨架\n\n下面只填了这次抓到的值。`REPLACE_WITH_*` 不是真实数据，不能原样上线。价格和库存若已填入，也请再对一次后台。\n\n```json\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"(Re)Classic Case for iPhone\",\n  \"image\": [\n    \"https://www.nativeunion.com/cdn/shop/files/Air_Tan_Overlap_WithPhone.png?v=1767599526&width=1024\"\n  ],\n  \"description\": \"Textured elegance for your iPhone, made better for the Earth with eco-conscious and recycled materials. The timeless contrast of smooth and cross-grained leather is reinterpreted with an animal-free leather alternative for low impact, long lasting protection. Precise cutout for easy access to the Camera Control button in (Re)Classic Case for iPhone 16 Crafted with a durable, recycled &amp; animal-free leather alternative 100% recycled frame, fully wrapped in a smooth &amp; cross-grained design for an elevated finish Protect your iPhone with highly resistant materials &amp; drop protection up to 6ft / 1.8m Recycled microfiber lining, raised edges, and a closed-bottom structure for extra care Compatible with MagSafe charging &amp; accessories Personalize your experience - pair with (Re)Classic Sling, City Sling, City Grip, or (Re)Classic Wallet for more versatility in your carry Please check below links for other iPhone models: iPhone 15 range iPhone 14 range (Re)Classic Case is made better for the Earth with 85% recycled materials, equivalent to saving 3 plastic bottles. Buy less, but better. Recycled Materials 2-Year Limited Warranty 14-Day Returns Secure Checkout\",\n  \"sku\": \"RECLA-BLK-NP26P\",\n  \"gtin13\": \"846654093643\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Native Union\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.nativeunion.com/products/reclassic-case-for-iphone\",\n    \"price\": \"59.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}\n```\n\n## robots.txt\n\n文件：https://www.nativeunion.com/robots.txt ，HTTP 403 ，可解析：False\n\n| token | 运营商 | 用途 | 计入分数 | 已核实 | 结果 |\n| --- | --- | --- | --- | --- | --- |\n| `GPTBot` | OpenAI | training | 否 | 是 | 未能判断 |\n| `OAI-SearchBot` | OpenAI | search_index | 是 | 是 | 未能判断 |\n| `ChatGPT-User` | OpenAI | user_triggered_fetch | 是 | 是 | 未能判断 |\n| `PerplexityBot` | Perplexity | search_index | 是 | 是 | 未能判断 |\n| `Perplexity-User` | Perplexity | user_triggered_fetch | 是 | 是 | 未能判断 |\n| `Googlebot` | Google | search_index | 是 | 是 | 未能判断 |\n| `Storebot-Google` | Google | search_index | 是 | 是 | 未能判断 |\n| `Google-Extended` | Google | training | 否 | 是 | 未能判断 |\n| `ClaudeBot` | Anthropic | training | 否 | 是 | 未能判断 |\n| `Claude-SearchBot` | Anthropic | search_index | 是 | 是 | 未能判断 |\n| `Claude-User` | Anthropic | user_triggered_fetch | 是 | 是 | 未能判断 |\n| `Bingbot` | Microsoft | search_index | 是 | 是 | 未能判断 |\n| `Applebot` | Apple | search_index | 是 | 否 | 未能判断 |\n| `Applebot-Extended` | Apple | training | 否 | 否 | 未能判断 |\n| `CCBot` | Common Crawl | training | 否 | 否 | 未能判断 |\n| `Amazonbot` | Amazon | training | 否 | 是 | 未能判断 |\n| `Amzn-SearchBot` | Amazon | search_index | 是 | 是 | 未能判断 |\n| `Amzn-User` | Amazon | user_triggered_fetch | 是 | 是 | 未能判断 |\n| `Meta-ExternalAgent` | Meta | training | 否 | 否 | 未能判断 |\n\n## 发现\n\n- sitemap：https://www.nativeunion.com/sitemap.xml → HTTP 403\n- 扫描 URL 数：0，截断：False\n- llms.txt：HTTP 403\n\n## 平台\n\n- 判断：shopify。信号：shopify\n- `products.json` HTTP 403 https://www.nativeunion.com/products.json?limit=10\n  - 抽样：{'count': 0}\n\n## 页面\n\n- https://www.nativeunion.com/products/reclassic-case-for-iphone HTTP 200 ，200 ms ，商品页=True ，可读=True ，标题=(Re)Classic Case for iPhone\n\n## 备注\n\n- 商品 HTML 来自 2026-11-30 17:37 UTC 对同一 URL 的一次成功下载（HTTP 200，2,324,910 字节）。访问耗时未测量。生成这份样本时，同一环境再请求 Native Union 会被 Cloudflare 挑战（HTTP 403）或 Shopify 429，因此 robots.txt、sitemap、products.json 与 UCP 反映的是当前拦截。更早一次审计曾读到 robots.txt HTTP 200，且该商品 URL 出现在已抓 sitemap 分片中（lastmod 示例 2026-12-01T01:53:25+08:00）；那些正文没有保存，所以没有写进这次重放。\n- /llms.txt 返回 403。这只是信息，不计分，也不代表站点是否对代理友好。\n- /.well-known/ucp 返回 403。这不能说明商店是否加入 Shopify Catalog，只能说明这个地址没有返回 UCP 清单。\n\n## 局限\n\n- 该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。\n- 没有执行无头浏览器，也没有运行页面里的 JavaScript。\n- 分数只根据这次抓到并解析出的内容计算。\n- Shopify Catalog 是否开通，不能从店面 HTML 看出来。\n- 厂商小节只引用已核对的官方文档。Feed 文件和结账 API 没有在这次商品页审计里调用。\n- sitemap 本次最多抓取 4 个文件，扫描到 0 个 URL。\n- 这次没有用 AI UA 重新请求页面。robots.txt 规则不等于 WAF 是否放行。\n\n## 抓取记录\n\n- `browser` https://www.nativeunion.com/products/reclassic-case-for-iphone → HTTP 200 ，200 ms\n- `robots.txt` https://www.nativeunion.com/robots.txt → HTTP 403 ，180 ms\n- `products.json` https://www.nativeunion.com/products.json?limit=10 → HTTP 403 ，180 ms\n- `product.json` https://www.nativeunion.com/products/reclassic-case-for-iphone.json → HTTP 403 ，180 ms\n- `llms.txt` https://www.nativeunion.com/llms.txt → HTTP 403 ，180 ms\n- `ucp` https://www.nativeunion.com/.well-known/ucp → HTTP 403 ，180 ms\n- `sitemap` https://www.nativeunion.com/sitemap.xml → HTTP 403 ，180 ms\n"
+}

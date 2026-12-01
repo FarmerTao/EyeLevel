@@ -1,4 +1,4 @@
-"""AgentShelf: audits and, later, monitors machine-readable product pages."""
+"""EyeLevel: audits and, later, monitors machine-readable product pages."""
 
 __version__ = "0.1.0"
 

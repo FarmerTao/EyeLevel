@@ -1,7 +1,7 @@
 [project]
-name = "agentshelf"
+name = "eyelevel"
 version = "0.1.0"
-description = "AgentShelf layer 1: audit whether shopping and answer agents can read a product page."
+description = "EyeLevel layer 1: audit whether shopping and answer agents can read a product page."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -18,7 +18,7 @@ dependencies = [
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-agentshelf = "agentshelf.cli:main"
+eyelevel = "eyelevel.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -28,7 +28,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agentshelf = ["data/bots.json"]
+eyelevel = ["data/bots.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

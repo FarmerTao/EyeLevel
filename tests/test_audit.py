@@ -1,13 +1,13 @@
 import json
 
-from agentshelf import DISCLAIMER
-from agentshelf.audit.engine import audit_url
-from agentshelf.audit.extract import analyze_html
-from agentshelf.audit.robots import allowed_for, parse_robots
-from agentshelf.audit.structured import flatten_offers, parse_structured
-from agentshelf.bots import load_bots, match_bot, validate_catalog, load_catalog
-from agentshelf.http_client import FetchResult, ip_is_blocked
-from agentshelf.logs import analyze_log
+from eyelevel import DISCLAIMER
+from eyelevel.audit.engine import audit_url
+from eyelevel.audit.extract import analyze_html
+from eyelevel.audit.robots import allowed_for, parse_robots
+from eyelevel.audit.structured import flatten_offers, parse_structured
+from eyelevel.bots import load_bots, match_bot, validate_catalog, load_catalog
+from eyelevel.http_client import FetchResult, ip_is_blocked
+from eyelevel.logs import analyze_log
 
 PRODUCT_HTML = """<!doctype html>
 <html lang="en">
@@ -117,13 +117,17 @@ def test_catalog_verification_policy():
     assert errors == []
     verified = [bot for bot in load_bots() if bot["verified"]]
     assert verified
-    assert {bot["operator"] for bot in verified} <= {"OpenAI", "Perplexity", "Google"}
+    assert {bot["operator"] for bot in verified} <= {"OpenAI", "Perplexity", "Google", "Microsoft", "Amazon", "Anthropic"}
     extended = next(bot for bot in load_bots() if bot["id"] == "google-extended")
     assert extended["http_probe"] is False
     assert extended["verified"] is True
     assert extended["affects_score"] is False
     claude = next(bot for bot in load_bots() if bot["id"] == "claudebot")
-    assert claude["verified"] is False
+    assert claude["verified"] is True
+    assert claude["example_ua_official"] is False
+    amazon = next(bot for bot in load_bots() if bot["id"] == "amzn-searchbot")
+    assert amazon["verified"] is True
+    assert not any(bot["operator"] == "xAI" for bot in load_bots())
     assert match_bot("Mozilla/5.0 (compatible; Applebot-Extended/1.0)")["id"] == "applebot-extended"
 
 
@@ -220,6 +224,19 @@ def test_audit_reports_real_price_mismatch_and_ignores_training_block():
     assert "REPLACE_WITH_" in report["suggested_jsonld"]
     assert "19.99" in report["suggested_jsonld"]
     assert "NewCondition" not in report["suggested_jsonld"]
+    vendors = {vendor["id"]: vendor for vendor in report["vendors"]}
+    assert vendors["xai"]["readiness"] == "unknown"
+    assert vendors["xai"]["crawlers"] == []
+    assert "GrokBot" not in report["markdown"]
+    openai = vendors["openai"]
+    feed = next(item for item in openai["protocols"] if item["id"] == "product_feed")
+    assert feed["source"].startswith("https://developers.openai.com/commerce/")
+    assert next(field for field in feed["fields"] if field["id"] == "seller_name")["status"] == "not_checked"
+    acp = next(item for item in openai["protocols"] if item["id"] == "acp")
+    assert acp["result"] == "not_checked"
+    google = next(item for item in vendors["google"]["protocols"] if item["id"] == "merchant_listing")
+    assert google["source"].startswith("https://developers.google.com/search/docs/")
+    assert any(field["id"] == "price" and field["status"] == "present" for field in google["fields"])
 
 
 def test_probe_is_labeled_indicative(monkeypatch):

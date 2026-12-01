@@ -8,13 +8,15 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
 
-from agentshelf import DISCLAIMER, PROBE_DISCLAIMER, __version__
-from agentshelf.audit.checks import evaluate, hostpath
-from agentshelf.audit.extract import analyze_html
-from agentshelf.audit.report import render_markdown
-from agentshelf.audit.robots import allowed_for, parse_robots
-from agentshelf.bots import load_bots
-from agentshelf.http_client import BROWSER_UA, FetchResult, HttpClient
+from eyelevel import DISCLAIMER, PROBE_DISCLAIMER, __version__
+from eyelevel.audit.checks import evaluate, hostpath
+from eyelevel.audit.extract import analyze_html
+from eyelevel.audit.report import render_markdown
+from eyelevel.audit.robots import allowed_for, parse_robots
+from eyelevel.audit.structured import first_present, flatten_offers
+from eyelevel.audit.vendors import build_vendors
+from eyelevel.bots import load_bots
+from eyelevel.http_client import BROWSER_UA, FetchResult, HttpClient
 
 MAX_PAGES = 10
 FETCH_BUDGET = 40
@@ -478,6 +480,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         "没有执行无头浏览器，也没有运行页面里的 JavaScript。",
         "分数只根据这次抓到并解析出的内容计算。",
         "Shopify Catalog 是否开通，不能从店面 HTML 看出来。",
+        "厂商小节只引用已核对的官方文档。Feed 文件和结账 API 没有在这次商品页审计里调用。",
         f"sitemap 本次最多抓取 {SITEMAP_DOCS} 个文件，扫描到 {scanned} 个 URL。" + (" 结果被截断。" if truncated else ""),
     ]
     if probe_ua:
@@ -487,7 +490,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
     elapsed_ms = int((datetime.now(timezone.utc) - started).total_seconds() * 1000)
     public_pages = [_public_page(page) for page in pages]
     return {
-        "product": "AgentShelf",
+        "product": "EyeLevel",
         "version": __version__,
         "layer": "audit",
         "audited_at": started.isoformat(),
@@ -525,6 +528,42 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         "fetches": fetches,
         "page_count": len(pages),
         "product_page_count": len(product_pages),
+        "vendors": build_vendors(_vendor_snapshot(score_pages[0] if score_pages else {}, ctx, ucp, ucp_result.status)),
+    }
+
+
+def _vendor_snapshot(page: dict, ctx: dict, ucp: dict | None, ucp_status: int | None) -> dict:
+    facts = page.get("facts") or {}
+    products = facts.get("products") or []
+    offers = flatten_offers(products)
+    real = [offer for offer in offers if offer.get("type") != "AggregateOffer"]
+    priced = [offer for offer in real if offer.get("price")]
+    robots = {}
+    for entry in (ctx.get("robots") or {}).get("entries") or []:
+        paths = entry.get("paths") or []
+        first = paths[0] if paths else {}
+        robots[entry.get("token")] = {"allowed": first.get("allowed"), "rule": first.get("rule")}
+    return {
+        "url": page.get("final_url") or page.get("requested_url"),
+        "name": first_present(products, "name") or facts.get("h1") or facts.get("title"),
+        "description": first_present(products, "description") or facts.get("meta_description"),
+        "brand": first_present(products, "brand"),
+        "image": bool(first_present(products, "images")),
+        "sku": first_present(products, "sku") or next((offer.get("sku") for offer in offers if offer.get("sku")), None),
+        "gtin": first_present(products, "gtin") or next((offer.get("gtin") for offer in offers if offer.get("gtin")), None),
+        "mpn": first_present(products, "mpn"),
+        "price": (priced[0].get("price") if priced else None),
+        "currency": next((offer.get("price_currency") for offer in priced if offer.get("price_currency")), None),
+        "availability": next((offer.get("availability") for offer in real if offer.get("availability")), None),
+        "condition": first_present(products, "item_condition") or next((offer.get("item_condition") for offer in real if offer.get("item_condition")), None),
+        "shipping": any(offer.get("shipping") for offer in offers),
+        "returns": any(offer.get("returns") for offer in offers),
+        "offer": bool(real),
+        "robots": robots,
+        "robots_parseable": bool((ctx.get("robots") or {}).get("parseable")),
+        "robots_error": (ctx.get("robots") or {}).get("error"),
+        "ucp": ucp,
+        "ucp_status": ucp_status,
     }
 
 

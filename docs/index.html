@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EyeLevel · 商品页能被哪些 AI 购物代理读懂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="kicker">第 1 层 · 页面审计</p>
+        <h1>EyeLevel</h1>
+        <p class="lede">
+          检查一个商品页能不能被不同厂商的购物和问答代理抓到、读懂。分数只排列该先改什么，不代表被推荐的概率。
+        </p>
+        <p class="note">
+          这个页面是静态的，可以放在 GitHub Pages 上。它只展示已经保存的 JSON 报告。实时抓取要在你自己的机器上跑
+          <code>eyelevel audit</code> 或本机 API，因为浏览器直接请求别人的网站会被 CORS 拦住，也不能安全地代你抓内网地址。
+        </p>
+      </header>
+
+      <section class="grid">
+        <article>
+          <h2>共享检查</h2>
+          <p>可访问性、原始 HTML、结构化数据、价格一致性、sitemap 和内容启发式。训练类爬虫被拒绝只记备注。</p>
+        </article>
+        <article>
+          <h2>按厂商</h2>
+          <p>OpenAI、Google、xAI、Perplexity、Microsoft、Anthropic、Amazon。只引用已核对的官方文档。没有字段表就标未知，不编造。</p>
+        </article>
+        <article>
+          <h2>本地审计</h2>
+          <p><code>pip install -e .</code> 之后运行 <code>eyelevel audit URL</code>。日志核对用 <code>eyelevel logs</code>。</p>
+        </article>
+      </section>
+
+      <section class="demo">
+        <div class="row">
+          <h2>已保存的报告</h2>
+          <div class="switch" id="switch"></div>
+        </div>
+        <p id="status" class="status">正在读取报告…</p>
+        <div id="report"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

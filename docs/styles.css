@@ -1,0 +1,58 @@
+:root {
+  color: #1c1915;
+  background: #f3efe6;
+  font-family: "Noto Sans SC", sans-serif;
+}
+body { margin: 0; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, h2, h3 { font-family: "Noto Serif SC", serif; font-weight: 650; }
+h1 { font-size: 56px; margin: 8px 0; }
+.kicker { letter-spacing: 0.16em; color: #0f5e56; font-size: 14px; }
+.lede { font-size: 18px; max-width: 40rem; }
+.note, .status { color: #5c564c; }
+code, .mono { font-family: "IBM Plex Mono", monospace; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+article, .card, .banner {
+  background: #f7f3ec;
+  border: 1px solid #d9d0c2;
+  border-radius: 24px;
+  padding: 16px 18px;
+}
+.demo { margin-top: 28px; }
+.row, .head, .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row { justify-content: space-between; }
+button {
+  border: 1px solid #1c1915;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button[aria-pressed="true"] { background: #1c1915; color: #f4efe6; }
+.banner { background: #fff8e8; border-color: #e0c48a; }
+.score {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.score-num {
+  background: #1c1915;
+  color: #f6f1e8;
+  border-radius: 24px;
+  padding: 18px;
+}
+.score-num strong { display: block; font-family: "Noto Serif SC", serif; font-size: 64px; line-height: 1; }
+.tag { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.ready { background: #e3efe4; color: #245533; }
+.partial { background: #f6edc8; color: #6d5310; }
+.gaps { background: #fde3cf; color: #8a3d12; }
+.unknown, .not_checked { background: #ece7df; color: #3d3832; }
+ul { padding-left: 18px; }
+a { color: #0f5e56; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px 6px 0; border-top: 1px solid #e4dccf; vertical-align: top; }
+@media (max-width: 700px) {
+  h1 { font-size: 40px; }
+  .score { grid-template-columns: 1fr; }
+}

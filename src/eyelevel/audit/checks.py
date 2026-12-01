@@ -11,7 +11,7 @@ import re
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 
-from agentshelf.audit.structured import first_present, flatten_offers
+from eyelevel.audit.structured import first_present, flatten_offers
 
 MERCHANT_DOC = "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
 WEIGHTS = {

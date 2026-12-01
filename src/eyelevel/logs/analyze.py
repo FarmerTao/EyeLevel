@@ -9,8 +9,8 @@ from collections import Counter
 
 import httpx
 
-from agentshelf.bots import load_bots, match_bot
-from agentshelf.logs.report import render_log_markdown
+from eyelevel.bots import load_bots, match_bot
+from eyelevel.logs.report import render_log_markdown
 
 COMBINED = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[[^\]]+\] "(?P<method>[A-Z]+) (?P<url>\S+) [^"]*" (?P<status>\d{3}) \S+ "(?P<referer>[^"]*)" "(?P<ua>.*)"\s*$'
@@ -120,7 +120,7 @@ def analyze_log(text: str, *, bots: list[dict] | None = None, fetch_text=None) -
         bucket["statuses"] = dict(bucket["statuses"])
         by_bot_list.append(bucket)
     report = {
-        "product": "AgentShelf",
+        "product": "EyeLevel",
         "kind": "logs",
         "disclaimer": LOG_DISCLAIMER,
         "summary": summary,
@@ -159,7 +159,7 @@ def _list_ok(url, networks) -> bool:
 
 
 def _fetch_text(url: str) -> str:
-    response = httpx.get(url, timeout=12.0, follow_redirects=True, headers={"User-Agent": "AgentShelf/0.1 log-audit"})
+    response = httpx.get(url, timeout=12.0, follow_redirects=True, headers={"User-Agent": "EyeLevel/0.1 log-audit"})
     response.raise_for_status()
     return response.text
 

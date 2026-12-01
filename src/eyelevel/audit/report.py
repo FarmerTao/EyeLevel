@@ -2,12 +2,60 @@
 
 from __future__ import annotations
 
-from agentshelf import DISCLAIMER
+from eyelevel import DISCLAIMER
+
+
+def _vendor_lines(vendors: list[dict]) -> list[str]:
+    lines = ["## 厂商", ""]
+    if not vendors:
+        lines.append("这次没有生成厂商小节。")
+        lines.append("")
+        return lines
+    lines.append("每一家只列出已核对文档里的爬虫和字段。`not_checked` 表示 feed 或 API 这次没有调用，不是页面失败。")
+    lines.append("")
+    for vendor in vendors:
+        verified = "已核对官方文档" if vendor.get("verified") else "爬虫身份未核实"
+        lines.append(f"### {vendor.get('name')} · {vendor.get('readiness_label')} ({vendor.get('readiness')})")
+        lines.append("")
+        lines.append(f"- 文档状态：{verified}，核对日期 {vendor.get('checked_on')}")
+        lines.append(f"- 说明：{vendor.get('summary')}")
+        sources = vendor.get("sources") or []
+        if sources:
+            lines.append("- 来源：" + " ".join(f"<{url}>" for url in sources))
+        lines.append("")
+        crawlers = vendor.get("crawlers") or []
+        if crawlers:
+            lines.append("| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |")
+            lines.append("| --- | --- | --- | --- | --- | --- |")
+            for row in crawlers:
+                lines.append(
+                    f"| `{row.get('token')}` | {row.get('role')} | {'是' if row.get('affects_readiness') else '否'} | "
+                    f"{'是' if row.get('verified') else '否'} | {row.get('status')} | {row.get('evidence')} |"
+                )
+            lines.append("")
+        else:
+            lines.append("没有写入爬虫 token。")
+            lines.append("")
+        for protocol in vendor.get("protocols") or []:
+            lines.append(f"#### {protocol.get('name')} · {protocol.get('result_label')}")
+            lines.append("")
+            lines.append(f"- 来源：<{protocol.get('source')}>")
+            lines.append(f"- 文档已核对：{'是' if protocol.get('verified') else '否'}")
+            lines.append(f"- 说明：{protocol.get('note')}")
+            fields = protocol.get("fields") or []
+            if not fields:
+                lines.append("- 字段：该来源没有给出可核对的字段表。")
+            for field in fields:
+                lines.append(
+                    f"- `{field.get('id')}` {field.get('level')} / {field.get('scope')} / {field.get('status')}：{field.get('evidence')}"
+                )
+            lines.append("")
+    return lines
 
 
 def render_markdown(report: dict) -> str:
     lines = [
-        "# AgentShelf 审计报告",
+        "# EyeLevel 审计报告",
         "",
         f"> {report.get('disclaimer') or DISCLAIMER}",
         "",
@@ -59,6 +107,8 @@ def render_markdown(report: dict) -> str:
         lines.append(f"- 为什么和代理有关：{issue.get('why')}")
         lines.append(f"- 修复：{issue.get('fix')}")
         lines.append("")
+
+    lines.extend(_vendor_lines(report.get("vendors") or []))
 
     if report.get("suggested_jsonld"):
         lines.extend(

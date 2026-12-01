@@ -1,4 +1,4 @@
-"""Command line entry point: `agentshelf audit` and `agentshelf logs`."""
+"""Command line entry point: `eyelevel audit` and `eyelevel logs`."""
 
 from __future__ import annotations
 
@@ -7,16 +7,16 @@ import json
 import sys
 from pathlib import Path
 
-from agentshelf import __version__
-from agentshelf.audit import audit_url
-from agentshelf.bots import load_catalog
-from agentshelf.layers import LAYERS
-from agentshelf.logs import analyze_log
+from eyelevel import __version__
+from eyelevel.audit import audit_url
+from eyelevel.bots import load_catalog
+from eyelevel.layers import LAYERS
+from eyelevel.logs import analyze_log
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="agentshelf", description="AgentShelf 第 1 层：商品页可读性审计")
-    parser.add_argument("--version", action="version", version=f"AgentShelf {__version__}")
+    parser = argparse.ArgumentParser(prog="eyelevel", description="EyeLevel 第 1 层：商品页可读性审计")
+    parser.add_argument("--version", action="version", version=f"EyeLevel {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     audit = sub.add_parser("audit", help="审计一个页面 URL")

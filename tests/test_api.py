@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from agentshelf import DISCLAIMER, api
+from eyelevel import DISCLAIMER, api
 
 
 def test_audit_route_uses_engine(monkeypatch):
@@ -25,6 +25,6 @@ def test_audit_route_rejects_non_http():
 
 def test_health_and_catalog():
     client = TestClient(api.app)
-    assert client.get("/api/health").json()["product"] == "AgentShelf"
+    assert client.get("/api/health").json()["product"] == "EyeLevel"
     bots = client.get("/api/meta").json()["bots"]["bots"]
     assert any(bot["id"] == "oai-searchbot" and bot["verified"] for bot in bots)

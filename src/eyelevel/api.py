@@ -9,13 +9,13 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from agentshelf import __version__
-from agentshelf.audit import audit_url
-from agentshelf.bots import load_catalog
-from agentshelf.layers import LAYERS
-from agentshelf.logs import analyze_log
+from eyelevel import __version__
+from eyelevel.audit import audit_url
+from eyelevel.bots import load_catalog
+from eyelevel.layers import LAYERS
+from eyelevel.logs import analyze_log
 
-app = FastAPI(title="AgentShelf", version=__version__)
+app = FastAPI(title="EyeLevel", version=__version__)
 
 
 class AuditRequest(BaseModel):
@@ -25,7 +25,7 @@ class AuditRequest(BaseModel):
 
 
 def dist_dir() -> Path | None:
-    override = os.environ.get("AGENTSHELF_WEB_DIST")
+    override = os.environ.get("EYELEVEL_WEB_DIST")
     if override:
         path = Path(override)
         return path if path.is_dir() else None
@@ -39,12 +39,12 @@ def dist_dir() -> Path | None:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "product": "AgentShelf", "version": __version__, "layer": "audit"}
+    return {"ok": True, "product": "EyeLevel", "version": __version__, "layer": "audit"}
 
 
 @app.get("/api/meta")
 def meta() -> dict:
-    return {"product": "AgentShelf", "version": __version__, "layers": LAYERS, "bots": load_catalog()}
+    return {"product": "EyeLevel", "version": __version__, "layers": LAYERS, "bots": load_catalog()}
 
 
 @app.post("/api/audit")
@@ -69,7 +69,7 @@ def index():
     dist = dist_dir()
     if dist and (dist / "index.html").is_file():
         return FileResponse(dist / "index.html")
-    return {"product": "AgentShelf", "message": "前端还没有构建。API 在 /api/audit 。"}
+    return {"product": "EyeLevel", "message": "前端还没有构建。API 在 /api/audit 。"}
 
 
 @app.get("/{path:path}")

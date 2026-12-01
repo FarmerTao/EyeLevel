@@ -1,4 +1,4 @@
-"""Roadmap for later AgentShelf layers.
+"""Roadmap for later EyeLevel layers.
 
 Only the audit layer is implemented. Planned entries have no package and no
 behavior, so they cannot be mistaken for a working feed audit or experiment.
@@ -9,7 +9,7 @@ LAYERS = [
         "id": "audit",
         "name": "页面可读性审计",
         "status": "current",
-        "package": "agentshelf.audit",
+        "package": "eyelevel.audit",
         "summary": "抓取页面，检查代理能否读取商品信息，并给出有证据的修复顺序。",
     },
     {

@@ -81,6 +81,30 @@ type Report = {
   fetches: { label: string; url: string; status: number | null; elapsed_ms: number; error?: string | null }[];
   markdown: string;
   discovery: { urls_scanned: number; truncated: boolean; sitemap_found: boolean; llms_txt: { status: number | null; excerpt?: string } };
+  vendors?: VendorProfile[];
+};
+
+type VendorField = {
+  id: string;
+  label: string;
+  level: string;
+  scope: string;
+  status: string;
+  evidence: string;
+  source: string;
+};
+
+type VendorProfile = {
+  id: string;
+  name: string;
+  verified: boolean;
+  checked_on: string;
+  readiness: string;
+  readiness_label: string;
+  summary: string;
+  sources: string[];
+  crawlers: { token: string; role: string; affects_readiness: boolean; verified: boolean; status: string; evidence: string }[];
+  protocols: { id: string; name: string; source: string; verified: boolean; result: string; result_label: string; note: string; fields: VendorField[] }[];
 };
 
 type Bot = {
@@ -134,7 +158,7 @@ export default function App() {
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm tracking-[0.18em] text-[#0f5e56]">第 1 层 · 页面审计</p>
-          <h1 className="serif mt-1 text-4xl text-[#1c1915] sm:text-5xl">AgentShelf</h1>
+          <h1 className="serif mt-1 text-4xl text-[#1c1915] sm:text-5xl">EyeLevel</h1>
           <p className="mt-2 max-w-xl text-[#5c564c]">
             检查购物和问答代理能不能抓到、读懂这个商品页。分数只用来排修复顺序。
           </p>
@@ -280,6 +304,86 @@ function AuditPanel() {
   );
 }
 
+const READINESS_TONE: Record<string, string> = {
+  ready: "bg-[#e3efe4] text-[#245533]",
+  partial: "bg-[#f6edc8] text-[#6d5310]",
+  gaps: "bg-[#fde3cf] text-[#8a3d12]",
+  unknown: "bg-[#ece7df] text-[#3d3832]",
+  not_checked: "bg-[#ece7df] text-[#3d3832]",
+};
+
+function VendorProfiles({ vendors }: { vendors: VendorProfile[] }) {
+  if (!vendors.length) return null;
+  return (
+    <section className="space-y-3">
+      <h2 className="serif text-2xl">按厂商</h2>
+      <p className="text-sm text-[#5c564c]">
+        共享检查仍在上面。这里只引用已核对的官方文档。Feed 文件和结账 API 标成未检查，不当成页面失败。
+      </p>
+      {vendors.map((vendor) => (
+        <article key={vendor.id} className="rounded-3xl border border-[#d9d0c2] bg-[#f7f3ec] p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-medium">{vendor.name}</h3>
+            <span className={`rounded-full px-2 py-0.5 text-xs ${READINESS_TONE[vendor.readiness] || READINESS_TONE.unknown}`}>
+              {vendor.readiness_label}
+            </span>
+            <span className="text-xs text-[#6a645b]">{vendor.verified ? "文档已核对" : "爬虫身份未核实"} · {vendor.checked_on}</span>
+          </div>
+          <p className="mt-2 text-sm text-[#4e4942]">{vendor.summary}</p>
+          <ul className="mt-2 space-y-1 text-xs text-[#5c564c]">
+            {vendor.sources.map((url) => (
+              <li key={url}>
+                <a className="underline" href={url}>
+                  {url}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {vendor.crawlers.length > 0 && (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="text-xs text-[#6a645b]">
+                  <tr>
+                    <th className="py-1 pr-3">token</th>
+                    <th className="py-1 pr-3">角色</th>
+                    <th className="py-1 pr-3">结果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {vendor.crawlers.map((row) => (
+                    <tr key={row.token} className="border-t border-[#e4dccf]">
+                      <td className="py-1 pr-3 mono text-xs">{row.token}</td>
+                      <td className="py-1 pr-3">{row.role}{row.affects_readiness ? "" : " · 不计就绪"}</td>
+                      <td className="py-1 pr-3">{row.status} · {row.evidence}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <div className="mt-3 space-y-3">
+            {vendor.protocols.map((protocol) => (
+              <div key={protocol.id}>
+                <p className="text-sm font-medium">
+                  {protocol.name} · {protocol.result_label}
+                </p>
+                <p className="text-sm text-[#5c564c]">{protocol.note}</p>
+                <ul className="mt-1 space-y-1 text-sm">
+                  {protocol.fields.map((field) => (
+                    <li key={field.id}>
+                      <span className="mono text-xs">{field.id}</span> {field.level}/{field.scope}/{field.status}：{field.evidence}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 function ReportView({ report }: { report: Report }) {
   const score = report.scores.overall;
   return (
@@ -304,13 +408,13 @@ function ReportView({ report }: { report: Report }) {
             <div className="flex gap-2">
               <button
                 className="rounded-full border border-[#1c1915] px-3 py-1.5 text-sm"
-                onClick={() => download("agentshelf-report.json", JSON.stringify(report, null, 2), "application/json")}
+                onClick={() => download("eyelevel-report.json", JSON.stringify(report, null, 2), "application/json")}
               >
                 导出 JSON
               </button>
               <button
                 className="rounded-full bg-[#1c1915] px-3 py-1.5 text-sm text-white"
-                onClick={() => download("agentshelf-report.md", report.markdown, "text/markdown")}
+                onClick={() => download("eyelevel-report.md", report.markdown, "text/markdown")}
               >
                 导出 Markdown
               </button>
@@ -346,6 +450,7 @@ function ReportView({ report }: { report: Report }) {
           </article>
         ))}
       </section>
+      <VendorProfiles vendors={report.vendors || []} />
       <section>
         <h2 className="serif mb-3 text-2xl">先改这些</h2>
         {report.issues.length === 0 ? (
@@ -519,8 +624,8 @@ function LogsPanel() {
             <Stat label="只能看 UA" value={summary.ua_only} />
           </div>
           <div className="mt-4 flex gap-2">
-            <button className="rounded-full border border-[#1c1915] px-3 py-1.5 text-sm" onClick={() => download("agentshelf-logs.json", JSON.stringify(report, null, 2), "application/json")}>导出 JSON</button>
-            <button className="rounded-full bg-[#1c1915] px-3 py-1.5 text-sm text-white" onClick={() => download("agentshelf-logs.md", String(report?.markdown || ""), "text/markdown")}>导出 Markdown</button>
+            <button className="rounded-full border border-[#1c1915] px-3 py-1.5 text-sm" onClick={() => download("eyelevel-logs.json", JSON.stringify(report, null, 2), "application/json")}>导出 JSON</button>
+            <button className="rounded-full bg-[#1c1915] px-3 py-1.5 text-sm text-white" onClick={() => download("eyelevel-logs.md", String(report?.markdown || ""), "text/markdown")}>导出 Markdown</button>
           </div>
         </section>
       )}

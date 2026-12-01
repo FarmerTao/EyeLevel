@@ -1,4 +1,4 @@
-from agentshelf.cli import main
+from eyelevel.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

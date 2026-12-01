@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from agentshelf.audit.structured import parse_structured
+from eyelevel.audit.structured import parse_structured
 
 PRICE_RE = re.compile(
     r"(?P<cur>USD|EUR|GBP|CNY|US\$|\$|€|£|¥)\s*(?P<num>\d{1,6}(?:[.,]\d{3})*(?:[.,]\d{2})?)"
