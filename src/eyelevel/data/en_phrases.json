@@ -504,7 +504,7 @@
   "内容质量": "Content quality",
   "可发现性": "Discovery",
   "可见文本": "Visible text",
-  "可访问性": "Access",
+  "可访问性": "Accessibility",
   "响应偏慢": "Slow response",
   "响应时间": "Response time",
   "商品字段": "Product fields",
@@ -563,5 +563,12 @@
   "语言": "Language",
   "否": "no",
   "无": "none",
-  "是": "yes"
+  "是": "yes",
+  "| 机器人 | 运营商 | 命中 | 已核实 | 疑似伪造 | 仅 UA | 清单匹配但未核实 |": "| Bot | Operator | Hits | Verified | Suspected spoof | UA only | Range match, unverified |",
+  "| 机器人 | 已核实 | 计入分数 | HTTP | 挑战页 | 标题 | 说明 |": "| Bot | Verified | Affects score | HTTP | Challenge page | Title | Note |",
+  "| token | 运营商 | 用途 | 计入分数 | 已核实 | 结果 |": "| token | Operator | Purpose | Affects score | Verified | Result |",
+  "| token | 角色 | 计入就绪 | 已核实 | 结果 | 证据 |": "| token | Role | Affects readiness | Verified | Result | Evidence |",
+  "| 分类 | 分数 | 权重 | 说明 |": "| Category | Score | Weight | Note |",
+  "商品 HTML 来自 2026-11-30 17:37 UTC 对同一 URL 的一次成功下载（HTTP 200，2,324,910 字节）。访问耗时未测量。生成这份样本时，同一环境再请求 Native Union 会被 Cloudflare 挑战（HTTP 403）或 Shopify 429，因此 robots.txt、sitemap、products.json 与 UCP 反映的是当前拦截。更早一次审计曾读到 robots.txt HTTP 200，且该商品 URL 出现在已抓 sitemap 分片中（lastmod 示例 2026-12-01T01:53:25+08:00）；那些正文没有保存，所以没有写进这次重放。": "The product HTML comes from one successful download of the same URL on 2026-11-30 17:37 UTC (HTTP 200, 2,324,910 bytes). Elapsed time was not measured. While this sample was generated, requesting Native Union again from the same environment hit a Cloudflare challenge (HTTP 403) or a Shopify 429, so robots.txt, the sitemap, products.json, and UCP reflect that current block. An earlier audit did read robots.txt with HTTP 200, and this product URL appeared in a fetched sitemap shard (lastmod example 2026-12-01T01:53:25+08:00). That body was not saved, so it is not part of this replay.",
+  "重放的 HTML，没有实测耗时": "Replayed HTML; elapsed time was not measured"
 }

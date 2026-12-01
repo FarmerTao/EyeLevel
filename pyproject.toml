@@ -28,7 +28,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-eyelevel = ["data/bots.json"]
+eyelevel = ["data/bots.json", "data/en_phrases.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

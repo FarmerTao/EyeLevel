@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
 
 from eyelevel import DISCLAIMER, PROBE_DISCLAIMER, __version__
+from eyelevel.i18n import localize, normalize_lang, say
 from eyelevel.audit.checks import evaluate, hostpath
 from eyelevel.audit.extract import analyze_html
 from eyelevel.audit.report import render_markdown
@@ -31,8 +32,17 @@ CHALLENGE_MARKERS = (
 )
 
 
-def audit_url(url: str, *, probe_ua: bool = False, max_pages: int = 3, fetcher=None, bots: list[dict] | None = None) -> dict:
-    normalized = normalize_url(url)
+def audit_url(
+    url: str,
+    *,
+    probe_ua: bool = False,
+    max_pages: int = 3,
+    fetcher=None,
+    bots: list[dict] | None = None,
+    lang: str = "en",
+) -> dict:
+    chosen = normalize_lang(lang)
+    normalized = normalize_url(url, lang=chosen)
     max_pages = max(1, min(MAX_PAGES, int(max_pages)))
     catalog = bots if bots is not None else load_bots()
     own = fetcher is None
@@ -43,18 +53,18 @@ def audit_url(url: str, *, probe_ua: bool = False, max_pages: int = 3, fetcher=N
         if own and hasattr(client, "close"):
             client.close()
     report["markdown"] = render_markdown(report)
-    return report
+    return localize(report, chosen)
 
 
-def normalize_url(url: str) -> str:
+def normalize_url(url: str, *, lang: str = "en") -> str:
     text = (url or "").strip()
     if not text:
-        raise ValueError("请输入 URL")
+        raise ValueError(say(lang, "请输入 URL"))
     if not re.match(r"^[a-z][a-z0-9+.-]*://", text, re.I):
         text = "https://" + text
     parts = urlsplit(text)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
-        raise ValueError("只接受 http 或 https 的公开页面 URL")
+        raise ValueError(say(lang, "只接受 http 或 https 的公开页面 URL"))
     return text
 
 

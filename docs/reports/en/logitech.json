@@ -1,0 +1,1853 @@
+{
+  "product": "EyeLevel",
+  "version": "0.1.0",
+  "layer": "audit",
+  "audited_at": "2026-12-01T03:04:57.842199+00:00",
+  "input_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+  "normalized_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+  "probe_ua": false,
+  "disclaimer": "This score only ranks what to fix first. It is not the chance that an AI shopping or Q&A agent will recommend the product.",
+  "limitations": [
+    "This score only ranks what to fix first. It is not the chance that an AI shopping or Q&A agent will recommend the product.",
+    "No headless browser was run, and JavaScript on the page was not executed.",
+    "The score uses only what this run fetched and parsed.",
+    "Whether Shopify Catalog is enabled cannot be told from storefront HTML.",
+    "The vendor section cites only official docs that were checked. Feed files and checkout APIs were not called in this product-page audit.",
+    "For the sitemap, this run fetches at most 4 files, scanning 1441 URLs.",
+    "This run did not request the page again with AI UAs. A robots.txt rule does not say whether the WAF allows the fetch."
+  ],
+  "elapsed_ms": 4083,
+  "platform": {
+    "name": "unknown",
+    "signals": [],
+    "endpoints": [
+      {
+        "name": "products.json",
+        "url": "https://www.logitech.com/products.json?limit=10",
+        "status": 200,
+        "error": null,
+        "sample": {
+          "count": 0
+        }
+      }
+    ],
+    "ucp": null
+  },
+  "scores": {
+    "overall": 89,
+    "formula": "Overall score = applicable category scores × weight / sum of weights. Checks that do not apply stay out of that category's denominator. Categories with no score stay out of the overall score.",
+    "weights": {
+      "access": 0.2,
+      "rendering": 0.15,
+      "structured_data": 0.3,
+      "consistency": 0.15,
+      "discovery": 0.1,
+      "content": 0.1
+    },
+    "categories": [
+      {
+        "id": "access",
+        "label": "Accessibility",
+        "score": 100,
+        "weight": 0.2,
+        "heuristic": false,
+        "rubric": "Score this run from the HTTP status, elapsed time, meta robots, X-Robots-Tag, and whether shopping/Q&A robots tokens allow the path. Training tokens are recorded only; refusing training does not deduct points. When UA probing is off, live blocks are not counted in this item.",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "access.https",
+            "label": "Final URL uses HTTPS",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+          },
+          {
+            "id": "access.status",
+            "label": "HTTP status",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: HTTP 200"
+          },
+          {
+            "id": "access.timing",
+            "label": "Response time",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 634 ms"
+          },
+          {
+            "id": "access.challenge",
+            "label": "Browser UA was not stopped by a challenge page",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No challenge-page marker seen"
+          },
+          {
+            "id": "access.meta_robots",
+            "label": "meta robots",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: robots: index,follow"
+          },
+          {
+            "id": "access.x_robots",
+            "label": "X-Robots-Tag",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: no X-Robots-Tag"
+          },
+          {
+            "id": "access.robots_shopping",
+            "label": "Shopping/Q&A robots tokens",
+            "earned": 25.0,
+            "max_points": 25,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/robots.txt: Scoring tokens 12 items. Blocked: none。"
+          }
+        ]
+      },
+      {
+        "id": "rendering",
+        "label": "Raw HTML",
+        "score": 100,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "Only the raw HTML is read. JavaScript is not run. If price or availability appears only in JSON-LD or embedded JSON, that is noted as such and is not treated as already visible in a browser.",
+        "earned": 100.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "rendering.title",
+            "label": "title",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech"
+          },
+          {
+            "id": "rendering.h1",
+            "label": "h1",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "rendering.visible_text",
+            "label": "Visible text length",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: After removing script/style, about 7284 characters. Excerpt: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech SKIP TO MAIN CONTENT Cyber Monday: Up to 60% off Logitech G Business Education Outlet Support US,en Shop Shop by category"
+          },
+          {
+            "id": "rendering.price_visible",
+            "label": "Visible or meta price in the raw HTML",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text=75.99 $; Visible text=99.99 $; Visible text=250 $"
+          },
+          {
+            "id": "rendering.price_machine",
+            "label": "Machine-readable price in the raw HTML",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Structured data or embedded JSON price: 75.99"
+          },
+          {
+            "id": "rendering.availability",
+            "label": "Availability signal in the raw HTML",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text=in stock"
+          },
+          {
+            "id": "rendering.js_shell",
+            "label": "Not only a JavaScript shell",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text 7284 characters; structured products 1 items; embedded product JSON 0 items"
+          }
+        ]
+      },
+      {
+        "id": "structured_data",
+        "label": "Structured data",
+        "score": 86,
+        "weight": 0.3,
+        "heuristic": false,
+        "rubric": "Check Product / ProductGroup in the raw HTML against the required / recommended properties in Google's merchant listing docs. Docs: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing . This is not a Google review.",
+        "earned": 86.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "structured.product",
+            "label": "Product or ProductGroup",
+            "earned": 12.0,
+            "max_points": 12,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 1 product nodes, syntax: json-ld; types: ['Product']"
+          },
+          {
+            "id": "structured.name",
+            "label": "name",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "structured.image",
+            "label": "image",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png"
+          },
+          {
+            "id": "structured.offers",
+            "label": "offers",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2 Offers, types ['AggregateOffer', 'Offer']"
+          },
+          {
+            "id": "structured.price",
+            "label": "offers.price",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Price: 75.99"
+          },
+          {
+            "id": "structured.currency",
+            "label": "offers.priceCurrency",
+            "earned": 8.0,
+            "max_points": 8,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Currency: USD"
+          },
+          {
+            "id": "structured.description",
+            "label": "description",
+            "earned": 0.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No description"
+          },
+          {
+            "id": "structured.brand",
+            "label": "brand",
+            "earned": 5.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Logitech"
+          },
+          {
+            "id": "structured.sku",
+            "label": "sku",
+            "earned": 4.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 910-007500"
+          },
+          {
+            "id": "structured.identifier",
+            "label": "gtin or mpn",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: gtin=none; mpn=910-007500"
+          },
+          {
+            "id": "structured.availability",
+            "label": "offers.availability",
+            "earned": 6.0,
+            "max_points": 6,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2/2 Offers have availability; example https://schema.org/InStock"
+          },
+          {
+            "id": "structured.condition",
+            "label": "offers.itemCondition",
+            "earned": 2.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Product itemCondition=NewCondition; 0/2 Offers have this field"
+          },
+          {
+            "id": "structured.shipping",
+            "label": "shippingDetails",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No shippingDetails"
+          },
+          {
+            "id": "structured.returns",
+            "label": "hasMerchantReturnPolicy",
+            "earned": 0.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No hasMerchantReturnPolicy"
+          },
+          {
+            "id": "structured.rating",
+            "label": "aggregateRating or review",
+            "earned": 2.0,
+            "max_points": 2,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Has a rating or reviews"
+          },
+          {
+            "id": "structured.attributes",
+            "label": "color / size / material",
+            "earned": 3.0,
+            "max_points": 3,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: color=Black"
+          },
+          {
+            "id": "structured.variants",
+            "label": "Variants",
+            "earned": 4.0,
+            "max_points": 4,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Has ProductGroup, hasVariant, or model"
+          }
+        ]
+      },
+      {
+        "id": "consistency",
+        "label": "Consistency",
+        "score": 90,
+        "weight": 0.15,
+        "heuristic": false,
+        "rubric": "Compare only the structured price, visible price, Open Graph, and Shopify .json actually parsed this run. A mismatch is recorded as a difference. If one side is missing, it is recorded as not comparable. Agreement is not invented.",
+        "earned": 90.0,
+        "max_points": 100,
+        "checks": [
+          {
+            "id": "consistency.price",
+            "label": "Prices match",
+            "earned": 40.0,
+            "max_points": 40,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Structured price ['75.99']; visible/meta ['75.99', '99.99', '250']; Shopify JSON none"
+          },
+          {
+            "id": "consistency.availability",
+            "label": "Availability matches",
+            "earned": 30.0,
+            "max_points": 30,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Both sides have ['in']"
+          },
+          {
+            "id": "consistency.title",
+            "label": "name and h1",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: name matches h1: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "consistency.og_title",
+            "label": "og:title",
+            "earned": 0.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech"
+          }
+        ]
+      },
+      {
+        "id": "discovery",
+        "label": "Discovery",
+        "score": 72,
+        "weight": 0.1,
+        "heuristic": false,
+        "rubric": "Check robots.txt, the sitemap shards actually fetched, canonical, and hreflang. If the sitemap scan is incomplete, \"not found\" is not reported as \"not indexed\". llms.txt is informational only and is not scored.",
+        "earned": 65.0,
+        "max_points": 90,
+        "checks": [
+          {
+            "id": "discovery.canonical",
+            "label": "canonical",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s"
+          },
+          {
+            "id": "discovery.hreflang",
+            "label": "Language",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 20 hreflang values, example {'lang': 'es-ar', 'href': 'https://www.logitech.com/es-ar/shop/p/mx-master-3s'}"
+          },
+          {
+            "id": "discovery.robots_file",
+            "label": "robots.txt",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/robots.txt: HTTP 200, rule groups parsed. Sitemap directives 3 entries."
+          },
+          {
+            "id": "discovery.sitemap",
+            "label": "sitemap",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/sitemap.xml: https://www.logitech.com/sitemap.xml is a urlset, read 828 URLs; https://www.logitech.com/sitemap_index.xml is an index, with 104 child addresses; https://www.logitech.com/sitemap-image.xml → HTTP 404; https://www.logitech.com/fr-fr/sitemap.xml is a urlset, read 613 URLs"
+          },
+          {
+            "id": "discovery.url_listed",
+            "label": "Whether the product URL appears in a fetched sitemap shard",
+            "earned": 0.0,
+            "max_points": 25,
+            "applicable": true,
+            "heuristic": false,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Found in the fetched sitemap 0/1。 not seen in the fetched shards: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+          },
+          {
+            "id": "discovery.lastmod",
+            "label": "lastmod",
+            "earned": 0,
+            "max_points": 10,
+            "applicable": false,
+            "heuristic": false,
+            "evidence": "No matches, so lastmod is not scored"
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "Content quality",
+        "score": 76,
+        "weight": 0.1,
+        "heuristic": true,
+        "rubric": "Heuristic. Title length, description length, specs, compatibility, and policy links estimate whether an agent can match buying intent. Failure does not mean the page cannot be recommended.",
+        "earned": 65.0,
+        "max_points": 85,
+        "checks": [
+          {
+            "id": "content.title_length",
+            "label": "Title length",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Title used for the check (30 characters): MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "content.title_specific",
+            "label": "Title is not a placeholder",
+            "earned": 15.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition"
+          },
+          {
+            "id": "content.description",
+            "label": "Description length",
+            "earned": 20.0,
+            "max_points": 20,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 156 characters. Source excerpt: Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more"
+          },
+          {
+            "id": "content.specs",
+            "label": "Spec table or spec heading",
+            "earned": 0.0,
+            "max_points": 15,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No table / dl / specifications heading"
+          },
+          {
+            "id": "content.compatibility",
+            "label": "Compatibility",
+            "earned": 0,
+            "max_points": 15,
+            "applicable": false,
+            "heuristic": true,
+            "evidence": "The page text names a model or a connector. This does not look like an accessory page, so this item is not scored."
+          },
+          {
+            "id": "content.faq",
+            "label": "FAQ",
+            "earned": 0.0,
+            "max_points": 5,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No FAQ"
+          },
+          {
+            "id": "content.policy",
+            "label": "Return or shipping policy link",
+            "earned": 10.0,
+            "max_points": 10,
+            "applicable": true,
+            "heuristic": true,
+            "evidence": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/my-account/order-faqs#returns-and-cancellations"
+          }
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "consistency.og_title",
+      "severity": "medium",
+      "category": "consistency",
+      "title": "og:title does not match the product name",
+      "evidence": "og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech",
+      "why": "Some fetches read Open Graph first. When it conflicts with the product name on the page, the cited title is wrong.",
+      "fix": "Use the product name for og:title. Do not write only a site slogan.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "discovery.url_listed",
+      "severity": "medium",
+      "category": "discovery",
+      "title": "This product URL is not in the fetched sitemap shards",
+      "evidence": "Found in the fetched sitemap 0/1。 not seen in the fetched shards: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "why": "Only shards that were actually downloaded are reported here. Without a full crawl, this cannot say the URL is definitely absent from the sitemap.",
+      "fix": "Put the product's final URL in the sitemap, and on the next audit confirm it shows up in a fetched shard.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.description",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "Missing description",
+      "evidence": "No description",
+      "why": "A description helps an agent tell similar products apart.",
+      "fix": "Write a real product description. Do not just repeat the title.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.returns",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "Missing hasMerchantReturnPolicy",
+      "evidence": "No hasMerchantReturnPolicy",
+      "why": "Return terms are a field shopping agents often use when they show buying advice.",
+      "fix": "Put the return window, cost, and method in MerchantReturnPolicy, and link to the real policy page.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.shipping",
+      "severity": "medium",
+      "category": "structured_data",
+      "title": "Missing shippingDetails",
+      "evidence": "No shippingDetails",
+      "why": "Shipping cost and delivery time affect whether an agent can put the product in an answer where it can be bought.",
+      "fix": "Fill OfferShippingDetails with the merchant's real shipping cost. Do not leave an empty object as filler.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "content.specs",
+      "severity": "low",
+      "category": "content",
+      "title": "No clear specifications section",
+      "evidence": "No table / dl / specifications heading",
+      "why": "Heuristic: whether an accessory fits often depends on the connector, the size, and the compatibility list, not on marketing lines.",
+      "fix": "Write the specs in a table or a definition list, and give it a Specifications heading.",
+      "heuristic": true,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "structured.condition",
+      "severity": "low",
+      "category": "structured_data",
+      "title": "itemCondition is on the product, not on each Offer",
+      "evidence": "Product itemCondition=NewCondition; 0/2 Offers have this field",
+      "why": "New and refurbished prices must not share one Offer that does not state the condition.",
+      "fix": "Write the real condition shown on the page into each Offer's itemCondition, using the schema.org condition values. Do not guess.",
+      "heuristic": false,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    },
+    {
+      "id": "content.faq",
+      "severity": "info",
+      "category": "content",
+      "title": "No FAQ",
+      "evidence": "No FAQ",
+      "why": "Heuristic: a Q&A block can answer return, compatibility, and packaging questions directly.",
+      "fix": "Add a real FAQ. If you use FAQPage, the questions and answers must be visible on the page.",
+      "heuristic": true,
+      "page_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "llms",
+      "text": "/llms.txt returned 200. Opening: # Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech.co"
+    }
+  ],
+  "suggested_jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"MX Master 3S Bluetooth Edition\",\n  \"image\": [\n    \"https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\"\n  ],\n  \"description\": \"Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\",\n  \"sku\": \"REPLACE_WITH_REAL_SKU\",\n  \"gtin13\": \"REPLACE_WITH_REAL_GTIN\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Logitech\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\",\n    \"price\": \"75.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}",
+  "robots": {
+    "url": "https://www.logitech.com/robots.txt",
+    "status": 200,
+    "parseable": true,
+    "error": null,
+    "sitemaps": [
+      "https://www.logitech.com/sitemap.xml",
+      "https://www.logitech.com/sitemap_index.xml",
+      "https://www.logitech.com/sitemap-image.xml"
+    ],
+    "entries": [
+      {
+        "id": "gptbot",
+        "operator": "OpenAI",
+        "token": "GPTBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "oai-searchbot",
+        "operator": "OpenAI",
+        "token": "OAI-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "chatgpt-user",
+        "operator": "OpenAI",
+        "token": "ChatGPT-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://developers.openai.com/api/docs/bots",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "perplexitybot",
+        "operator": "Perplexity",
+        "token": "PerplexityBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "perplexity-user",
+        "operator": "Perplexity",
+        "token": "Perplexity-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "googlebot",
+        "operator": "Google",
+        "token": "Googlebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "storebot-google",
+        "operator": "Google",
+        "token": "Storebot-Google",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "google-extended",
+        "operator": "Google",
+        "token": "Google-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developers.google.com/crawling/docs/google-extended",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claudebot",
+        "operator": "Anthropic",
+        "token": "ClaudeBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claude-searchbot",
+        "operator": "Anthropic",
+        "token": "Claude-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "claude-user",
+        "operator": "Anthropic",
+        "token": "Claude-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "bingbot",
+        "operator": "Microsoft",
+        "token": "Bingbot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": null,
+        "docs_url": "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "applebot",
+        "operator": "Apple",
+        "token": "Applebot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "applebot-extended",
+        "operator": "Apple",
+        "token": "Applebot-Extended",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "ccbot",
+        "operator": "Common Crawl",
+        "token": "CCBot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "amazonbot",
+        "operator": "Amazon",
+        "token": "Amazonbot",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "amzn-searchbot",
+        "operator": "Amazon",
+        "token": "Amzn-SearchBot",
+        "purpose": "search_index",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": true,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "amzn-user",
+        "operator": "Amazon",
+        "token": "Amzn-User",
+        "purpose": "user_triggered_fetch",
+        "affects_score": true,
+        "verified": true,
+        "respects_robots": false,
+        "docs_url": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      },
+      {
+        "id": "meta-externalagent",
+        "operator": "Meta",
+        "token": "Meta-ExternalAgent",
+        "purpose": "training",
+        "affects_score": false,
+        "verified": false,
+        "respects_robots": null,
+        "docs_url": null,
+        "paths": [
+          {
+            "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+            "allowed": true,
+            "rule": null
+          }
+        ]
+      }
+    ]
+  },
+  "discovery": {
+    "sitemaps_fetched": [
+      "https://www.logitech.com/sitemap.xml is a urlset, read 828 URLs",
+      "https://www.logitech.com/sitemap_index.xml is an index, with 104 child addresses",
+      "https://www.logitech.com/sitemap-image.xml → HTTP 404",
+      "https://www.logitech.com/fr-fr/sitemap.xml is a urlset, read 613 URLs"
+    ],
+    "urls_scanned": 1441,
+    "truncated": false,
+    "sitemap_found": true,
+    "matches": [],
+    "llms_txt": {
+      "url": "https://www.logitech.com/llms.txt",
+      "status": 200,
+      "excerpt": "# Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech.co",
+      "error": null
+    }
+  },
+  "probe": null,
+  "pages": [
+    {
+      "requested_url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+      "final_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "status": 200,
+      "elapsed_ms": 634,
+      "content_type": "text/html",
+      "redirects": [
+        "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560"
+      ],
+      "challenge": false,
+      "readable": true,
+      "is_product": true,
+      "truncated": false,
+      "error": null,
+      "title": "MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech",
+      "h1": "MX Master 3S Bluetooth Edition",
+      "canonical": "https://www.logitech.com/en-us/shop/p/mx-master-3s",
+      "visible_text_len": 7284,
+      "syntaxes": [
+        "json-ld"
+      ],
+      "product_names": [
+        "MX Master 3S Bluetooth Edition"
+      ],
+      "shopify_prices": [],
+      "shopify_json_status": null
+    }
+  ],
+  "fetches": [
+    {
+      "url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html",
+      "final_url": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+      "status": 200,
+      "elapsed_ms": 634,
+      "label": "browser",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.logitech.com/robots.txt",
+      "final_url": "https://www.logitech.com/robots.txt",
+      "status": 200,
+      "elapsed_ms": 81,
+      "label": "robots.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/products.json?limit=10",
+      "final_url": "https://www.logitech.com/en-us/products.json.html?limit=10",
+      "status": 200,
+      "elapsed_ms": 701,
+      "label": "products.json",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/llms.txt",
+      "final_url": "https://www.logitech.com/llms.txt",
+      "status": 200,
+      "elapsed_ms": 349,
+      "label": "llms.txt",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/plain; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/.well-known/ucp",
+      "final_url": "https://www.logitech.com/en-us/.well-known/ucp.html",
+      "status": 502,
+      "elapsed_ms": 865,
+      "label": "ucp",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap.xml",
+      "final_url": "https://www.logitech.com/sitemap.xml",
+      "status": 200,
+      "elapsed_ms": 185,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap_index.xml",
+      "final_url": "https://www.logitech.com/sitemap_index.xml",
+      "status": 200,
+      "elapsed_ms": 341,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    },
+    {
+      "url": "https://www.logitech.com/sitemap-image.xml",
+      "final_url": "https://www.logitech.com/sitemap-image.xml",
+      "status": 404,
+      "elapsed_ms": 402,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://www.logitech.com/fr-fr/sitemap.xml",
+      "final_url": "https://www.logitech.com/fr-fr/sitemap.xml",
+      "status": 200,
+      "elapsed_ms": 298,
+      "label": "sitemap",
+      "error": null,
+      "truncated": false,
+      "content_type": "application/xml; charset=UTF-8"
+    }
+  ],
+  "page_count": 1,
+  "product_page_count": 1,
+  "vendors": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "partial",
+      "readiness_label": "Required fields pass; recommended fields have gaps",
+      "summary": "The shopping crawlers are OAI-SearchBot and ChatGPT-User. GPTBot only affects training and is not counted toward readiness. On-page product-feed fields are checked against OpenAI's file-upload spec; the ACP checkout API was not called this run.",
+      "sources": [
+        "https://developers.openai.com/api/docs/bots",
+        "https://developers.openai.com/commerce/specs/file-upload/products",
+        "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol"
+      ],
+      "crawlers": [
+        {
+          "token": "GPTBot",
+          "role": "Training",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "OAI-SearchBot",
+          "role": "Search index",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "ChatGPT-User",
+          "role": "User-triggered fetch",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.openai.com/api/docs/bots",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "product_feed",
+          "name": "ChatGPT product feed",
+          "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+          "verified": true,
+          "result": "partial",
+          "result_label": "Required fields pass; recommended fields have gaps",
+          "note": "Among the required fields, seller_name, target_countries, and store_country belong to the feed file, and this run did not read a merchant-uploaded feed. item_id uses only the on-page sku as evidence; with no sku, it is recorded as missing.",
+          "fields": [
+            {
+              "id": "title",
+              "label": "title",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "title=MX Master 3S Bluetooth Edition",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "url",
+              "label": "url",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "url=https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "brand",
+              "label": "brand",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "brand=Logitech",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "image_url",
+              "label": "image_url",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "Has image",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "price",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=75.99 USD",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "item_id",
+              "label": "item_id",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "Using sku as the stable ID: 910-007500",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "seller_name",
+              "label": "seller_name",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "Feed field. Seller name was not checked separately in the page structured data.",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "target_countries",
+              "label": "target_countries",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "Feed geography field. The standard upload docs say US is the usual value. This run did not read the feed file.",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "store_country",
+              "label": "store_country",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "Feed geography field. This run did not read the feed file.",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "gtin",
+              "label": "gtin",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "gtin=Nothing parsed",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            },
+            {
+              "id": "condition",
+              "label": "condition",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "condition=NewCondition",
+              "source": "https://developers.openai.com/commerce/specs/file-upload/products",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "acp",
+          "name": "Agentic Commerce Protocol",
+          "source": "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol",
+          "verified": true,
+          "result": "not_checked",
+          "result_label": "This product-page audit cannot check it",
+          "note": "ACP is maintained by OpenAI and Stripe, and the current spec is in beta. Checkout is a REST API the merchant implements (create, update, and complete a checkout session). Those endpoints are not visible in the product-page HTML. This run does not call them, and not seeing them is not treated as a failure.",
+          "fields": [
+            {
+              "id": "checkout_api",
+              "label": "checkout session API",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "The merchant's /checkout_sessions was not probed.",
+              "source": "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "partial",
+      "readiness_label": "Required fields pass; recommended fields have gaps",
+      "summary": "Required merchant listing fields come from Google Search Central. Google-Extended only records a training preference, is not counted toward readiness, and does not control AI Overviews. The UCP checkout API and AP2 authorization credentials were not called this run.",
+      "sources": [
+        "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+        "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended",
+        "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+        "https://ap2-protocol.org/ap2/specification/"
+      ],
+      "crawlers": [
+        {
+          "token": "Googlebot",
+          "role": "Search index",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Storebot-Google",
+          "role": "Shopping crawl",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Google-Extended",
+          "role": "Training preference",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_listing",
+          "name": "Merchant listing structured data",
+          "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+          "verified": true,
+          "result": "partial",
+          "result_label": "Required fields pass; recommended fields have gaps",
+          "note": "Compare only the required / recommended properties in the docs. This is not a Google review. An AggregateOffer does not count as the Offer required when the merchant sells the item.",
+          "fields": [
+            {
+              "id": "name",
+              "label": "name",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "name=MX Master 3S Bluetooth Edition",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "image",
+              "label": "image",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "Has image",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "offers",
+              "label": "Offer",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "Has an Offer",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "offers.price",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=75.99",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "priceCurrency",
+              "label": "priceCurrency",
+              "level": "required",
+              "scope": "page",
+              "status": "present",
+              "evidence": "priceCurrency=USD",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "brand",
+              "label": "brand",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "brand=Logitech",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "sku",
+              "label": "sku",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "sku=910-007500",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "identifier",
+              "label": "gtin or mpn",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "gtin=Nothing parsed; mpn=910-007500",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "itemCondition",
+              "label": "itemCondition",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "itemCondition=NewCondition",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "shippingDetails",
+              "label": "shippingDetails",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "No shippingDetails",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            },
+            {
+              "id": "hasMerchantReturnPolicy",
+              "label": "hasMerchantReturnPolicy",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "No hasMerchantReturnPolicy",
+              "source": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ucp",
+          "name": "Universal Commerce Protocol",
+          "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+          "verified": true,
+          "result": "partial",
+          "result_label": "Required fields pass; recommended fields have gaps",
+          "note": "Google's UCP checkout requires the merchant to provide a REST checkout session API. This run only records whether /.well-known/ucp returned a manifest. The checkout API was not called.",
+          "fields": [
+            {
+              "id": "well_known",
+              "label": "/.well-known/ucp",
+              "level": "recommended",
+              "scope": "page",
+              "status": "missing",
+              "evidence": "No UCP manifest parsed (HTTP 502). This only means this URL did not return a manifest this time.",
+              "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+              "verified": true
+            },
+            {
+              "id": "native_checkout",
+              "label": "native checkout API",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "The endpoint that creates a checkout session was not called.",
+              "source": "https://developers.google.com/merchant/ucp/guides/overview/native-checkout",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ap2",
+          "name": "Agent Payments Protocol",
+          "source": "https://ap2-protocol.org/ap2/specification/",
+          "verified": true,
+          "result": "not_checked",
+          "result_label": "This product-page audit cannot check it",
+          "note": "The AP2 spec says it is compatible with UCP and uses a Checkout Mandate and a Payment Mandate for payment authorization. This run did not verify any signed credentials. Missing those credentials does not mean the product page fails.",
+          "fields": [
+            {
+              "id": "mandates",
+              "label": "Checkout / Payment Mandate",
+              "level": "required",
+              "scope": "api",
+              "status": "not_checked",
+              "evidence": "No mandate was seen or verified. A product page usually does not publish these credentials.",
+              "source": "https://ap2-protocol.org/ap2/specification/",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI / Grok",
+      "verified": false,
+      "checked_on": "2026-12-01",
+      "readiness": "unknown",
+      "readiness_label": "No checkable requirements were published, or this run cannot tell",
+      "summary": "Checked the xAI Web Search docs. That page only says Grok can search and browse the web. It publishes no User-Agent, robots token, IP range, or shopping fields. Names from third-party logs were not added to the catalog.",
+      "sources": [
+        "https://docs.x.ai/developers/tools/web-search"
+      ],
+      "crawlers": [],
+      "protocols": [
+        {
+          "id": "crawler",
+          "name": "Crawlers and shopping fields",
+          "source": "https://docs.x.ai/developers/tools/web-search",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "No checkable requirements were published, or this run cannot tell",
+          "note": "There is no official crawler identity and no product-field table to cite. Readiness is unknown, not a failure.",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "ready",
+      "readiness_label": "Checked items pass",
+      "summary": "PerplexityBot and Perplexity-User follow the official crawler docs. The Merchant Program announcement publishes no field table, so required feed fields are not invented.",
+      "sources": [
+        "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "https://www.perplexity.ai/hub/blog/shop-like-a-pro"
+      ],
+      "crawlers": [
+        {
+          "token": "PerplexityBot",
+          "role": "Search index",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Perplexity-User",
+          "role": "User-triggered fetch",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_program",
+          "name": "Perplexity Merchant Program",
+          "source": "https://www.perplexity.ai/hub/blog/shop-like-a-pro",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "No checkable requirements were published, or this run cannot tell",
+          "note": "The 2024-11-18 announcement says large retailers can submit product specs and mentions Buy with Pro. It lists no field names or file format. This run checks crawlers only and does not treat missing fields as non-compliance.",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft Copilot / Bing",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "ready",
+      "readiness_label": "Checked items pass",
+      "summary": "Bingbot follows the crawler page in Bing Webmaster. Shopping fields come from Microsoft Advertising's AI shopping guide, which calls title, description, GTIN/MPN, inventory, and price the most important starting point, but not a schema table that would reject a submission, so they are marked recommended. The Merchant Center feed file itself was not downloaded.",
+      "sources": [
+        "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+        "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf"
+      ],
+      "crawlers": [
+        {
+          "token": "Bingbot",
+          "role": "Search index",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "merchant_center",
+          "name": "Microsoft Merchant Center guide",
+          "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+          "verified": true,
+          "result": "ready",
+          "result_label": "Checked items pass",
+          "note": "The guide says to send the full catalog to Merchant Center and states that these fields matter most for AI recommendations. This run compared only values already parsed from the page. Merchant Center was not read.",
+          "fields": [
+            {
+              "id": "title",
+              "label": "title",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "title=MX Master 3S Bluetooth Edition",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "description",
+              "label": "description",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "gtin_mpn",
+              "label": "GTIN or MPN",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "gtin=Nothing parsed; mpn=910-007500",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "availability",
+              "label": "availability",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "availability=https://schema.org/InStock",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "price",
+              "label": "price",
+              "level": "recommended",
+              "scope": "page",
+              "status": "present",
+              "evidence": "price=75.99 USD",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            },
+            {
+              "id": "feed_file",
+              "label": "Merchant Center feed",
+              "level": "required",
+              "scope": "feed",
+              "status": "not_checked",
+              "evidence": "The Merchant Center feed was not downloaded or queried.",
+              "source": "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "ready",
+      "readiness_label": "Checked items pass",
+      "summary": "The names ClaudeBot, Claude-SearchBot, and Claude-User come from the Anthropic Help Center. That page does not give a full HTTP User-Agent or an IP list, and it has no product-feed fields. The Help Center is not a third-party reprint, but the probe UA contains only the token, so example_ua_official in the catalog stays false.",
+      "sources": [
+        "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+      ],
+      "crawlers": [
+        {
+          "token": "ClaudeBot",
+          "role": "Training",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Claude-SearchBot",
+          "role": "Search",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Claude-User",
+          "role": "User-triggered fetch",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "fields",
+          "name": "Product fields",
+          "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "No checkable requirements were published, or this run cannot tell",
+          "note": "The Help Center only explains how to manage these three bots with robots.txt. It does not list required shopping fields.",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "verified": true,
+      "checked_on": "2026-12-01",
+      "readiness": "ready",
+      "readiness_label": "Checked items pass",
+      "summary": "Amazonbot, Amzn-SearchBot, and Amzn-User follow Amazon's developer docs. The docs do not list shopping-feed fields. Amazonbot may be used for training and is not counted toward readiness; Amzn-User may not honor every robots rule.",
+      "sources": [
+        "https://developer.amazon.com/docs/amazonbot/amazonbot"
+      ],
+      "crawlers": [
+        {
+          "token": "Amazonbot",
+          "role": "Product improvement / possible training",
+          "affects_readiness": false,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Amzn-SearchBot",
+          "role": "Search",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "allowed",
+          "evidence": "Allowed"
+        },
+        {
+          "token": "Amzn-User",
+          "role": "User-triggered fetch",
+          "affects_readiness": true,
+          "verified": true,
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "status": "allowed",
+          "evidence": "Allowed"
+        }
+      ],
+      "protocols": [
+        {
+          "id": "fields",
+          "name": "Product fields",
+          "source": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+          "verified": true,
+          "result": "unknown",
+          "result_label": "No checkable requirements were published, or this run cannot tell",
+          "note": "The Amazonbot docs that were checked cover crawler control and verification only. They have no product-field table.",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "markdown": "# EyeLevel audit report\n\n> This score only ranks what to fix first. It is not the chance that an AI shopping or Q&A agent will recommend the product.\n\n- Input URL: https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html\n- Audited at: 2026-12-01T03:04:57.842199+00:00\n- Platform: unknown\n- Pages fetched: 1, of which product pages 1\n- UA probe: Not run\n- Priority score: **89** / 100\n\nOverall score = applicable category scores × weight / sum of weights. Checks that do not apply stay out of that category's denominator. Categories with no score stay out of the overall score.\n\n## Scores\n\n| Category | Score | Weight | Note |\n| --- | --- | --- | --- |\n| Accessibility | 100 | 0.2 | From the fetch |\n\n**Accessibility scoring method.** Score this run from the HTTP status, elapsed time, meta robots, X-Robots-Tag, and whether shopping/Q&A robots tokens allow the path. Training tokens are recorded only; refusing training does not deduct points. When UA probing is off, live blocks are not counted in this item.\n\n- `access.https` Final URL uses HTTPS: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- `access.status` HTTP status: 20.0/20\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: HTTP 200\n- `access.timing` Response time: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 634 ms\n- `access.challenge` Browser UA was not stopped by a challenge page: 15.0/15\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No challenge-page marker seen\n- `access.meta_robots` meta robots: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: robots: index,follow\n- `access.x_robots` X-Robots-Tag: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: no X-Robots-Tag\n- `access.robots_shopping` Shopping/Q&A robots tokens: 25.0/25\n  - Evidence: https://www.logitech.com/robots.txt: Scoring tokens 12 items. Blocked: none。\n\n| Raw HTML | 100 | 0.15 | From the fetch |\n\n**Raw HTML scoring method.** Only the raw HTML is read. JavaScript is not run. If price or availability appears only in JSON-LD or embedded JSON, that is noted as such and is not treated as already visible in a browser.\n\n- `rendering.title` title: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n- `rendering.h1` h1: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `rendering.visible_text` Visible text length: 15.0/15\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: After removing script/style, about 7284 characters. Excerpt: MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech SKIP TO MAIN CONTENT Cyber Monday: Up to 60% off Logitech G Business Education Outlet Support US,en Shop Shop by category\n- `rendering.price_visible` Visible or meta price in the raw HTML: 15.0/15\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text=75.99 $; Visible text=99.99 $; Visible text=250 $\n- `rendering.price_machine` Machine-readable price in the raw HTML: 15.0/15\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Structured data or embedded JSON price: 75.99\n- `rendering.availability` Availability signal in the raw HTML: 15.0/15\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text=in stock\n- `rendering.js_shell` Not only a JavaScript shell: 20.0/20\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Visible text 7284 characters; structured products 1 items; embedded product JSON 0 items\n\n| Structured data | 86 | 0.3 | From the fetch |\n\n**Structured data scoring method.** Check Product / ProductGroup in the raw HTML against the required / recommended properties in Google's merchant listing docs. Docs: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing . This is not a Google review.\n\n- `structured.product` Product or ProductGroup: 12.0/12\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 1 product nodes, syntax: json-ld; types: ['Product']\n- `structured.name` name: 8.0/8\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `structured.image` image: 8.0/8\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\n- `structured.offers` offers: 8.0/8\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2 Offers, types ['AggregateOffer', 'Offer']\n- `structured.price` offers.price: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Price: 75.99\n- `structured.currency` offers.priceCurrency: 8.0/8\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Currency: USD\n- `structured.description` description: 0.0/5\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No description\n- `structured.brand` brand: 5.0/5\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Logitech\n- `structured.sku` sku: 4.0/4\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 910-007500\n- `structured.identifier` gtin or mpn: 6.0/6\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: gtin=none; mpn=910-007500\n- `structured.availability` offers.availability: 6.0/6\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 2/2 Offers have availability; example https://schema.org/InStock\n- `structured.condition` offers.itemCondition: 2.0/3\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Product itemCondition=NewCondition; 0/2 Offers have this field\n- `structured.shipping` shippingDetails: 0.0/4\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No shippingDetails\n- `structured.returns` hasMerchantReturnPolicy: 0.0/4\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No hasMerchantReturnPolicy\n- `structured.rating` aggregateRating or review: 2.0/2\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Has a rating or reviews\n- `structured.attributes` color / size / material: 3.0/3\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: color=Black\n- `structured.variants` Variants: 4.0/4\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Has ProductGroup, hasVariant, or model\n\n| Consistency | 90 | 0.15 | From the fetch |\n\n**Consistency scoring method.** Compare only the structured price, visible price, Open Graph, and Shopify .json actually parsed this run. A mismatch is recorded as a difference. If one side is missing, it is recorded as not comparable. Agreement is not invented.\n\n- `consistency.price` Prices match: 40.0/40\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Structured price ['75.99']; visible/meta ['75.99', '99.99', '250']; Shopify JSON none\n- `consistency.availability` Availability matches: 30.0/30\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Both sides have ['in']\n- `consistency.title` name and h1: 20.0/20\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: name matches h1: MX Master 3S Bluetooth Edition\n- `consistency.og_title` og:title: 0.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n\n| Discovery | 72 | 0.1 | From the fetch |\n\n**Discovery scoring method.** Check robots.txt, the sitemap shards actually fetched, canonical, and hreflang. If the sitemap scan is incomplete, \"not found\" is not reported as \"not indexed\". llms.txt is informational only and is not scored.\n\n- `discovery.canonical` canonical: 20.0/20\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/shop/p/mx-master-3s\n- `discovery.hreflang` Language: 10.0/10\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 20 hreflang values, example {'lang': 'es-ar', 'href': 'https://www.logitech.com/es-ar/shop/p/mx-master-3s'}\n- `discovery.robots_file` robots.txt: 15.0/15\n  - Evidence: https://www.logitech.com/robots.txt: HTTP 200, rule groups parsed. Sitemap directives 3 entries.\n- `discovery.sitemap` sitemap: 20.0/20\n  - Evidence: https://www.logitech.com/sitemap.xml: https://www.logitech.com/sitemap.xml is a urlset, read 828 URLs; https://www.logitech.com/sitemap_index.xml is an index, with 104 child addresses; https://www.logitech.com/sitemap-image.xml → HTTP 404; https://www.logitech.com/fr-fr/sitemap.xml is a urlset, read 613 URLs\n- `discovery.url_listed` Whether the product URL appears in a fetched sitemap shard: 0.0/25\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Found in the fetched sitemap 0/1。 not seen in the fetched shards: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- `discovery.lastmod` lastmod: Not applicable\n  - Evidence: No matches, so lastmod is not scored\n\n| Content quality | 76 | 0.1 | Heuristic |\n\n**Content quality scoring method.** Heuristic. Title length, description length, specs, compatibility, and policy links estimate whether an agent can match buying intent. Failure does not mean the page cannot be recommended.\n\n- `content.title_length` Title length: 20.0/20, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: Title used for the check (30 characters): MX Master 3S Bluetooth Edition\n- `content.title_specific` Title is not a placeholder: 15.0/15, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: MX Master 3S Bluetooth Edition\n- `content.description` Description length: 20.0/20, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: 156 characters. Source excerpt: Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\n- `content.specs` Spec table or spec heading: 0.0/15, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No table / dl / specifications heading\n- `content.compatibility` Compatibility: Not applicable, heuristic\n  - Evidence: The page text names a model or a connector. This does not look like an accessory page, so this item is not scored.\n- `content.faq` FAQ: 0.0/5, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: No FAQ\n- `content.policy` Return or shipping policy link: 10.0/10, heuristic\n  - Evidence: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560: https://www.logitech.com/en-us/my-account/order-faqs#returns-and-cancellations\n\n## Issues\n\n### [medium] og:title does not match the product name\n\n- Category: `consistency`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: og:title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n- Why it matters to agents: Some fetches read Open Graph first. When it conflicts with the product name on the page, the cited title is wrong.\n- Fix: Use the product name for og:title. Do not write only a site slogan.\n\n### [medium] This product URL is not in the fetched sitemap shards\n\n- Category: `discovery`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: Found in the fetched sitemap 0/1。 not seen in the fetched shards: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Why it matters to agents: Only shards that were actually downloaded are reported here. Without a full crawl, this cannot say the URL is definitely absent from the sitemap.\n- Fix: Put the product's final URL in the sitemap, and on the next audit confirm it shows up in a fetched shard.\n\n### [medium] Missing description\n\n- Category: `structured_data`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: No description\n- Why it matters to agents: A description helps an agent tell similar products apart.\n- Fix: Write a real product description. Do not just repeat the title.\n\n### [medium] Missing hasMerchantReturnPolicy\n\n- Category: `structured_data`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: No hasMerchantReturnPolicy\n- Why it matters to agents: Return terms are a field shopping agents often use when they show buying advice.\n- Fix: Put the return window, cost, and method in MerchantReturnPolicy, and link to the real policy page.\n\n### [medium] Missing shippingDetails\n\n- Category: `structured_data`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: No shippingDetails\n- Why it matters to agents: Shipping cost and delivery time affect whether an agent can put the product in an answer where it can be bought.\n- Fix: Fill OfferShippingDetails with the merchant's real shipping cost. Do not leave an empty object as filler.\n\n### [low] No clear specifications section\n\n- Category: `content`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: Heuristic\n- Evidence: No table / dl / specifications heading\n- Why it matters to agents: Heuristic: whether an accessory fits often depends on the connector, the size, and the compatibility list, not on marketing lines.\n- Fix: Write the specs in a table or a definition list, and give it a Specifications heading.\n\n### [low] itemCondition is on the product, not on each Offer\n\n- Category: `structured_data`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: From the fetch\n- Evidence: Product itemCondition=NewCondition; 0/2 Offers have this field\n- Why it matters to agents: New and refurbished prices must not share one Offer that does not state the condition.\n- Fix: Write the real condition shown on the page into each Offer's itemCondition, using the schema.org condition values. Do not guess.\n\n### [info] No FAQ\n\n- Category: `content`\n- Page: https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- Basis: Heuristic\n- Evidence: No FAQ\n- Why it matters to agents: Heuristic: a Q&A block can answer return, compatibility, and packaging questions directly.\n- Fix: Add a real FAQ. If you use FAQPage, the questions and answers must be visible on the page.\n\n## Vendors\n\nEach vendor lists only crawlers and fields from docs that were checked. `not_checked` means the feed or API was not called this run, not that the page failed.\n\n### OpenAI · Required fields pass; recommended fields have gaps (partial)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: The shopping crawlers are OAI-SearchBot and ChatGPT-User. GPTBot only affects training and is not counted toward readiness. On-page product-feed fields are checked against OpenAI's file-upload spec; the ACP checkout API was not called this run.\n- Source: <https://developers.openai.com/api/docs/bots> <https://developers.openai.com/commerce/specs/file-upload/products> <https://github.com/agentic-commerce-protocol/agentic-commerce-protocol>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `GPTBot` | Training | no | yes | allowed | Allowed |\n| `OAI-SearchBot` | Search index | yes | yes | allowed | Allowed |\n| `ChatGPT-User` | User-triggered fetch | yes | yes | allowed | Allowed |\n\n#### ChatGPT product feed · Required fields pass; recommended fields have gaps\n\n- Source: <https://developers.openai.com/commerce/specs/file-upload/products>\n- Docs checked: yes\n- Note: Among the required fields, seller_name, target_countries, and store_country belong to the feed file, and this run did not read a merchant-uploaded feed. item_id uses only the on-page sku as evidence; with no sku, it is recorded as missing.\n- `title` required / page / present: title=MX Master 3S Bluetooth Edition\n- `description` required / page / present: description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\n- `url` required / page / present: url=https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\n- `brand` required / page / present: brand=Logitech\n- `image_url` required / page / present: Has image\n- `availability` required / page / present: availability=https://schema.org/InStock\n- `price` required / page / present: price=75.99 USD\n- `item_id` required / page / present: Using sku as the stable ID: 910-007500\n- `seller_name` required / feed / not_checked: Feed field. Seller name was not checked separately in the page structured data.\n- `target_countries` required / feed / not_checked: Feed geography field. The standard upload docs say US is the usual value. This run did not read the feed file.\n- `store_country` required / feed / not_checked: Feed geography field. This run did not read the feed file.\n- `gtin` recommended / page / missing: gtin=Nothing parsed\n- `condition` recommended / page / present: condition=NewCondition\n\n#### Agentic Commerce Protocol · This product-page audit cannot check it\n\n- Source: <https://github.com/agentic-commerce-protocol/agentic-commerce-protocol>\n- Docs checked: yes\n- Note: ACP is maintained by OpenAI and Stripe, and the current spec is in beta. Checkout is a REST API the merchant implements (create, update, and complete a checkout session). Those endpoints are not visible in the product-page HTML. This run does not call them, and not seeing them is not treated as a failure.\n- `checkout_api` required / api / not_checked: The merchant's /checkout_sessions was not probed.\n\n### Google · Required fields pass; recommended fields have gaps (partial)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: Required merchant listing fields come from Google Search Central. Google-Extended only records a training preference, is not counted toward readiness, and does not control AI Overviews. The UCP checkout API and AP2 authorization credentials were not called this run.\n- Source: <https://developers.google.com/search/docs/appearance/structured-data/merchant-listing> <https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers> <https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended> <https://developers.google.com/merchant/ucp/guides/overview/native-checkout> <https://ap2-protocol.org/ap2/specification/>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `Googlebot` | Search index | yes | yes | allowed | Allowed |\n| `Storebot-Google` | Shopping crawl | yes | yes | allowed | Allowed |\n| `Google-Extended` | Training preference | no | yes | allowed | Allowed |\n\n#### Merchant listing structured data · Required fields pass; recommended fields have gaps\n\n- Source: <https://developers.google.com/search/docs/appearance/structured-data/merchant-listing>\n- Docs checked: yes\n- Note: Compare only the required / recommended properties in the docs. This is not a Google review. An AggregateOffer does not count as the Offer required when the merchant sells the item.\n- `name` required / page / present: name=MX Master 3S Bluetooth Edition\n- `image` required / page / present: Has image\n- `offers` required / page / present: Has an Offer\n- `price` required / page / present: price=75.99\n- `priceCurrency` required / page / present: priceCurrency=USD\n- `description` recommended / page / present: description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\n- `brand` recommended / page / present: brand=Logitech\n- `sku` recommended / page / present: sku=910-007500\n- `identifier` recommended / page / present: gtin=Nothing parsed; mpn=910-007500\n- `availability` recommended / page / present: availability=https://schema.org/InStock\n- `itemCondition` recommended / page / present: itemCondition=NewCondition\n- `shippingDetails` recommended / page / missing: No shippingDetails\n- `hasMerchantReturnPolicy` recommended / page / missing: No hasMerchantReturnPolicy\n\n#### Universal Commerce Protocol · Required fields pass; recommended fields have gaps\n\n- Source: <https://developers.google.com/merchant/ucp/guides/overview/native-checkout>\n- Docs checked: yes\n- Note: Google's UCP checkout requires the merchant to provide a REST checkout session API. This run only records whether /.well-known/ucp returned a manifest. The checkout API was not called.\n- `well_known` recommended / page / missing: No UCP manifest parsed (HTTP 502). This only means this URL did not return a manifest this time.\n- `native_checkout` required / api / not_checked: The endpoint that creates a checkout session was not called.\n\n#### Agent Payments Protocol · This product-page audit cannot check it\n\n- Source: <https://ap2-protocol.org/ap2/specification/>\n- Docs checked: yes\n- Note: The AP2 spec says it is compatible with UCP and uses a Checkout Mandate and a Payment Mandate for payment authorization. This run did not verify any signed credentials. Missing those credentials does not mean the product page fails.\n- `mandates` required / api / not_checked: No mandate was seen or verified. A product page usually does not publish these credentials.\n\n### xAI / Grok · No checkable requirements were published, or this run cannot tell (unknown)\n\n- Doc status: Crawler identity unverified, checked on 2026-12-01\n- Note: Checked the xAI Web Search docs. That page only says Grok can search and browse the web. It publishes no User-Agent, robots token, IP range, or shopping fields. Names from third-party logs were not added to the catalog.\n- Source: <https://docs.x.ai/developers/tools/web-search>\n\nNo crawler token was written.\n\n#### Crawlers and shopping fields · No checkable requirements were published, or this run cannot tell\n\n- Source: <https://docs.x.ai/developers/tools/web-search>\n- Docs checked: yes\n- Note: There is no official crawler identity and no product-field table to cite. Readiness is unknown, not a failure.\n- Fields: this source provides no field table that can be checked.\n\n### Perplexity · Checked items pass (ready)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: PerplexityBot and Perplexity-User follow the official crawler docs. The Merchant Program announcement publishes no field table, so required feed fields are not invented.\n- Source: <https://docs.perplexity.ai/docs/resources/perplexity-crawlers> <https://www.perplexity.ai/hub/blog/shop-like-a-pro>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `PerplexityBot` | Search index | yes | yes | allowed | Allowed |\n| `Perplexity-User` | User-triggered fetch | yes | yes | allowed | Allowed |\n\n#### Perplexity Merchant Program · No checkable requirements were published, or this run cannot tell\n\n- Source: <https://www.perplexity.ai/hub/blog/shop-like-a-pro>\n- Docs checked: yes\n- Note: The 2024-11-18 announcement says large retailers can submit product specs and mentions Buy with Pro. It lists no field names or file format. This run checks crawlers only and does not treat missing fields as non-compliance.\n- Fields: this source provides no field table that can be checked.\n\n### Microsoft Copilot / Bing · Checked items pass (ready)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: Bingbot follows the crawler page in Bing Webmaster. Shopping fields come from Microsoft Advertising's AI shopping guide, which calls title, description, GTIN/MPN, inventory, and price the most important starting point, but not a schema table that would reject a submission, so they are marked recommended. The Merchant Center feed file itself was not downloaded.\n- Source: <https://www2.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0> <https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `Bingbot` | Search index | yes | yes | allowed | Allowed |\n\n#### Microsoft Merchant Center guide · Checked items pass\n\n- Source: <https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/prepare-for-the-age-of-ai-shop.pdf>\n- Docs checked: yes\n- Note: The guide says to send the full catalog to Merchant Center and states that these fields matter most for AI recommendations. This run compared only values already parsed from the page. Merchant Center was not read.\n- `title` recommended / page / present: title=MX Master 3S Bluetooth Edition\n- `description` recommended / page / present: description=Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\n- `gtin_mpn` recommended / page / present: gtin=Nothing parsed; mpn=910-007500\n- `availability` recommended / page / present: availability=https://schema.org/InStock\n- `price` recommended / page / present: price=75.99 USD\n- `feed_file` required / feed / not_checked: The Merchant Center feed was not downloaded or queried.\n\n### Anthropic · Checked items pass (ready)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: The names ClaudeBot, Claude-SearchBot, and Claude-User come from the Anthropic Help Center. That page does not give a full HTTP User-Agent or an IP list, and it has no product-feed fields. The Help Center is not a third-party reprint, but the probe UA contains only the token, so example_ua_official in the catalog stays false.\n- Source: <https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `ClaudeBot` | Training | no | yes | allowed | Allowed |\n| `Claude-SearchBot` | Search | yes | yes | allowed | Allowed |\n| `Claude-User` | User-triggered fetch | yes | yes | allowed | Allowed |\n\n#### Product fields · No checkable requirements were published, or this run cannot tell\n\n- Source: <https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler>\n- Docs checked: yes\n- Note: The Help Center only explains how to manage these three bots with robots.txt. It does not list required shopping fields.\n- Fields: this source provides no field table that can be checked.\n\n### Amazon · Checked items pass (ready)\n\n- Doc status: Official docs checked, checked on 2026-12-01\n- Note: Amazonbot, Amzn-SearchBot, and Amzn-User follow Amazon's developer docs. The docs do not list shopping-feed fields. Amazonbot may be used for training and is not counted toward readiness; Amzn-User may not honor every robots rule.\n- Source: <https://developer.amazon.com/docs/amazonbot/amazonbot>\n\n| token | Role | Affects readiness | Verified | Result | Evidence |\n| --- | --- | --- | --- | --- | --- |\n| `Amazonbot` | Product improvement / possible training | no | yes | allowed | Allowed |\n| `Amzn-SearchBot` | Search | yes | yes | allowed | Allowed |\n| `Amzn-User` | User-triggered fetch | yes | yes | allowed | Allowed |\n\n#### Product fields · No checkable requirements were published, or this run cannot tell\n\n- Source: <https://developer.amazon.com/docs/amazonbot/amazonbot>\n- Docs checked: yes\n- Note: The Amazonbot docs that were checked cover crawler control and verification only. They have no product-field table.\n- Fields: this source provides no field table that can be checked.\n\n## JSON-LD skeleton\n\nOnly values fetched this run are filled in below. `REPLACE_WITH_*` is not real data and must not ship as-is. If price and availability are already filled in, check them against the admin again.\n\n```json\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"MX Master 3S Bluetooth Edition\",\n  \"image\": [\n    \"https://resource.logitech.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/2025-update/mx-master-3s-bluetooth-edition-top-view-black-new-1.png\"\n  ],\n  \"description\": \"Shop MX Master 3s Wireless Mouse. Features precision tracking, quiet click buttons, MagSpeed scroll wheel, app customization, flow between devices, and more\",\n  \"sku\": \"REPLACE_WITH_REAL_SKU\",\n  \"gtin13\": \"REPLACE_WITH_REAL_GTIN\",\n  \"brand\": {\n    \"@type\": \"Brand\",\n    \"name\": \"Logitech\"\n  },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560\",\n    \"price\": \"75.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"itemCondition\": \"REPLACE_WITH_REAL_CONDITION\"\n  }\n}\n```\n\n## robots.txt\n\nFile: https://www.logitech.com/robots.txt , HTTP 200 , parseable: True\n\n| token | Operator | Purpose | Affects score | Verified | Result |\n| --- | --- | --- | --- | --- | --- |\n| `GPTBot` | OpenAI | training | no | yes | Allowed |\n| `OAI-SearchBot` | OpenAI | search_index | yes | yes | Allowed |\n| `ChatGPT-User` | OpenAI | user_triggered_fetch | yes | yes | Allowed |\n| `PerplexityBot` | Perplexity | search_index | yes | yes | Allowed |\n| `Perplexity-User` | Perplexity | user_triggered_fetch | yes | yes | Allowed |\n| `Googlebot` | Google | search_index | yes | yes | Allowed |\n| `Storebot-Google` | Google | search_index | yes | yes | Allowed |\n| `Google-Extended` | Google | training | no | yes | Allowed |\n| `ClaudeBot` | Anthropic | training | no | yes | Allowed |\n| `Claude-SearchBot` | Anthropic | search_index | yes | yes | Allowed |\n| `Claude-User` | Anthropic | user_triggered_fetch | yes | yes | Allowed |\n| `Bingbot` | Microsoft | search_index | yes | yes | Allowed |\n| `Applebot` | Apple | search_index | yes | no | Allowed |\n| `Applebot-Extended` | Apple | training | no | no | Allowed |\n| `CCBot` | Common Crawl | training | no | no | Allowed |\n| `Amazonbot` | Amazon | training | no | yes | Allowed |\n| `Amzn-SearchBot` | Amazon | search_index | yes | yes | Allowed |\n| `Amzn-User` | Amazon | user_triggered_fetch | yes | yes | Allowed |\n| `Meta-ExternalAgent` | Meta | training | no | no | Allowed |\n\n## Discovery\n\n- sitemap: https://www.logitech.com/sitemap.xml is a urlset, read 828 URLs; https://www.logitech.com/sitemap_index.xml is an index, with 104 child addresses; https://www.logitech.com/sitemap-image.xml → HTTP 404; https://www.logitech.com/fr-fr/sitemap.xml is a urlset, read 613 URLs\n- URLs scanned: 1441, truncated: False\n- llms.txt: HTTP 200 # Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech.co\n\n## Platform\n\n- Detected: unknown. Signals: none\n- `products.json` HTTP 200 https://www.logitech.com/products.json?limit=10\n  - Sample: {'count': 0}\n\n## Pages\n\n- https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006560 HTTP 200 , 634 ms, product page=True , readable=True , title=MX Master 3s Wireless Mouse - 8K Optical Sensor | Logitech\n\n## Notes\n\n- /llms.txt returned 200. Opening: # Logitech United States Discover the innovative world of Logitech United States and shop workspace products like Keyboards, Mice, Webcams, Headsets, iPad Accessories, and more. ## Product Catalog - [Product Catalog](https://www.logitech.co\n\n## Limitations\n\n- This score only ranks what to fix first. It is not the chance that an AI shopping or Q&A agent will recommend the product.\n- No headless browser was run, and JavaScript on the page was not executed.\n- The score uses only what this run fetched and parsed.\n- Whether Shopify Catalog is enabled cannot be told from storefront HTML.\n- The vendor section cites only official docs that were checked. Feed files and checkout APIs were not called in this product-page audit.\n- For the sitemap, this run fetches at most 4 files, scanning 1441 URLs.\n- This run did not request the page again with AI UAs. A robots.txt rule does not say whether the WAF allows the fetch.\n\n## Fetch log\n\n- `browser` https://www.logitech.com/en-us/products/mice/mx-master-3s.910-006560.html → HTTP 200 , 634 ms\n- `robots.txt` https://www.logitech.com/robots.txt → HTTP 200 , 81 ms\n- `products.json` https://www.logitech.com/products.json?limit=10 → HTTP 200 , 701 ms\n- `llms.txt` https://www.logitech.com/llms.txt → HTTP 200 , 349 ms\n- `ucp` https://www.logitech.com/.well-known/ucp → HTTP 502 , 865 ms\n- `sitemap` https://www.logitech.com/sitemap.xml → HTTP 200 , 185 ms\n- `sitemap` https://www.logitech.com/sitemap_index.xml → HTTP 200 , 341 ms\n- `sitemap` https://www.logitech.com/sitemap-image.xml → HTTP 404 , 402 ms\n- `sitemap` https://www.logitech.com/fr-fr/sitemap.xml → HTTP 200 , 298 ms\n",
+  "lang": "en"
+}

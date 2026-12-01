@@ -206,7 +206,7 @@ def test_js_shell_detected_from_raw_html():
 
 
 def test_audit_reports_real_price_mismatch_and_ignores_training_block():
-    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1)
+    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1, lang="zh")
     assert report["disclaimer"] == DISCLAIMER
     assert report["markdown"].splitlines()[2] == f"> {DISCLAIMER}"
     assert report["platform"]["name"] == "shopify"
@@ -247,7 +247,7 @@ def test_probe_is_labeled_indicative(monkeypatch):
 
     routes = shop_routes()
     routes["https://shop.example/products/case"] = routed
-    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(routes), probe_ua=True, max_pages=1)
+    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(routes), probe_ua=True, max_pages=1, lang="zh")
     assert report["probe"]["disclaimer"]
     assert "官方 IP" in report["probe"]["disclaimer"]
     gpt = next(row for row in report["probe"]["results"] if row["id"] == "gptbot")
@@ -272,7 +272,7 @@ def test_logs_verified_spoofed_and_ua_only():
             return json.dumps({"prefixes": [{"ipv4Prefix": "203.0.113.0/24"}]})
         raise RuntimeError(url)
 
-    report = analyze_log(text, fetch_text=fetch_text)
+    report = analyze_log(text, fetch_text=fetch_text, lang="zh")
     assert report["summary"]["verified"] == 1
     assert report["summary"]["spoofed"] == 2
     assert report["summary"]["ua_only"] == 1
@@ -287,3 +287,74 @@ def test_private_ips_blocked():
     assert ip_is_blocked("10.1.1.1")
     assert ip_is_blocked("169.254.169.254")
     assert ip_is_blocked("8.8.8.8") is False
+
+
+def _han(value: str) -> bool:
+    return any("\u4e00" <= char <= "\u9fff" for char in value)
+
+
+def _strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from _strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+def test_zh_report_matches_existing_disclaimer():
+    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1, probe_ua=True, lang="zh")
+    assert report["lang"] == "zh"
+    assert report["disclaimer"] == DISCLAIMER
+    assert "官方 IP" in report["probe"]["disclaimer"]
+    assert report["markdown"].splitlines()[2] == f"> {DISCLAIMER}"
+
+
+def test_en_report_keeps_scores_and_drops_generated_chinese():
+    zh = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1, probe_ua=True, lang="zh")
+    en = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1, probe_ua=True, lang="en")
+    assert en["lang"] == "en"
+    assert en["scores"]["overall"] == zh["scores"]["overall"]
+    assert en["disclaimer"] != DISCLAIMER
+    assert "not the chance" in en["disclaimer"]
+    assert "official IP" in en["probe"]["disclaimer"]
+    leftovers = sorted({text for text in _strings(en) if _han(text)})
+    assert leftovers == []
+
+
+def test_log_report_languages():
+    text = "\n".join([
+        '192.0.2.10 - - [30/Nov/2026:00:00:00 +0000] "GET /products/a HTTP/1.1" 200 100 "-" "Mozilla/5.0 (compatible; GPTBot/1.4; +https://openai.com/gptbot)"',
+        '198.51.100.8 - - [30/Nov/2026:00:00:01 +0000] "GET /products/b HTTP/1.1" 403 50 "-" "Mozilla/5.0 (compatible; GPTBot/1.4)"',
+    ])
+
+    def fetch_text(url):
+        if url.endswith("gptbot.json"):
+            return json.dumps({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]})
+        raise RuntimeError(url)
+
+    zh = analyze_log(text, fetch_text=fetch_text, lang="zh")
+    en = analyze_log(text, fetch_text=fetch_text, lang="en")
+    assert "反向 DNS" in zh["disclaimer"]
+    assert "Reverse DNS" in en["disclaimer"]
+    assert en["summary"] == zh["summary"]
+    assert not any(_han(item) for item in _strings(en))
+
+
+def test_cli_lang_switches_url_error(capsys):
+    from eyelevel.cli import main
+
+    assert main(["audit", "ftp://example.com/item"]) == 2
+    english = capsys.readouterr().err
+    assert "http or https" in english
+    assert main(["audit", "ftp://example.com/item", "--lang", "zh"]) == 2
+    chinese = capsys.readouterr().err
+    assert "http 或 https" in chinese
+
+
+def test_default_audit_language_is_english():
+    report = audit_url("https://shop.example/products/case", fetcher=MapFetcher(shop_routes()), max_pages=1)
+    assert report["lang"] == "en"
+    assert not _han(report["disclaimer"])

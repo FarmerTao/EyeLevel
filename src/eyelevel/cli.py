@@ -10,6 +10,7 @@ from pathlib import Path
 from eyelevel import __version__
 from eyelevel.audit import audit_url
 from eyelevel.bots import load_catalog
+from eyelevel.i18n import say
 from eyelevel.layers import LAYERS
 from eyelevel.logs import analyze_log
 
@@ -25,11 +26,13 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("--max-pages", type=int, default=3, help="首页或集合页最多再审计多少个商品页，1 到 10。")
     audit.add_argument("--json", dest="json_out", help="把 JSON 报告写到这个文件")
     audit.add_argument("--markdown", dest="md_out", help="把 Markdown 报告写到这个文件")
+    audit.add_argument("--lang", choices=("en", "zh"), default="en", help="Report language. Default: en.")
 
     logs = sub.add_parser("logs", help="从访问日志里核对 AI 爬虫")
     logs.add_argument("path")
     logs.add_argument("--json", dest="json_out")
     logs.add_argument("--markdown", dest="md_out")
+    logs.add_argument("--lang", choices=("en", "zh"), default="en", help="Report language. Default: en.")
 
     sub.add_parser("bots", help="打印机器人目录")
     sub.add_parser("layers", help="打印分层路线图")
@@ -45,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "audit":
         try:
-            report = audit_url(args.url, probe_ua=args.probe_ua, max_pages=args.max_pages)
+            report = audit_url(args.url, probe_ua=args.probe_ua, max_pages=args.max_pages, lang=args.lang)
         except ValueError as exc:
             print(str(exc), file=sys.stderr)
             return 2
@@ -60,9 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         text = Path(args.path).read_text(encoding="utf-8", errors="replace")
     except FileNotFoundError:
-        print(f"找不到日志文件：{args.path}", file=sys.stderr)
+        print(say(args.lang, "找不到日志文件：") + args.path, file=sys.stderr)
         return 2
-    report = analyze_log(text)
+    report = analyze_log(text, lang=args.lang)
     _write(args.json_out, json.dumps(report, ensure_ascii=False, indent=2))
     _write(args.md_out, report["markdown"])
     if args.json_out and not args.md_out:

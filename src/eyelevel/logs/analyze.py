@@ -10,6 +10,7 @@ from collections import Counter
 import httpx
 
 from eyelevel.bots import load_bots, match_bot
+from eyelevel.i18n import localize, normalize_lang
 from eyelevel.logs.report import render_log_markdown
 
 COMBINED = re.compile(
@@ -25,7 +26,7 @@ LOG_DISCLAIMER = (
 )
 
 
-def analyze_log(text: str, *, bots: list[dict] | None = None, fetch_text=None) -> dict:
+def analyze_log(text: str, *, bots: list[dict] | None = None, fetch_text=None, lang: str = "en") -> dict:
     catalog = bots if bots is not None else load_bots()
     fetcher = fetch_text or _fetch_text
     summary = {
@@ -129,8 +130,9 @@ def analyze_log(text: str, *, bots: list[dict] | None = None, fetch_text=None) -
         "hits": hits[:1000],
         "hits_truncated": len(hits) > 1000,
     }
+    chosen = normalize_lang(lang)
     report["markdown"] = render_log_markdown(report)
-    return report
+    return localize(report, chosen)
 
 
 def _verdict(ip: str, bot: dict, networks: dict[str, list]) -> tuple[str, str]:

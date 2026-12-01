@@ -38,9 +38,12 @@ Fetching happens on the server. Requests are spaced 0.35 seconds apart by defaul
 eyelevel audit https://example.com/products/case
 eyelevel audit https://example.com/ --max-pages 3 --markdown report.md --json report.json
 eyelevel audit https://example.com/products/case --probe-ua
+eyelevel audit https://example.com/products/case --lang zh
 eyelevel logs /var/log/nginx/access.log --markdown bots.md
 eyelevel bots
 ```
+
+`--lang en` is the default for `audit` and `logs`. `--lang zh` writes the same report in Chinese.
 
 `--probe-ua` requests the **entry URL** once more for each probeable user agent in `src/eyelevel/data/bots.json`. Those requests are not sent from the operator's published IP ranges. A CDN or WAF may treat the official addresses and this source differently even for the same user agent, so a probe only describes what this particular run received.
 
@@ -56,7 +59,7 @@ Besides the shared score, an audit report has a Vendors section. OpenAI is compa
 
 ## GitHub Pages
 
-`docs/` is a static site you can publish with GitHub Pages: a short project description, plus saved JSON reports opened in the browser. A live audit needs CORS and a server-side fetch, so the Pages site cannot stand in for `eyelevel audit` or the local API. `.github/workflows/pages.yml` deploys `docs/` to Pages when changes are pushed to `main`. The repository Pages setting has to use GitHub Actions as the source.
+`docs/` is a static site you can publish with GitHub Pages: a short project description, plus saved JSON reports opened in the browser. The page defaults to English and can switch to Chinese (`?lang=en` or `?lang=zh`). The sample reports follow that choice. A live audit needs CORS and a server-side fetch, so the Pages site cannot stand in for `eyelevel audit` or the local API. `.github/workflows/pages.yml` deploys `docs/` to Pages when changes are pushed to `main`. The repository Pages setting has to use GitHub Actions as the source.
 
 ## Tests
 
