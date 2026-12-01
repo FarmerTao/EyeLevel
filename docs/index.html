@@ -6,47 +6,309 @@
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="description" content="EyeLevel checks whether a product page can be fetched and read by shopping and Q&A agents. The score ranks fixes. It is not a recommendation probability." />
-    <meta name="theme-color" content="#0f1f10" />
+    <meta name="theme-color" content="#0a0d0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="EyeLevel" />
+    <meta property="og:description" content="Paste a product URL. See whether shopping and Q&A agents can fetch and read it, and what to fix first." />
     <title>EyeLevel</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=2026-12-01" />
   </head>
   <body>
-    <a class="skip" href="#url">Analyze a product URL</a>
+    <a class="skip" href="#url" data-i18n="skip">Analyze a product URL</a>
     <header class="bar">
-      <a class="mark" href="./">EyeLevel</a>
+      <a class="mark" href="./"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span>EyeLevel</span></a>
+      <nav class="nav" aria-label="Sections" data-i18n-label="navLabel">
+        <a href="#preview" data-i18n="navReport">Report</a>
+        <a href="#checks" data-i18n="navChecks">Checks</a>
+        <a href="#crawlers" data-i18n="navCrawlers">Crawlers</a>
+        <a href="#cli" data-i18n="navCli">CLI</a>
+      </nav>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
       </div>
     </header>
     <main>
       <section class="hero" id="top" data-enter>
         <div class="hero-inner">
-          <h1 class="brand">EyeLevel</h1>
+          <span class="hero-mark" aria-hidden="true"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg></span>
+          <h1 class="headline" data-i18n="headline">Can AI shopping agents read your product page?</h1>
           <p class="tagline" data-i18n="tagline">Paste a product URL. The score ranks what to fix first.</p>
-          <form class="search" id="search">
+          <form class="search" id="search" novalidate>
             <label class="sr" for="url" data-i18n="urlLabel">Product URL</label>
-            <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example/products/item" data-i18n-placeholder="urlPlaceholder" />
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="https://shop.example/products/item" data-i18n-placeholder="urlPlaceholder" aria-describedby="live-error" />
             <button class="button" type="submit" id="analyze" data-i18n="analyze">Analyze</button>
           </form>
           <div class="chips" id="chips" role="group"></div>
-          <p id="search-note" class="note"></p>
+          <p id="search-note" class="note" hidden></p>
           <div id="progress" class="progress" hidden>
             <div class="progress-bar" aria-hidden="true"><span></span></div>
-            <p id="progress-text" class="status" role="status"></p>
+            <div class="progress-meta">
+              <p id="progress-text" class="status" role="status"></p>
+              <span id="progress-time" class="progress-time" aria-hidden="true"></span>
+            </div>
           </div>
-          <p id="live-error" class="banner warn" hidden></p>
+          <p id="live-error" class="banner warn" role="alert" hidden></p>
+          <ul class="facts">
+            <li><strong>6</strong><span data-i18n="factChecks">weighted checks</span></li>
+            <li><strong>19</strong><span data-i18n="factCrawlers">crawlers matched</span></li>
+            <li><strong>7</strong><span data-i18n="factVendors">vendors compared with their docs</span></li>
+          </ul>
         </div>
+        <a class="scroll-cue" href="#preview">
+          <span data-i18n="scrollCue">See a sample report</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
       </section>
-      <section class="results" id="live" hidden>
+
+      <section class="results" id="live" aria-labelledby="summary-title" hidden>
         <div class="wrap">
           <p id="demo-banner" class="banner demo" role="note" hidden></p>
           <div id="live-body" class="visuals"></div>
         </div>
       </section>
+
+      <div class="landing">
+        <section class="section" id="preview" aria-labelledby="preview-title">
+          <div class="wrap">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="previewEyebrow">The report</p>
+              <h2 id="preview-title" data-i18n="previewTitle">A report you can work from</h2>
+              <p class="lead" data-i18n="previewLead">Every run ends in one score, a fix list ranked by severity, and the evidence behind each line. This is a saved run, drawn by the same code as a live one.</p>
+            </div>
+            <div class="preview-tools">
+              <div class="tabs" role="tablist" aria-label="Example reports" data-i18n-label="previewTabs">
+                <button type="button" class="tab" role="tab" id="tab-logitech" data-preview="logitech" aria-selected="true" aria-controls="preview-frame" data-i18n="logitech">Logitech MX Master 3S</button>
+                <button type="button" class="tab" role="tab" id="tab-native-union" data-preview="native-union" aria-selected="false" aria-controls="preview-frame" tabindex="-1" data-i18n="native-union">Native Union case</button>
+              </div>
+              <button type="button" class="pill small" id="preview-open">
+                <span class="label" data-i18n="previewOpen">Open the full report</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10 M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+            <div class="app-frame">
+              <div class="frame-bar" aria-hidden="true">
+                <span class="frame-dots"><span></span><span></span><span></span></span>
+                <span class="frame-url" id="preview-url">eyelevel</span>
+              </div>
+              <div class="frame-body" id="preview-frame" role="tabpanel" aria-labelledby="tab-logitech" tabindex="0">
+                <p class="frame-loading" data-i18n="previewLoading">Loading the saved run…</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section field-light" id="checks" aria-labelledby="checks-title">
+          <div class="wrap">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="checksEyebrow">What it checks</p>
+              <h2 id="checks-title" data-i18n="checksTitle">Six checks, weighted by what an agent needs</h2>
+              <p class="lead" data-i18n="checksLead">Structured data weighs the most, because that is where agents read price, stock and identifiers. The report lists every check behind each part.</p>
+            </div>
+            <div class="weights" aria-hidden="true">
+              <span class="seg" data-cat="access" style="--w: 20; --c: #387b2e; --t: #ffffff"><b>20%</b><span data-i18n="cat.access">Accessibility</span></span>
+              <span class="seg" data-cat="rendering" style="--w: 15; --c: #5aa140; --t: #101511"><b>15%</b><span data-i18n="cat.rendering">Raw HTML</span></span>
+              <span class="seg" data-cat="structured_data" style="--w: 30; --c: #246223; --t: #ffffff"><b>30%</b><span data-i18n="cat.structured_data">Structured data</span></span>
+              <span class="seg" data-cat="consistency" style="--w: 15; --c: #5aa140; --t: #101511"><b>15%</b><span data-i18n="cat.consistency">Consistency</span></span>
+              <span class="seg" data-cat="discovery" style="--w: 10; --c: #79bd55; --t: #101511"><b>10%</b><span data-i18n="cat.discovery">Discovery</span></span>
+              <span class="seg" data-cat="content" style="--w: 10; --c: #79bd55; --t: #101511"><b>10%</b><span data-i18n="cat.content">Content</span></span>
+            </div>
+            <ul class="cards">
+              <li class="card" data-cat="access">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M9 4H4v16h5 M20 12h-9 M14 8.5 10.5 12 14 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  <h3 data-i18n="cat.access">Accessibility</h3>
+                  <span class="pct">20%</span>
+                </div>
+                <p data-i18n="accessText">Can a crawler get the page at all: status, HTTPS, speed, challenge pages, noindex and robots.txt.</p>
+                <ul class="tags"><li data-i18n="tag.status">HTTP status</li><li data-i18n="tag.timing">Response time</li><li>meta robots</li><li>X-Robots-Tag</li></ul>
+              </li>
+              <li class="card" data-cat="rendering">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M8.5 7 3.5 12l5 5 M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  <h3 data-i18n="cat.rendering">Raw HTML</h3>
+                  <span class="pct">15%</span>
+                </div>
+                <p data-i18n="renderingText">Is the product in the HTML before any script runs: title, h1, visible text, price and stock.</p>
+                <ul class="tags"><li>title</li><li>h1</li><li data-i18n="tag.priceMachine">Machine-readable price</li><li data-i18n="tag.stockSignal">Availability signal</li></ul>
+              </li>
+              <li class="card" data-cat="structured_data">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M9 4C7 4 6.5 5 6.5 7v2.5C6.5 11 5.5 12 4 12c1.5 0 2.5 1 2.5 2.5V17c0 2 .5 3 2.5 3 M15 4c2 0 2.5 1 2.5 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-.5 3-2.5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                  <h3 data-i18n="cat.structured_data">Structured data</h3>
+                  <span class="pct">30%</span>
+                </div>
+                <p data-i18n="structuredText">Product JSON-LD or microdata, compared field by field with Google's merchant listing docs.</p>
+                <ul class="tags"><li>offers.price</li><li data-i18n="tag.gtin">gtin or mpn</li><li>shippingDetails</li><li>hasMerchantReturnPolicy</li></ul>
+              </li>
+              <li class="card" data-cat="consistency">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M5 9h14 M5 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></span>
+                  <h3 data-i18n="cat.consistency">Consistency</h3>
+                  <span class="pct">15%</span>
+                </div>
+                <p data-i18n="consistencyText">Do the markup, the visible page and Open Graph agree on name, price and stock?</p>
+                <ul class="tags"><li data-i18n="tag.priceMatch">Prices match</li><li data-i18n="tag.stockMatch">Availability matches</li><li>og:title</li></ul>
+              </li>
+              <li class="card" data-cat="discovery">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></span>
+                  <h3 data-i18n="cat.discovery">Discovery</h3>
+                  <span class="pct">10%</span>
+                </div>
+                <p data-i18n="discoveryText">Can the URL be found again: canonical, hreflang, robots.txt and the sitemap.</p>
+                <ul class="tags"><li>canonical</li><li>hreflang</li><li>sitemap</li><li>lastmod</li></ul>
+              </li>
+              <li class="card" data-cat="content">
+                <div class="card-head">
+                  <span class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M4 6h16 M4 10h16 M4 14h11 M4 18h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></span>
+                  <h3 data-i18n="cat.content">Content</h3>
+                  <span class="pct">10%</span>
+                </div>
+                <p><span data-i18n="contentText">Is there enough to answer a shopper: a specific title, a description, specs, FAQ and policies.</span> <span class="flag" data-i18n="heuristic">Heuristic</span></p>
+                <ul class="tags"><li data-i18n="tag.specs">Spec table</li><li>FAQ</li><li data-i18n="tag.policy">Policy links</li></ul>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="crawlers" aria-labelledby="crawlers-title">
+          <div class="wrap split map-split">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="crawlersEyebrow">Who reads it</p>
+              <h2 id="crawlers-title" data-i18n="crawlersTitle">19 crawlers, matched one by one</h2>
+              <p class="lead" data-i18n="crawlersLead">Each token is checked against your robots.txt. Search and shopping crawlers count toward the score. Training crawlers are listed but never lower it.</p>
+              <p class="lead small" data-i18n="crawlersVendors">Vendor readiness is compared with each vendor's own documentation, and the report cites it.</p>
+              <ul class="key">
+                <li><span class="key-line"></span><span data-i18n="legendSearch">Search and shopping, scored</span></li>
+                <li><span class="key-line dashed"></span><span data-i18n="legendTraining">Training, listed only</span></li>
+              </ul>
+            </div>
+            <div class="crawl-map">
+              <svg class="crawl-lines" aria-hidden="true" focusable="false"></svg>
+              <ul class="ops">
+                <li class="op" data-kind="search"><span class="op-name">OpenAI</span><span class="op-tokens"><span class="tok training">GPTBot<span class="sr" data-i18n="trainingSr"> (training)</span></span><span class="tok">OAI-SearchBot</span><span class="tok">ChatGPT-User</span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Google</span><span class="op-tokens"><span class="tok">Googlebot</span><span class="tok">Storebot-Google</span><span class="tok training">Google-Extended<span class="sr" data-i18n="trainingSr"> (training)</span></span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Anthropic</span><span class="op-tokens"><span class="tok training">ClaudeBot<span class="sr" data-i18n="trainingSr"> (training)</span></span><span class="tok">Claude-SearchBot</span><span class="tok">Claude-User</span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Perplexity</span><span class="op-tokens"><span class="tok">PerplexityBot</span><span class="tok">Perplexity-User</span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Microsoft</span><span class="op-tokens"><span class="tok">Bingbot</span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Amazon</span><span class="op-tokens"><span class="tok training">Amazonbot<span class="sr" data-i18n="trainingSr"> (training)</span></span><span class="tok">Amzn-SearchBot</span><span class="tok">Amzn-User</span></span></li>
+                <li class="op" data-kind="search"><span class="op-name">Apple</span><span class="op-tokens"><span class="tok">Applebot</span><span class="tok training">Applebot-Extended<span class="sr" data-i18n="trainingSr"> (training)</span></span></span></li>
+                <li class="op" data-kind="training"><span class="op-name">Meta</span><span class="op-tokens"><span class="tok training">Meta-ExternalAgent<span class="sr" data-i18n="trainingSr"> (training)</span></span></span></li>
+                <li class="op" data-kind="training"><span class="op-name">Common Crawl</span><span class="op-tokens"><span class="tok training">CCBot<span class="sr" data-i18n="trainingSr"> (training)</span></span></span></li>
+              </ul>
+              <div class="node">
+                <span class="gate">robots.txt</span>
+                <div class="page-card" aria-hidden="true">
+                  <span class="page-label" data-i18n="pageNode">Your product page</span>
+                  <span class="page-img"></span>
+                  <span class="page-ln"></span>
+                  <span class="page-ln short"></span>
+                  <span class="page-tags"><span>Product</span><span>offers</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section band" id="how" aria-labelledby="how-title">
+          <div class="wrap">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="howEyebrow">How a run works</p>
+              <h2 id="how-title" data-i18n="howTitle">Three steps, all on the server</h2>
+              <p class="lead" data-i18n="howLead">The lines under each step come from the saved Logitech run above.</p>
+            </div>
+            <ol class="steps">
+              <li class="step">
+                <span class="step-num">01</span>
+                <h3 data-i18n="step1Title">Fetch like a crawler</h3>
+                <p data-i18n="step1Text">The page, robots.txt, sitemaps and llms.txt, 0.35 s apart and about 40 requests at most. A 429 is retried once.</p>
+                <pre class="trace" aria-label="Fetch log"><span class="ok">200</span>  81 ms  /robots.txt
+<span class="ok">200</span> 634 ms  /en-us/products/mice/…
+<span class="ok">200</span> 349 ms  /llms.txt
+<span class="ok">200</span> 185 ms  /sitemap.xml
+<span class="bad">502</span> 865 ms  /.well-known/ucp</pre>
+              </li>
+              <li class="step">
+                <span class="step-num">02</span>
+                <h3 data-i18n="step2Title">Read the raw HTML</h3>
+                <p data-i18n="step2Text">No headless browser and no page JavaScript: JSON-LD, microdata, the visible price and stock, canonical and Open Graph.</p>
+                <pre class="trace" aria-label="Parsed fields">@type          <span class="ok">Product</span>
+name           MX Master 3S Bluetooth…
+offers.price   <span class="ok">75.99 USD</span>
+availability   <span class="ok">InStock</span>
+description    <span class="bad">missing</span></pre>
+              </li>
+              <li class="step">
+                <span class="step-num">03</span>
+                <h3 data-i18n="step3Title">Score and rank</h3>
+                <p data-i18n="step3Text">Six weighted parts make one score. Issues are sorted by severity, each with its evidence and a fix.</p>
+                <pre class="trace" aria-label="Score">overall        <span class="ok">89</span>
+structured     86 × 0.30
+discovery      72 × 0.10
+medium         5
+low · info     2 · 1</pre>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section" id="cli" aria-labelledby="cli-title">
+          <div class="wrap split">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="cliEyebrow">Open source</p>
+              <h2 id="cli-title" data-i18n="cliTitle">Run the audit on your own machine</h2>
+              <p class="lead" data-i18n="cliLead">The same audit runs from the command line and writes Markdown or JSON. It can also read your access logs to show which AI crawlers really came.</p>
+              <ul class="cmds">
+                <li><code>audit</code><span data-i18n="cliAudit">One URL, the same report as this page.</span></li>
+                <li><code>logs</code><span data-i18n="cliLogs">AI crawler visits in nginx or Cloudflare logs, checked against published IP ranges.</span></li>
+                <li><code>serve</code><span data-i18n="cliServe">This page and its API on localhost.</span></li>
+              </ul>
+              <a class="pill" href="https://github.com/FarmerTao/EyeLevel" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 256 250" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 0C57.3 0 0 57.3 0 128c0 56.6 36.7 104.5 87.5 121.5 6.4 1.2 8.8-2.8 8.8-6.2 0-3-.1-13.1-.2-23.8-35.6 7.7-43.1-15.1-43.1-15.1-5.8-14.8-14.2-18.7-14.2-18.7-11.6-7.9.9-7.8.9-7.8 12.9.9 19.6 13.2 19.6 13.2 11.4 19.6 30 13.9 37.3 10.6 1.1-8.3 4.5-13.9 8.1-17.1-28.4-3.2-58.3-14.2-58.3-63.3 0-14 5-25.4 13.2-34.4-1.3-3.2-5.7-16.2 1.2-33.9 0 0 10.8-3.4 35.2 13.1A122.6 122.6 0 0 1 128 61.9c10.9 0 21.8 1.5 32.1 4.3 24.4-16.6 35.2-13.1 35.2-13.1 7 17.6 2.6 30.6 1.3 33.9 8.2 9 13.2 20.4 13.2 34.4 0 49.2-30 60-58.5 63.2 4.6 4 8.7 11.8 8.7 23.7 0 17.1-.1 30.9-.1 35.1 0 3.4 2.3 7.4 8.8 6.1C219.4 232.5 256 184.5 256 128 256 57.3 198.7 0 128 0Z" /></svg>
+                <span data-i18n="cliSource">View the source on GitHub</span>
+              </a>
+            </div>
+            <div class="terminal">
+              <div class="frame-bar" aria-hidden="true">
+                <span class="frame-dots"><span></span><span></span><span></span></span>
+                <span class="frame-url">zsh</span>
+              </div>
+<pre><span class="prompt">$</span> pip install -e ".[dev]"
+<span class="prompt">$</span> eyelevel audit <span class="arg">https://example.com/products/case</span> \
+    <span class="flag">--markdown</span> report.md <span class="flag">--json</span> report.json
+<span class="prompt">$</span> eyelevel audit <span class="arg">https://example.com/products/case</span> <span class="flag">--lang</span> zh
+<span class="prompt">$</span> eyelevel logs <span class="arg">/var/log/nginx/access.log</span> <span class="flag">--markdown</span> bots.md
+<span class="prompt">$</span> eyelevel serve
+<span class="dim">Open http://127.0.0.1:8742</span></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="section field-lime statement" id="limits" aria-labelledby="limits-title">
+          <div class="wrap">
+            <h2 id="limits-title" data-i18n="closeTitle">The score ranks what to fix first. It is not the chance that an agent recommends you.</h2>
+            <p data-i18n="closeText">No headless browser runs and page JavaScript is not executed. A report covers only what that run fetched.</p>
+            <a class="button" href="#url" id="close-cta" data-i18n="closeCta">Analyze a product URL</a>
+          </div>
+        </section>
+      </div>
+      <p id="announce" class="sr" aria-live="polite"></p>
     </main>
+    <footer class="foot">
+      <div class="wrap">
+        <span class="foot-brand"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span data-i18n="footLayer">EyeLevel, layer 1: can agents fetch and read the page</span></span>
+        <span class="foot-links">
+          <a href="https://github.com/FarmerTao/EyeLevel" target="_blank" rel="noopener noreferrer" data-i18n="footSource">Source on GitHub</a>
+          <a href="fonts/OFL.txt" data-i18n="footFonts">Geist and Geist Mono, SIL Open Font License</a>
+        </span>
+      </div>
+    </footer>
+    <noscript><p class="noscript">EyeLevel needs JavaScript to run an audit.</p></noscript>
     <script src="config.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=2026-12-01"></script>
   </body>
 </html>
