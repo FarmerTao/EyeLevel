@@ -65,9 +65,9 @@ Besides the shared score, an audit report has a Vendors section. OpenAI is compa
 
 ## GitHub Pages
 
-`docs/` is the static page published by GitHub Pages. The entry point is a product-URL box. English is the default, and Chinese is the other language (`?lang=en` or `?lang=zh`). Example reports stay further down the page.
+`docs/` is the static page published by GitHub Pages. The entry point is a product-URL box. English is the default, and Chinese is the other language (`?lang=en` or `?lang=zh`). Two example chips open saved reports. Geist and Geist Mono are self-hosted in `docs/fonts/` (SIL Open Font License); Chinese text falls back to PingFang SC, Microsoft YaHei, and Noto Sans SC. The page does not request any third-party host.
 
-A browser on Pages cannot fetch arbitrary stores, so Analyze calls the API origin in `docs/config.js` (`window.EYELEVEL_API_BASE`, no trailing slash). Until that value is set, the search area explains that the audit service is not connected, and the example reports still open. `.github/workflows/pages.yml` deploys `docs/` when `main` changes. The repository Pages setting has to use GitHub Actions as the source.
+A browser on Pages cannot fetch arbitrary stores, so Analyze calls the API origin in `docs/config.js` (`window.EYELEVEL_API_BASE`, no trailing slash). Until that value is set, submitting a URL still plays the progress states and then draws the full chart dashboard from a saved example. A banner at the top of the results names that example and the URL you typed, so the sample is not presented as a live audit of that URL. The example chips still open those reports directly. On localhost, an empty value still calls the API on the same origin. `.github/workflows/pages.yml` deploys `docs/` when `main` changes. The repository Pages setting has to use GitHub Actions as the source.
 
 ## Tests
 

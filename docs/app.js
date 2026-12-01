@@ -36,7 +36,9 @@ const COPY = {
     logitech: "Logitech MX Master 3S",
     "native-union": "Native Union case",
     examples: "Examples",
-    offline: "Live audit is not connected yet. The chips open saved examples.",
+    offline: "Live audit is not connected. Analyze opens a labeled example, not a result for the URL you typed.",
+    demoBanner: "Demo mode: showing example report for {sample}; live analysis of {url} needs the audit service.",
+    errScript: "The page script hit an error. The search box is still usable.",
     progress: ["Contacting the audit service…", "Fetching the product page…", "Reading robots and structured data…", "Scoring this run…"],
     waking: "If the service was idle, waking it can take about a minute.",
     errInvalid: "Enter an http or https product URL.",
@@ -86,7 +88,9 @@ const COPY = {
     logitech: "罗技 MX Master 3S",
     "native-union": "Native Union 手机壳",
     examples: "示例",
-    offline: "实时审计还没接上。下面的例子打开已保存的报告。",
+    offline: "实时审计还没接上。点分析会打开一份标明来源的示例，不是你输入的网址的结果。",
+    demoBanner: "演示模式：正在展示「{sample}」的示例报告；对 {url} 的实时分析需要审计服务。",
+    errScript: "页面脚本出错了。搜索框仍然可以用。",
     progress: ["正在联系审计服务…", "正在抓取商品页…", "正在读 robots 和结构化数据…", "正在打分…"],
     waking: "如果服务刚从空闲里醒来，大约要一分钟。",
     errInvalid: "请输入 http 或 https 的商品 URL。",
@@ -136,6 +140,7 @@ const progressText = document.querySelector("#progress-text");
 const liveError = document.querySelector("#live-error");
 const liveEl = document.querySelector("#live");
 const liveBody = document.querySelector("#live-body");
+const demoBanner = document.querySelector("#demo-banner");
 const chips = document.querySelector("#chips");
 let lang = "en";
 let requestId = 0;
@@ -145,24 +150,36 @@ let view = null;
 let openTile = "";
 
 function initialLang() {
-  const query = new URLSearchParams(location.search).get("lang");
-  if (query === "en" || query === "zh") {
-    localStorage.setItem(KEY, query);
-    return query;
+  try {
+    const query = new URLSearchParams(location.search).get("lang");
+    if (query === "en" || query === "zh") {
+      localStorage.setItem(KEY, query);
+      return query;
+    }
+    return localStorage.getItem(KEY) === "zh" ? "zh" : "en";
+  } catch (error) {
+    return "en";
   }
-  return localStorage.getItem(KEY) === "zh" ? "zh" : "en";
 }
 
 function t(key) {
   return COPY[lang][key] || COPY.en[key] || "";
 }
 
+function configuredBase() {
+  return String(window.EYELEVEL_API_BASE || "").trim().replace(/\/$/, "");
+}
+
 function apiBase() {
-  const configured = String(window.EYELEVEL_API_BASE || "").trim().replace(/\/$/, "");
+  const configured = configuredBase();
   if (configured) return configured;
   const host = location.hostname;
   if (host === "localhost" || host === "127.0.0.1") return "";
   return null;
+}
+
+function demoMode() {
+  return !configuredBase() && apiBase() === null;
 }
 
 function applyCopy() {
@@ -176,8 +193,9 @@ function applyCopy() {
   }
   chips.setAttribute("aria-label", t("examples"));
   for (const button of chips.querySelectorAll("button")) button.textContent = t(button.dataset.sample);
-  if (!busy) analyzeButton.textContent = t("analyze");
-  noteEl.textContent = apiBase() === null ? t("offline") : "";
+  if (!busy && analyzeButton) analyzeButton.textContent = t("analyze");
+  if (noteEl) noteEl.textContent = demoMode() ? t("offline") : "";
+  if (view && view.kind === "demo") showDemoBanner(view.url, view.id);
 }
 
 function setLang(next) {
@@ -188,6 +206,7 @@ function setLang(next) {
   history.replaceState(null, "", url.pathname + url.search + url.hash);
   applyCopy();
   if (view && view.kind === "sample") loadSample(view.id);
+  else if (view && view.kind === "demo") runDemo(view.url, { animate: false });
   else if (view && view.kind === "live") analyze(view.url);
 }
 
@@ -209,9 +228,28 @@ function buildChips() {
   }
 }
 
+function hideDemoBanner() {
+  if (!demoBanner) return;
+  demoBanner.hidden = true;
+  demoBanner.textContent = "";
+}
+
+function showDemoBanner(url, id) {
+  if (!demoBanner) return;
+  demoBanner.hidden = false;
+  demoBanner.textContent = t("demoBanner").replace("{sample}", t(id)).replace("{url}", url);
+}
+
+function demoSample(url) {
+  let n = 0;
+  for (let i = 0; i < url.length; i += 1) n = (n + url.charCodeAt(i)) % SAMPLES.length;
+  return SAMPLES[n];
+}
+
 async function loadSample(id) {
   const ticket = ++requestId;
   view = { kind: "sample", id };
+  hideDemoBanner();
   showLiveError("");
   progressEl.hidden = false;
   progressText.textContent = t("analyzing");
@@ -256,21 +294,46 @@ function showLiveError(message) {
   liveError.textContent = message || "";
 }
 
+let progressToken = 0;
+
 function startProgress() {
   const lines = t("progress");
   let step = 0;
   progressEl.hidden = false;
   progressText.textContent = lines[0];
   const started = Date.now();
+  const token = progressToken;
   progressTimer = window.setInterval(() => {
+    if (token !== progressToken) return;
     step = Math.min(lines.length - 1, step + 1);
     progressText.textContent = lines[step] + (Date.now() - started > 8000 ? " " + t("waking") : "");
   }, 4000);
 }
 
 function stopProgress() {
+  progressToken += 1;
   window.clearInterval(progressTimer);
+  window.clearTimeout(progressTimer);
   progressEl.hidden = true;
+}
+
+function delay(ms) {
+  const token = progressToken;
+  return new Promise((resolve) => {
+    progressTimer = window.setTimeout(() => resolve(token === progressToken), ms);
+  });
+}
+
+async function playProgress(ticket) {
+  const lines = t("progress");
+  progressEl.hidden = false;
+  for (let i = 0; i < lines.length; i += 1) {
+    if (ticket !== requestId) return false;
+    progressText.textContent = lines[i];
+    const alive = await delay(700);
+    if (!alive || ticket !== requestId) return false;
+  }
+  return ticket === requestId;
 }
 
 function seedProblem(data) {
@@ -282,14 +345,52 @@ function seedProblem(data) {
   return "";
 }
 
-async function analyze(raw) {
-  const base = apiBase();
+async function runDemo(raw, options) {
+  const animate = !options || options.animate !== false;
   const target = publicUrl(raw);
-  if (base === null) {
-    noteEl.textContent = t("offline");
-    showLiveError("");
+  if (!target) {
+    showLiveError(t("errInvalid"));
     return;
   }
+  const sample = (view && view.kind === "demo" && view.url === target && view.id) ? SAMPLES.find((item) => item.id === view.id) || demoSample(target) : demoSample(target);
+  const ticket = ++requestId;
+  view = { kind: "demo", url: target, id: sample.id };
+  urlInput.value = target;
+  busy = true;
+  analyzeButton.disabled = true;
+  analyzeButton.textContent = t("analyzing");
+  showLiveError("");
+  hideDemoBanner();
+  try {
+    const responsePromise = fetch(samplePath(sample.id));
+    if (animate) {
+      const played = await playProgress(ticket);
+      if (!played || ticket !== requestId) return;
+    }
+    const response = await responsePromise;
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (ticket !== requestId) return;
+    showDemoBanner(target, sample.id);
+    render(data);
+  } catch (error) {
+    if (ticket !== requestId) return;
+    hideDemoBanner();
+    showLiveError(t("errExample"));
+  } finally {
+    if (ticket === requestId) {
+      stopProgress();
+      busy = false;
+      analyzeButton.disabled = false;
+      analyzeButton.textContent = t("analyze");
+    }
+  }
+}
+
+async function analyze(raw) {
+  if (demoMode()) return runDemo(raw);
+  const base = apiBase();
+  const target = publicUrl(raw);
   if (!target) {
     showLiveError(t("errInvalid"));
     return;
@@ -301,6 +402,7 @@ async function analyze(raw) {
   analyzeButton.disabled = true;
   analyzeButton.textContent = t("analyzing");
   showLiveError("");
+  hideDemoBanner();
   startProgress();
   try {
     const response = await fetch(base + "/api/audit", {
@@ -342,11 +444,12 @@ async function analyze(raw) {
 
 function render(data) {
   openTile = "";
-  liveEl.hidden = false;
   const gauge = panel(t("scoreCaption"), false);
   gauge.classList.add("gauge-panel");
   gauge.append(ring(data.scores && data.scores.overall), captionBlock(data));
-  liveBody.replaceChildren(gauge, vendorChart(data), categoryGrid(data), coverageChart(data), issueList(data), matrixChart(data));
+  const nodes = [gauge, vendorChart(data), categoryGrid(data), coverageChart(data), issueList(data), matrixChart(data)];
+  liveBody.replaceChildren(...nodes);
+  liveEl.hidden = false;
   liveEl.scrollIntoView({ block: "start" });
 }
 
@@ -611,14 +714,24 @@ function el(tagName, className, text) {
   return node;
 }
 
-for (const button of document.querySelectorAll("[data-set-lang]")) {
-  button.addEventListener("click", () => setLang(button.dataset.setLang));
+function boot() {
+  try {
+    for (const button of document.querySelectorAll("[data-set-lang]")) {
+      button.addEventListener("click", () => setLang(button.dataset.setLang));
+    }
+    if (form) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        analyze(urlInput.value);
+      });
+    }
+    lang = initialLang();
+    buildChips();
+    applyCopy();
+    if (urlInput) urlInput.focus();
+  } catch (error) {
+    showLiveError(t("errScript"));
+  }
 }
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  analyze(urlInput.value);
-});
-lang = initialLang();
-buildChips();
-applyCopy();
-urlInput.focus();
+
+boot();
