@@ -1,4 +1,9 @@
-# EyeLevel
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo.svg">
+    <img src="docs/brand/logo-light.svg" alt="EyeLevel" width="320">
+  </picture>
+</h1>
 
 Layer 1 of EyeLevel: check whether a product page can be fetched, read, and understood by shopping and Q&A agents.
 
@@ -66,6 +71,8 @@ Besides the shared score, an audit report has a Vendors section. OpenAI is compa
 ## GitHub Pages
 
 `docs/` is the static page published by GitHub Pages. The entry point is a product-URL box. English is the default, and Chinese is the other language (`?lang=en` or `?lang=zh`). Two example chips open saved reports. Geist and Geist Mono are self-hosted in `docs/fonts/` (SIL Open Font License); Chinese text falls back to PingFang SC, Microsoft YaHei, and Noto Sans SC. The page does not request any third-party host.
+
+The logo lives in `docs/brand/`: `logo.svg` for dark backgrounds, `logo-light.svg` for light ones, and `mark.svg` for the eye alone. `docs/favicon.svg` is the same eye on a dark tile. The wordmark is Geist SemiBold turned into outlines, so the files render without the font. `docs/index.html` loads `styles.css` and `app.js` with a `?v=` date; change it whenever either file changes, or for a few minutes after a deploy a browser can pair the new page with a cached older file.
 
 A browser on Pages cannot fetch arbitrary stores, so Analyze calls the API origin in `docs/config.js` (`window.EYELEVEL_API_BASE`, no trailing slash). Until that value is set, submitting a URL still plays the progress states and then draws the full chart dashboard from a saved example. A banner at the top of the results names that example and the URL you typed, so the sample is not presented as a live audit of that URL. The example chips still open those reports directly. On localhost, an empty value still calls the API on the same origin. `.github/workflows/pages.yml` deploys `docs/` when `main` changes. The repository Pages setting has to use GitHub Actions as the source.
 
