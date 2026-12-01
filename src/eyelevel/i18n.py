@@ -37,6 +37,7 @@ def _phrases() -> list[tuple[str, str]]:
         "；Shopify JSON ": "; Shopify JSON ",
         "可访问性": "Accessibility",
         "请求太频繁，请稍后再试": "Too many audits from this network. Wait a few minutes and try again.",
+        "服务器正在处理其他审计，请一分钟后再试": "The server is busy with other audits. Try again in a minute.",
     }
     raw.update(extra)
     items = [(zh, en) for zh, en in raw.items() if zh and len(zh) >= 2]
@@ -51,13 +52,15 @@ def translate_text(text: str) -> str:
     for zh, en in _phrases():
         if zh in out:
             out = out.replace(zh, en)
-    out = _han().sub(lambda m: m.group(0), out)
     import re
 
     out = re.sub(r"(?<![\u4e00-\u9fff])是(?![\u4e00-\u9fff])", "yes", out)
     out = re.sub(r"(?<![\u4e00-\u9fff])否(?![\u4e00-\u9fff])", "no", out)
     out = re.sub(r"(?<![\u4e00-\u9fff])无(?![\u4e00-\u9fff])", "none", out)
-    out = out.replace("；", "; ").replace("：", ": ").replace("，", ", ")
+    out = out.replace("；", "; ").replace("：", ": ").replace("，", ", ").replace("、", ", ")
+    # Full-width stops and brackets left between translated pieces.
+    out = re.sub(r"。(?=\s|$)", ".", out).replace("。", ". ")
+    out = re.sub(r"[ \t]*（", " (", out).replace("）", ")")
     return out
 
 

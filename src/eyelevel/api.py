@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import threading
 import time
+from collections import OrderedDict
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -66,8 +67,90 @@ class RateLimiter:
         with self._lock:
             self._hits.clear()
 
+    def prune(self) -> None:
+        """Drop addresses with no hit inside the window, so the table cannot grow forever."""
+        window = max(1.0, float(os.environ.get("EYELEVEL_RATE_WINDOW", "600")))
+        now = time.monotonic()
+        with self._lock:
+            for ip in [ip for ip, hits in self._hits.items() if not hits or now - hits[-1] >= window]:
+                del self._hits[ip]
+
+
+class AuditSlots:
+    """Caps audits running at once. Each one holds a worker thread for up to the audit budget."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._active = 0
+
+    def acquire(self) -> bool:
+        try:
+            limit = max(1, int(os.environ.get("EYELEVEL_MAX_CONCURRENT", "3")))
+        except ValueError:
+            limit = 3
+        with self._lock:
+            if self._active >= limit:
+                return False
+            self._active += 1
+            return True
+
+    def release(self) -> None:
+        with self._lock:
+            self._active = max(0, self._active - 1)
+
+    def reset(self) -> None:
+        with self._lock:
+            self._active = 0
+
+
+class ReportCache:
+    """Recent reports by (url, lang, probe, pages), so repeat requests do not refetch a store."""
+
+    def __init__(self, size: int = 64) -> None:
+        self._items: OrderedDict[tuple, tuple[float, dict]] = OrderedDict()
+        self._lock = threading.Lock()
+        self._size = size
+
+    @staticmethod
+    def ttl() -> float:
+        try:
+            return max(0.0, float(os.environ.get("EYELEVEL_CACHE_TTL", "300")))
+        except ValueError:
+            return 300.0
+
+    def get(self, key: tuple) -> tuple[dict, int] | None:
+        ttl = self.ttl()
+        if ttl <= 0:
+            return None
+        now = time.monotonic()
+        with self._lock:
+            found = self._items.get(key)
+            if not found:
+                return None
+            stamp, report = found
+            if now - stamp >= ttl:
+                del self._items[key]
+                return None
+            self._items.move_to_end(key)
+            return report, int(now - stamp)
+
+    def put(self, key: tuple, report: dict) -> None:
+        if self.ttl() <= 0:
+            return
+        with self._lock:
+            self._items[key] = (time.monotonic(), report)
+            self._items.move_to_end(key)
+            while len(self._items) > self._size:
+                self._items.popitem(last=False)
+
+    def clear(self) -> None:
+        with self._lock:
+            self._items.clear()
+
 
 limiter = RateLimiter()
+slots = AuditSlots()
+cache = ReportCache()
 
 
 class AuditRequest(BaseModel):
@@ -75,6 +158,7 @@ class AuditRequest(BaseModel):
     probe_ua: bool = False
     max_pages: int = Field(default=3, ge=1, le=10)
     lang: str = "en"
+    fresh: bool = False
 
     @field_validator("lang")
     @classmethod
@@ -104,9 +188,18 @@ def docs_root() -> Path | None:
 
 
 def client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded:
-        first = forwarded.split(",")[0].strip()
+    """The address the rate limit counts.
+
+    EYELEVEL_CLIENT_IP_HEADER lists headers to try, in order. The default puts
+    CF-Connecting-IP first: Render sits behind Cloudflare, which sets it at the
+    edge, so a client cannot forge it. X-Forwarded-For comes second because a
+    client can prepend to it. An empty value uses the socket peer only.
+    """
+    names = os.environ.get("EYELEVEL_CLIENT_IP_HEADER", "cf-connecting-ip,x-forwarded-for")
+    for name in (part.strip().lower() for part in names.split(",")):
+        if not name:
+            continue
+        first = request.headers.get(name, "").split(",")[0].strip()
         if first:
             return first
     if request.client and request.client.host:
@@ -131,8 +224,10 @@ def audit_budget() -> float:
 
 
 def _file_under(root: Path, relative: str) -> Path | None:
-    candidate = (root / relative).resolve()
-    if not str(candidate).startswith(str(root.resolve())):
+    base = root.resolve()
+    candidate = (base / relative).resolve()
+    # is_relative_to, not a string prefix: /app/docs-old must not pass for /app/docs.
+    if not candidate.is_relative_to(base):
         return None
     return candidate if candidate.is_file() else None
 
@@ -149,25 +244,46 @@ def meta() -> dict:
 
 @app.post("/api/audit")
 def post_audit(body: AuditRequest, request: Request) -> dict:
-    if not limiter.allow(client_ip(request)):
-        raise HTTPException(status_code=429, detail=say(body.lang, "请求太频繁，请稍后再试"))
     try:
         normalized = normalize_url(body.url, lang=body.lang)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    pages = min(body.max_pages, page_cap())
+    key = (normalized, body.lang, body.probe_ua, pages)
+    if not body.fresh:
+        hit = cache.get(key)
+        if hit is not None:
+            report, age = hit
+            return {**report, "cache": {"hit": True, "age_seconds": age}}
+    limiter.prune()
+    if not limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say(body.lang, "请求太频繁，请稍后再试"))
+    # After the rate limit: the guard resolves DNS, which should not be free to spam.
     blocked = guard_url(normalized)
     if blocked:
         raise HTTPException(status_code=400, detail=say(body.lang, blocked))
+    if not slots.acquire():
+        raise HTTPException(
+            status_code=503,
+            detail=say(body.lang, "服务器正在处理其他审计，请一分钟后再试"),
+            headers={"Retry-After": "30"},
+        )
     try:
-        return audit_url(
+        report = audit_url(
             normalized,
             probe_ua=body.probe_ua,
-            max_pages=min(body.max_pages, page_cap()),
+            max_pages=pages,
             lang=body.lang,
             timeout_s=audit_budget(),
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    finally:
+        slots.release()
+    # An inconclusive run (the store rate-limited us, say) is worth retrying, so it is not kept.
+    if (report.get("diagnosis") or {}).get("verdict") != "inconclusive":
+        cache.put(key, report)
+    return {**report, "cache": {"hit": False, "age_seconds": 0}}
 
 
 @app.post("/api/logs")
@@ -191,13 +307,17 @@ def index():
     dist = dist_dir()
     if dist and (dist / "index.html").is_file():
         return FileResponse(dist / "index.html")
-    return {"product": "EyeLevel", "message": "前端还没有构建。API 在 /api/audit 。"}
+    return {
+        "product": "EyeLevel",
+        "version": __version__,
+        "message": "No web page is configured. POST /api/audit to run an audit; the API reference is at /docs.",
+    }
 
 
 @app.get("/{path:path}")
 def assets(path: str):
     if path.startswith("api/"):
-        raise HTTPException(status_code=404, detail="未知接口")
+        raise HTTPException(status_code=404, detail="Unknown API route")
     docs = docs_root()
     if docs is not None:
         candidate = _file_under(docs, path)
@@ -206,14 +326,14 @@ def assets(path: str):
         index = docs / "index.html"
         if index.is_file() and "." not in Path(path).name:
             return FileResponse(index)
-        raise HTTPException(status_code=404, detail="未找到")
+        raise HTTPException(status_code=404, detail="Not found")
     dist = dist_dir()
     if dist is None:
-        raise HTTPException(status_code=404, detail="前端未构建")
+        raise HTTPException(status_code=404, detail="No web page is configured")
     candidate = _file_under(dist, path)
     if candidate is not None:
         return FileResponse(candidate)
     index = dist / "index.html"
     if index.is_file():
         return FileResponse(index)
-    raise HTTPException(status_code=404, detail="未找到")
+    raise HTTPException(status_code=404, detail="Not found")

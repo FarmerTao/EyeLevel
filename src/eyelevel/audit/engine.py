@@ -12,6 +12,7 @@ from urllib.parse import urljoin, urlsplit
 from eyelevel import DISCLAIMER, PROBE_DISCLAIMER, __version__
 from eyelevel.i18n import localize, normalize_lang, say
 from eyelevel.audit.checks import evaluate, hostpath
+from eyelevel.audit.diagnosis import TRANSIENT_STATES, diagnose, insert_diagnosis
 from eyelevel.audit.extract import analyze_html
 from eyelevel.audit.report import render_markdown
 from eyelevel.audit.robots import allowed_for, parse_robots
@@ -31,6 +32,7 @@ CHALLENGE_MARKERS = (
     "attention required",
     "/cdn-cgi/challenge",
 )
+GUARD_MARKERS = ("拒绝访问", "解析到非公网地址", "只允许 http", "URL 没有主机名")
 
 
 def audit_url(
@@ -42,7 +44,13 @@ def audit_url(
     bots: list[dict] | None = None,
     lang: str = "en",
     timeout_s: float | None = None,
+    on_fetch=None,
 ) -> dict:
+    """Audit one URL and return the report in `lang`.
+
+    `on_fetch`, when given, is called with a small dict after every request
+    (label, url, status, error, elapsed_ms). The CLI uses it for progress.
+    """
     chosen = normalize_lang(lang)
     normalized = normalize_url(url, lang=chosen)
     max_pages = max(1, min(MAX_PAGES, int(max_pages)))
@@ -51,12 +59,15 @@ def audit_url(
     deadline = time.monotonic() + timeout_s if timeout_s else None
     client = fetcher or HttpClient(deadline=deadline)
     try:
-        report = _audit(normalized, probe_ua=probe_ua, max_pages=max_pages, fetcher=client, bots=catalog)
+        report = _audit(normalized, probe_ua=probe_ua, max_pages=max_pages, fetcher=client, bots=catalog, on_fetch=on_fetch)
     finally:
         if own and hasattr(client, "close"):
             client.close()
     report["markdown"] = render_markdown(report)
-    return localize(report, chosen)
+    report = localize(report, chosen)
+    report["diagnosis"] = diagnose(report, chosen)
+    report["markdown"] = insert_diagnosis(report["markdown"], report["diagnosis"], chosen)
+    return report
 
 
 def normalize_url(url: str, *, lang: str = "en") -> str:
@@ -159,7 +170,59 @@ def _title_of(html: str) -> str | None:
     return re.sub(r"\s+", " ", match.group(1)).strip()[:180]
 
 
-def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict]) -> dict:
+def page_state(*, status: int | None, error: str | None, challenge: bool, html: bool, readable: bool) -> str:
+    """Why a page could or could not be read. See TRANSIENT_STATES for the ones worth re-running."""
+    if readable:
+        return "ok"
+    if challenge:
+        return "challenge"
+    if status is None:
+        if error and any(marker in error for marker in GUARD_MARKERS):
+            return "refused"
+        return "network_error"
+    if status == 429:
+        return "rate_limited"
+    if status >= 500:
+        return "server_error"
+    if status in (401, 403):
+        return "forbidden"
+    if status in (404, 410):
+        return "not_found"
+    if 400 <= status < 500:
+        return "client_error"
+    if 300 <= status < 400:
+        return "redirect"
+    if not html:
+        return "not_html"
+    return "unreadable"
+
+
+def robots_state(result: FetchResult, parseable: bool) -> str:
+    """RFC 9309 reading of the robots.txt response.
+
+    `ok`: 2xx with rules. `invalid`: 2xx that is not a robots file (often HTML).
+    `missing`: 4xx other than 429, or a redirect chain that never ends; crawlers
+    may fetch anything. `unreachable`: the server answered 429 or 5xx; crawlers
+    must assume the whole site is disallowed. `error`: no answer at all. RFC
+    9309 treats that as unreachable too, but from here a timeout or DNS failure
+    may be this machine's network, so the rules are reported as unknown instead
+    of as a block the site never sent.
+    """
+    status = result.status
+    if status is None:
+        if result.error and result.error.startswith("重定向"):
+            return "missing"
+        return "error"
+    if status == 429 or status >= 500:
+        return "unreachable"
+    if 400 <= status < 500:
+        return "missing"
+    if 200 <= status < 300:
+        return "ok" if parseable else "invalid"
+    return "invalid"
+
+
+def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict], on_fetch=None) -> dict:
     started = datetime.now(timezone.utc)
     fetches: list[dict] = []
     budget = {"left": FETCH_BUDGET}
@@ -178,18 +241,22 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
             )
         budget["left"] -= 1
         result = fetcher.get(target, user_agent=user_agent, timeout=timeout)
-        fetches.append(
-            {
-                "url": target,
-                "final_url": result.final_url,
-                "status": result.status,
-                "elapsed_ms": result.elapsed_ms,
-                "label": label,
-                "error": result.error,
-                "truncated": result.truncated,
-                "content_type": result.content_type,
-            }
-        )
+        record = {
+            "url": target,
+            "final_url": result.final_url,
+            "status": result.status,
+            "elapsed_ms": result.elapsed_ms,
+            "label": label,
+            "error": result.error,
+            "truncated": result.truncated,
+            "content_type": result.content_type,
+        }
+        fetches.append(record)
+        if on_fetch is not None:
+            try:
+                on_fetch(dict(record))
+            except Exception:  # progress output must never break an audit
+                pass
         return result
 
     def make_page(result: FetchResult) -> dict:
@@ -207,6 +274,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         is_product = bool(re.search(r"/products?/[^/]+", path))
         if facts and facts.get("products"):
             is_product = True
+        state = page_state(status=result.status, error=error, challenge=challenge, html=html, readable=readable)
         return {
             "requested_url": result.requested_url,
             "final_url": result.final_url or result.requested_url,
@@ -219,6 +287,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
             "truncated": result.truncated,
             "challenge": challenge,
             "readable": readable,
+            "state": state,
             "is_product": is_product,
             "facts": facts,
             "shopify_prices": [],
@@ -233,19 +302,33 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
     extra_issues: list[dict] = []
 
     robots_result = grab(origin + "/robots.txt", BROWSER_UA, "robots.txt")
-    robots_file = parse_robots(robots_result.text or "")
-    if robots_result.status != 200:
-        robots_file.parseable = robots_result.status == 404 and robots_file.parseable
+    parsed_robots = parse_robots(robots_result.text or "")
+    rstate = robots_state(robots_result, parsed_robots.parseable)
+    robots_seen = f"HTTP {robots_result.status}" if robots_result.status is not None else (robots_result.error or "没有响应")
+    unreachable_rule = None
+    if rstate == "ok":
+        robots_file = parsed_robots
+    elif rstate == "missing":
+        robots_file = parse_robots("")
         if robots_result.status == 404:
-            robots_file = parse_robots("")
-            robots_file.parseable = True
-        elif robots_result.error:
-            robots_file.parseable = False
-            robots_file.error = robots_result.error
-        elif not robots_file.parseable:
-            robots_file.error = robots_file.error or f"HTTP {robots_result.status}"
-    if robots_result.status == 404:
-        notes.append({"kind": "robots", "text": "robots.txt 返回 404。按约定这表示没有额外限制，建议仍显式允许购物 token。"})
+            notes.append({"kind": "robots", "text": "robots.txt 返回 404。按约定这表示没有额外限制，建议仍显式允许购物 token。"})
+        else:
+            notes.append({"kind": "robots", "text": f"robots.txt 返回 {robots_seen}。按 RFC 9309，4xx 等于没有 robots 限制；但 401 或 403 往往说明防火墙也会拦住爬虫。"})
+    elif rstate == "unreachable":
+        robots_file = parse_robots("")
+        robots_file.parseable = False
+        robots_file.error = robots_seen
+        unreachable_rule = f"robots.txt {robots_seen}，按 RFC 9309 视为全站禁止"
+        notes.append({"kind": "robots", "text": f"这次拿不到 robots.txt（{robots_seen}）。按 RFC 9309，爬虫拿不到 robots.txt 时要按全站禁止处理，所以这次把所有 token 都记为拒绝。"})
+    elif rstate == "error":
+        robots_file = parse_robots("")
+        robots_file.parseable = False
+        robots_file.error = robots_seen
+        notes.append({"kind": "robots", "text": f"这次请求 robots.txt 没有拿到响应（{robots_seen}），所以不知道它的规则。可能是对方的问题，也可能只是这次网络不通。"})
+    else:
+        robots_file = parsed_robots
+        robots_file.parseable = False
+        robots_file.error = parsed_robots.error or robots_seen
 
     catalog_result = grab(origin + "/products.json?limit=10", BROWSER_UA, "products.json")
     catalog_products = _shopify_catalog(catalog_result)
@@ -388,7 +471,9 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
     for bot in bots:
         path_rows = []
         for target in target_urls:
-            if robots_file.parseable:
+            if unreachable_rule:
+                allowed, rule = False, unreachable_rule
+            elif robots_file.parseable:
                 allowed, rule = allowed_for(robots_file, bot["robots_token"], target)
             else:
                 allowed, rule = None, robots_file.error
@@ -407,7 +492,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
             }
         )
     for entry in robots_entries:
-        if entry["affects_score"]:
+        if entry["affects_score"] or unreachable_rule:
             continue
         blocked = [row for row in entry["paths"] if row["allowed"] is False]
         if not blocked:
@@ -468,6 +553,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         "robots": {
             "url": origin + "/robots.txt",
             "status": robots_result.status,
+            "state": rstate,
             "parseable": bool(robots_file.parseable),
             "error": robots_file.error,
             "sitemaps": robots_file.sitemaps,
@@ -574,7 +660,10 @@ def _vendor_snapshot(page: dict, ctx: dict, ucp: dict | None, ucp_status: int | 
         "offer": bool(real),
         "robots": robots,
         "robots_parseable": bool((ctx.get("robots") or {}).get("parseable")),
+        "robots_state": (ctx.get("robots") or {}).get("state"),
         "robots_error": (ctx.get("robots") or {}).get("error"),
+        "page_state": page.get("state") or ("ok" if page.get("readable") else "unreadable"),
+        "page_status": page.get("status"),
         "ucp": ucp,
         "ucp_status": ucp_status,
     }
@@ -592,6 +681,7 @@ def _public_page(page: dict) -> dict:
         "redirects": page.get("redirects") or [],
         "challenge": page["challenge"],
         "readable": page["readable"],
+        "state": page.get("state"),
         "is_product": page["is_product"],
         "truncated": page.get("truncated"),
         "error": page.get("error"),

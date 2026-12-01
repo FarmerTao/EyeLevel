@@ -7,7 +7,10 @@ when the cited page does not list it.
 
 from __future__ import annotations
 
+from eyelevel.audit.diagnosis import TRANSIENT_STATES
+
 CHECKED_ON = "2026-12-01"
+UNREAD_EVIDENCE = "这次没有读到商品页，无法核对这个字段。"
 
 OPENAI_BOTS = "https://developers.openai.com/api/docs/bots"
 OPENAI_FEED = "https://developers.openai.com/commerce/specs/file-upload/products"
@@ -91,11 +94,15 @@ def _protocol(protocol_id: str, name: str, source: str, note: str, fields: list[
 def _crawlers(snapshot: dict, specs: list[dict]) -> list[dict]:
     robots = snapshot.get("robots") or {}
     parseable = bool(snapshot.get("robots_parseable"))
+    unreachable = snapshot.get("robots_state") == "unreachable"
     rows = []
     for spec in specs:
         info = robots.get(spec["token"]) or {}
         allowed = info.get("allowed")
-        if not parseable:
+        if unreachable:
+            # RFC 9309: no robots.txt because of 5xx/429/network means "disallow everything".
+            status, evidence = "blocked", info.get("rule") or snapshot.get("robots_error") or "拿不到 robots.txt"
+        elif not parseable:
             status, evidence = "unknown", snapshot.get("robots_error") or "robots.txt 这次不能解析"
         elif spec["token"] not in robots:
             status, evidence = "unknown", "这次没有检查这个 token"
@@ -387,7 +394,34 @@ def build_vendors(snapshot: dict) -> list[dict]:
             ],
         ),
     ]
+    state = snapshot.get("page_state") or "ok"
+    for vendor in vendors:
+        vendor["page_access"] = {"state": state, "status": snapshot.get("page_status")}
+        if state != "ok":
+            _mark_unread(vendor, state)
     return vendors
+
+
+def _mark_unread(vendor: dict, state: str) -> None:
+    """The product page was not read, so its fields are unchecked, not missing.
+
+    A rate limit or server error leaves readiness unknown. A page that refuses
+    or hides itself (403, challenge, 404) is a real gap for every agent.
+    """
+    for protocol in vendor["protocols"]:
+        changed = False
+        for field in protocol["fields"]:
+            if field["scope"] == "page" and field["id"] != "well_known":
+                field["status"] = "not_checked"
+                field["evidence"] = UNREAD_EVIDENCE
+                changed = True
+        if changed and not any(field["status"] in {"present", "missing"} for field in protocol["fields"]):
+            protocol["result"] = "not_checked"
+            protocol["result_label"] = READINESS_LABEL["not_checked"]
+    blocked = any(row["status"] == "blocked" and row["affects_readiness"] for row in vendor["crawlers"])
+    readiness = "unknown" if state in TRANSIENT_STATES and not blocked else "gaps"
+    vendor["readiness"] = readiness
+    vendor["readiness_label"] = READINESS_LABEL[readiness]
 
 
 def _ucp_field(snapshot: dict) -> dict:

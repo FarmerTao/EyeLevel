@@ -1,6 +1,6 @@
 """EyeLevel: audits and, later, monitors machine-readable product pages."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 DISCLAIMER = "该分数只用于排列优化优先级，不代表被 AI 购物或问答代理推荐的概率。"
 

@@ -1,7 +1,7 @@
 [project]
 name = "eyelevel"
-version = "0.1.0"
-description = "EyeLevel layer 1: audit whether shopping and answer agents can read a product page."
+version = "0.2.0"
+description = "Check whether AI shopping and answer agents can fetch, read and recommend a product page."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

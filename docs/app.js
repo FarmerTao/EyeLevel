@@ -721,7 +721,7 @@ async function analyze(raw, options) {
     let payload = null;
     try { payload = await response.json(); } catch (error) { payload = null; }
     if (ticket !== requestId) return;
-    if (response.status === 429) {
+    if (response.status === 429 || response.status === 503) {
       showLiveError(detailMessage(payload) || t("errRate"));
       return;
     }

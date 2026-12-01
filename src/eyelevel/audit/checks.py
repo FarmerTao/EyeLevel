@@ -11,6 +11,7 @@ import re
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 
+from eyelevel.audit.diagnosis import TRANSIENT_STATES
 from eyelevel.audit.structured import first_present, flatten_offers
 
 MERCHANT_DOC = "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
@@ -120,19 +121,38 @@ def checks_for_page(page: dict) -> list[dict]:
             why="购物代理和浏览器都会把明文 HTTP 当成不完整的落地页，跳转或混合内容也会让抓取中断。",
             fix="让商品页和图片、canonical 都落在 HTTPS 上，并用 301 把 HTTP 收到 HTTPS。",
             page_url=url,
-            applicable=bool(final_url),
+            # Without a response there is no final URL to judge.
+            applicable=bool(final_url) and page.get("status") is not None,
         )
     )
     status = page.get("status")
+    state = page.get("state")
+    transient = state in TRANSIENT_STATES
+    status_why = "不是 200 的落地页，代理通常拿不到商品正文。"
+    status_fix = "保证商品 URL 直接返回 200。如果必须跳转，跳到最终的 HTTPS 商品页，不要停在 404、软 404 或挑战页。"
     if page.get("error"):
-        status_earned, status_sev, status_title = 0, "critical", "页面请求失败"
+        status_earned, status_title = 0, "页面请求失败"
+        status_sev = "high" if state == "network_error" else "critical"
         status_evidence = page["error"]
+        if state == "network_error":
+            status_why = "这次请求没有拿到响应。可能是对方服务器的问题，也可能只是这次网络不通；代理遇到同样的情况也拿不到页面。"
+            status_fix = "稍后重新审计。如果仍然失败，检查服务器、DNS 和 CDN 是否对外正常。"
     elif status == 200:
         status_earned, status_sev, status_title = 20, "info", None
         status_evidence = "HTTP 200"
     elif status and 200 <= status < 300:
         status_earned, status_sev, status_title = 16, "low", f"HTTP 状态是 {status}"
         status_evidence = f"HTTP {status}"
+    elif status == 429:
+        status_earned, status_sev, status_title = 0, "high", "店铺对这次审计限流了：HTTP 429"
+        status_evidence = "HTTP 429"
+        status_why = "按差不多节奏抓取的代理也可能被拒绝。限流可能只是暂时的，所以这次的结果不能说明页面本身有问题。"
+        status_fix = "稍后重新审计确认。如果经常出现，检查 WAF 或 CDN 的速率限制，给购物和问答爬虫的官方 IP 段留出额度。"
+    elif status and status >= 500:
+        status_earned, status_sev, status_title = 0, "high", f"服务器出错：HTTP {status}"
+        status_evidence = f"HTTP {status}"
+        status_why = "服务器出错时，代理拿不到商品页。如果只是偶发，这次的结果不能说明页面本身有问题。"
+        status_fix = "稍后重新审计确认。如果仍然出错，查看服务器日志，确认商品页对普通请求和爬虫请求都返回 200。"
     else:
         status_earned, status_sev, status_title = 0, "critical", f"HTTP 状态是 {status}"
         status_evidence = f"HTTP {status}"
@@ -146,13 +166,13 @@ def checks_for_page(page: dict) -> list[dict]:
             evidence=status_evidence,
             severity=status_sev,
             issue_title=status_title,
-            why="不是 200 的落地页，代理通常拿不到商品正文。",
-            fix="保证商品 URL 直接返回 200。如果必须跳转，跳到最终的 HTTPS 商品页，不要停在 404、软 404 或挑战页。",
+            why=status_why,
+            fix=status_fix,
             page_url=url,
         )
     )
     elapsed = int(page.get("elapsed_ms") or 0)
-    if not readable and page.get("error"):
+    if transient or (not readable and page.get("error")):
         time_earned = 0
     elif elapsed < 800:
         time_earned = 10
@@ -169,7 +189,9 @@ def checks_for_page(page: dict) -> list[dict]:
             label="响应时间",
             max_points=10,
             earned=time_earned,
-            evidence=f"{elapsed} ms",
+            # A refused or failed request has no meaningful response time.
+            applicable=not transient,
+            evidence=f"{elapsed} ms" if not transient else f"{elapsed} ms。这次没有正常响应，不评价速度。",
             severity="low",
             issue_title="响应偏慢" if time_earned < 10 else None,
             why="代理抓取有超时。页面越慢，越容易在报价前被放弃。",
@@ -223,7 +245,8 @@ def checks_for_page(page: dict) -> list[dict]:
                 earned=0,
                 evidence="页面没有可读 HTML，无法检查结构化数据",
                 severity="critical",
-                issue_title="没有可读的商品 HTML",
+                # A rate limit or server error says nothing about the HTML; the status issue covers it.
+                issue_title=None if transient else "没有可读的商品 HTML",
                 why="代理如果被挑战页、错误状态或非 HTML 挡住，就读不到商品字段。",
                 fix="先让普通抓取拿到商品 HTML，再补 JSON-LD。",
                 page_url=url,
@@ -999,12 +1022,29 @@ def site_checks(ctx: dict) -> list[dict]:
     robots = ctx["robots"]
     discovery = ctx["discovery"]
     checks = []
+    state = robots.get("state")
+    file_why = "抓不到规则文件时，无法确认购物爬虫是否被明确允许。挑战页也不等于一份 robots.txt。"
+    file_fix = "在站点根目录提供文本 robots.txt，并为购物/问答 token 写明 Allow。"
     if robots.get("parseable") and robots.get("status") == 200:
         file_earned, file_title, file_sev = 15, None, "info"
         file_ev = f"HTTP 200，规则组已解析。Sitemap 指令 {len(robots.get('sitemaps') or [])} 条。"
     elif robots.get("status") == 404:
         file_earned, file_title, file_sev = 15, None, "info"
         file_ev = "HTTP 404。按 robots 约定，没有文件等于没有额外限制。"
+    elif state == "missing" and robots.get("status") in (None, 410):
+        file_earned, file_title, file_sev = 15, None, "info"
+        seen = f"HTTP {robots.get('status')}" if robots.get("status") else "重定向次数过多"
+        file_ev = f"{seen}。按 RFC 9309，拿不到文件等于没有 robots 限制。"
+    elif state == "missing":
+        file_earned, file_title, file_sev = 10, f"robots.txt 返回 HTTP {robots.get('status')}", "low"
+        file_ev = f"HTTP {robots.get('status')}。按 RFC 9309，4xx 等于没有 robots 限制。"
+        file_why = "爬虫会把 4xx 的 robots.txt 当成没有限制；但 401 或 403 往往说明防火墙也在拦截，商品页可能同样被挡。"
+        file_fix = "让 robots.txt 对所有请求返回 200 的纯文本，并为购物/问答 token 写明 Allow。"
+    elif state == "unreachable":
+        file_earned, file_title, file_sev = 0, "拿不到 robots.txt，爬虫会按全站禁止处理", "critical"
+        file_ev = robots.get("error") or f"HTTP {robots.get('status')}"
+        file_why = "按 RFC 9309，robots.txt 返回 5xx、429 或连不上时，爬虫必须假定整站都不许抓。Google 也是这样处理的。"
+        file_fix = "让 robots.txt 稳定返回 200 的纯文本或 404。不要让 WAF 或限流挡住这个文件。"
     else:
         file_earned, file_title, file_sev = 0, "robots.txt 不可用", "high"
         file_ev = robots.get("error") or f"HTTP {robots.get('status')}"
@@ -1018,8 +1058,8 @@ def site_checks(ctx: dict) -> list[dict]:
             evidence=file_ev,
             severity=file_sev,
             issue_title=file_title,
-            why="抓不到规则文件时，无法确认购物爬虫是否被明确允许。挑战页也不等于一份 robots.txt。",
-            fix="在站点根目录提供文本 robots.txt，并为购物/问答 token 写明 Allow。",
+            why=file_why,
+            fix=file_fix,
             page_url=robots.get("url"),
         )
     )
@@ -1114,7 +1154,17 @@ def site_checks(ctx: dict) -> list[dict]:
         )
     )
     scoring = [entry for entry in robots.get("entries") or [] if entry.get("affects_score")]
-    if not scoring or not robots.get("parseable"):
+    ratio_applicable = state != "error"
+    if state == "error":
+        ratio_earned = 0
+        ratio_ev = f"这次请求 robots.txt 没有拿到响应（{robots.get('error') or '无'}），无法判断规则。"
+    elif state == "unreachable":
+        ratio_earned = 0
+        ratio_ev = "拿不到 robots.txt，按 RFC 9309 所有 token 都视为拒绝。"
+    elif state == "missing":
+        ratio_earned = 25
+        ratio_ev = f"robots.txt 返回 HTTP {robots.get('status')}，按 RFC 9309 视为没有限制。"
+    elif not scoring or not robots.get("parseable"):
         ratio_earned = 0 if robots.get("status") not in {200, 404} else 25
         if robots.get("status") == 404 or (robots.get("parseable") and robots.get("status") == 200 and not scoring):
             ratio_earned = 25
@@ -1140,6 +1190,7 @@ def site_checks(ctx: dict) -> list[dict]:
             label="购物/问答相关 robots token",
             max_points=25,
             earned=ratio_earned,
+            applicable=ratio_applicable,
             evidence=ratio_ev,
             severity="high",
             issue_title=None,
@@ -1169,6 +1220,8 @@ def site_checks(ctx: dict) -> list[dict]:
         )
     )
     for entry in robots.get("entries") or []:
+        if state == "unreachable":
+            break  # one critical robots.txt issue says it; a row per token would only repeat it
         blocked = [item for item in entry.get("paths") or [] if item.get("allowed") is False]
         if not blocked or not entry.get("affects_score"):
             continue

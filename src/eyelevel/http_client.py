@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import codecs
 import ipaddress
 import re
 import socket
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlsplit
 
 import httpx
@@ -121,10 +124,39 @@ def _guard_host(hostname: str, unresolved_ok: bool = False) -> str | None:
 
 
 def _retry_delay(headers: dict[str, str]) -> float:
+    """Seconds to wait after a 429: Retry-After (seconds or HTTP date), 1 to 8 s."""
     raw = (headers.get("retry-after") or "").strip()
     if raw.isdigit():
         return min(8.0, max(1.0, float(raw)))
+    if raw:
+        try:
+            when = parsedate_to_datetime(raw)
+        except (TypeError, ValueError, IndexError):
+            when = None
+        if when is not None:
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            seconds = (when - datetime.now(timezone.utc)).total_seconds()
+            return min(8.0, max(1.0, seconds))
     return 2.5
+
+
+_META_CHARSET = re.compile(
+    rb"""<meta[^>]+charset\s*=\s*["']?\s*([a-z0-9_.:-]+)""",
+    re.I,
+)
+
+
+def sniff_charset(raw: bytes) -> str | None:
+    """Charset from a <meta> tag in the first 4 KB, when the header names none."""
+    match = _META_CHARSET.search(raw[:4096])
+    if not match:
+        return None
+    name = match.group(1).decode("ascii", "ignore").strip().lower()
+    try:
+        return codecs.lookup(name).name
+    except LookupError:
+        return None
 
 
 def _flatten_headers(headers: httpx.Headers) -> dict[str, str]:
@@ -226,18 +258,28 @@ class HttpClient:
                             break
                         chunks.append(chunk)
                         size += len(chunk)
+                        # A server that drips bytes must not outlast the audit budget.
+                        if self.deadline is not None and time.monotonic() >= self.deadline:
+                            truncated = True
+                            break
                     raw = b"".join(chunks)
-                    encoding = response.encoding or "utf-8"
+                    header_charset = response.charset_encoding
             except httpx.TimeoutException:
                 return self._error(url, current, redirects, user_agent, started, "请求超时")
             except httpx.HTTPError as exc:
                 return self._error(url, current, redirects, user_agent, started, f"请求失败: {exc.__class__.__name__}")
             if status == 429 and rate_retries > 0:
                 rate_retries -= 1
-                seen.discard(current)
-                time.sleep(_retry_delay(headers))
-                continue
-            text = raw.decode(encoding, errors="replace")
+                delay = _retry_delay(headers)
+                if self.deadline is None or time.monotonic() + delay < self.deadline:
+                    seen.discard(current)
+                    time.sleep(delay)
+                    continue
+            encoding = header_charset or sniff_charset(raw) or "utf-8"
+            try:
+                text = raw.decode(encoding, errors="replace")
+            except LookupError:
+                text = raw.decode("utf-8", errors="replace")
             elapsed = int((time.perf_counter() - started) * 1000)
             return FetchResult(
                 requested_url=url,

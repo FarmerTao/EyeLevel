@@ -1,6 +1,23 @@
+from pathlib import Path
+
+import pytest
 from fastapi.testclient import TestClient
 
 from eyelevel import DISCLAIMER, api
+
+
+@pytest.fixture(autouse=True)
+def fresh_state(monkeypatch):
+    # shop.example never resolves; skip the real DNS lookup so tests do not wait on a resolver.
+    real_guard = api.guard_url
+    monkeypatch.setattr(api, "guard_url", lambda url: None if "://shop.example/" in url else real_guard(url))
+    api.limiter.reset()
+    api.slots.reset()
+    api.cache.clear()
+    yield
+    api.limiter.reset()
+    api.slots.reset()
+    api.cache.clear()
 
 
 def test_audit_route_uses_engine(monkeypatch):
@@ -65,15 +82,97 @@ def test_audit_rejects_loopback_and_metadata():
 
 def test_rate_limit(monkeypatch):
     monkeypatch.setattr(api, "audit_url", lambda url, **kwargs: {"url": url})
-    api.limiter.reset()
     monkeypatch.setenv("EYELEVEL_RATE_LIMIT", "1")
     client = TestClient(api.app)
     first = client.post("/api/audit", json={"url": "https://shop.example/products/case"})
-    second = client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    second = client.post("/api/audit", json={"url": "https://shop.example/products/case", "fresh": True})
     assert first.status_code == 200
     assert second.status_code == 429
-    api.limiter.reset()
-    monkeypatch.delenv("EYELEVEL_RATE_LIMIT", raising=False)
+
+
+def test_repeat_requests_come_from_cache(monkeypatch):
+    calls = []
+
+    def fake(url, **kwargs):
+        calls.append(url)
+        return {"url": url, "diagnosis": {"verdict": "needs_work"}}
+
+    monkeypatch.setattr(api, "audit_url", fake)
+    monkeypatch.setenv("EYELEVEL_RATE_LIMIT", "1")
+    client = TestClient(api.app)
+    first = client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    again = client.post("/api/audit", json={"url": "shop.example/products/case"})
+    assert first.json()["cache"] == {"hit": False, "age_seconds": 0}
+    assert again.status_code == 200
+    assert again.json()["cache"]["hit"] is True
+    assert calls == ["https://shop.example/products/case"]
+    other_lang = client.post("/api/audit", json={"url": "https://shop.example/products/case", "lang": "zh"})
+    assert other_lang.status_code == 429  # a different report is a new audit, and the limit is 1
+
+
+def test_inconclusive_reports_are_not_cached(monkeypatch):
+    calls = []
+
+    def fake(url, **kwargs):
+        calls.append(url)
+        return {"url": url, "diagnosis": {"verdict": "inconclusive"}}
+
+    monkeypatch.setattr(api, "audit_url", fake)
+    client = TestClient(api.app)
+    client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    second = client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    assert second.json()["cache"]["hit"] is False
+    assert len(calls) == 2
+
+
+def test_cache_can_be_turned_off(monkeypatch):
+    calls = []
+    monkeypatch.setattr(api, "audit_url", lambda url, **kwargs: calls.append(url) or {"url": url})
+    monkeypatch.setenv("EYELEVEL_CACHE_TTL", "0")
+    client = TestClient(api.app)
+    client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    assert len(calls) == 2
+
+
+def test_busy_server_answers_503(monkeypatch):
+    monkeypatch.setattr(api, "audit_url", lambda url, **kwargs: {"url": url})
+    monkeypatch.setenv("EYELEVEL_MAX_CONCURRENT", "1")
+    assert api.slots.acquire()
+    client = TestClient(api.app)
+    response = client.post("/api/audit", json={"url": "https://shop.example/products/case"})
+    assert response.status_code == 503
+    assert response.headers["retry-after"] == "30"
+    assert "busy" in response.json()["detail"]
+    api.slots.release()
+    assert client.post("/api/audit", json={"url": "https://shop.example/products/case"}).status_code == 200
+
+
+def test_client_ip_prefers_the_edge_header(monkeypatch):
+    seen = []
+    real_allow = api.limiter.allow
+    monkeypatch.setattr(api.limiter, "allow", lambda ip: seen.append(ip) or real_allow(ip))
+    monkeypatch.setattr(api, "audit_url", lambda url, **kwargs: {"url": url})
+    client = TestClient(api.app)
+    body = {"url": "https://shop.example/products/case", "fresh": True}
+    client.post("/api/audit", json=body, headers={"CF-Connecting-IP": "203.0.113.7", "X-Forwarded-For": "1.2.3.4, 10.0.0.1"})
+    client.post("/api/audit", json=body, headers={"X-Forwarded-For": "198.51.100.9, 10.0.0.1"})
+    monkeypatch.setenv("EYELEVEL_CLIENT_IP_HEADER", "")
+    client.post("/api/audit", json=body, headers={"CF-Connecting-IP": "203.0.113.7"})
+    assert seen == ["203.0.113.7", "198.51.100.9", "testclient"]
+
+
+def test_static_files_stay_inside_their_root(tmp_path):
+    root = tmp_path / "docs"
+    root.mkdir()
+    (root / "index.html").write_text("ok")
+    sibling = tmp_path / "docs-private"
+    sibling.mkdir()
+    (sibling / "secret.txt").write_text("no")
+    assert api._file_under(root, "index.html") == (root / "index.html").resolve()
+    assert api._file_under(root, "../docs-private/secret.txt") is None
+    assert api._file_under(root, "../../etc/passwd") is None
+    assert isinstance(api._file_under(root, "index.html"), Path)
 
 
 def test_max_pages_is_capped(monkeypatch):
