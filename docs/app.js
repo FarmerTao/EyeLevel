@@ -3,133 +3,130 @@ const SAMPLES = [
   { id: "logitech", file: "logitech.json" },
   { id: "native-union", file: "native-union.json" },
 ];
+const VENDOR_ORDER = [
+  ["openai", "OpenAI"],
+  ["google", "Google"],
+  ["xai", "xAI / Grok"],
+  ["perplexity", "Perplexity"],
+  ["microsoft", "Microsoft / Bing"],
+  ["anthropic", "Anthropic"],
+  ["amazon", "Amazon"],
+];
+const CATEGORY_ORDER = ["access", "rendering", "structured_data", "consistency", "discovery", "content"];
+const FIELD_MAP = [
+  ["structured.name", "fieldName"],
+  ["structured.price", "fieldPrice"],
+  ["structured.currency", "fieldCurrency"],
+  ["structured.availability", "fieldAvailability"],
+  ["structured.identifier", "fieldGtin"],
+  ["structured.brand", "fieldBrand"],
+  ["structured.image", "fieldImage"],
+  ["structured.rating", "fieldRating"],
+];
 
 const COPY = {
   en: {
-    title: "EyeLevel · Product-page audit for shopping agents",
+    title: "EyeLevel",
     skip: "Analyze a product URL",
-    navReport: "Example reports",
-    kicker: "Layer 1 · page audit",
-    h1: "Product-page audit for shopping agents",
-    lede: "EyeLevel checks whether a product page can be fetched and read by shopping and Q&A agents.",
-    fact: "The score ranks what to fix first. It is not a recommendation probability.",
+    tagline: "Paste a product URL. The score ranks what to fix first.",
     urlLabel: "Product URL",
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "Analyze",
     analyzing: "Analyzing…",
-    checksHeading: "What one audit records",
-    cardSharedTitle: "Shared checks",
-    cardShared: "Access, raw HTML, structured data, price consistency, the sitemap, and content heuristics. A blocked training crawler is only a note.",
-    cardVendorTitle: "Vendors",
-    cardVendor: "OpenAI, Google, xAI, Perplexity, Microsoft, Anthropic, and Amazon. Only checked official docs are cited. No field list means unknown, not a failure.",
-    cardLocalTitle: "Local audit",
-    cardLocal: "Run eyelevel serve and open http://127.0.0.1:8742. The same page calls the API on that origin.",
-    reportsTitle: "Example reports",
-    statusLoading: "Reading the example…",
-    statusReading: "Reading",
-    statusSaved: "Saved example, not a fresh fetch.",
-    statusError: "Could not read the example file.",
-    offline: "Live audit is not connected yet. This page cannot fetch other sites from the browser. After you deploy the API, set window.EYELEVEL_API_BASE in docs/config.js to that origin. On your machine, run eyelevel serve and open http://127.0.0.1:8742.",
-    progress: [
-      "Contacting the audit service…",
-      "Fetching the product page…",
-      "Reading robots.txt, the sitemap, and structured data…",
-      "Scoring this run…",
-    ],
-    waking: "If the service was idle, waking it can take about a minute. The audit runs after that.",
-    errInvalid: "Enter an http or https product URL.",
-    errTimeout: "The audit timed out. The store may be slow, or the service is still waking up. Try again.",
-    errBlocked: "The store blocked this fetch. The report below records that result.",
-    errRate: "Too many audits from this network. Wait a few minutes and try again.",
-    errNetwork: "Could not reach the audit service. Check the API address, then try again.",
-    liveTitle: "This run",
-    liveDone: "Audit finished. The report is below.",
-    score: "Priority score",
-    platform: "Platform",
-    unknown: "unknown",
-    categories: "Categories",
-    issues: "Issues to fix",
-    noIssues: "This run recorded no issues.",
-    notes: "Notes",
-    weight: "Weight",
-    vendors: "By vendor",
-    noVendors: "This JSON has no vendor section.",
-    limits: "Limitations",
-    checks: "Checks",
-    token: "token",
-    role: "Role",
-    result: "Result",
     logitech: "Logitech MX Master 3S",
     "native-union": "Native Union case",
-    footer: "EyeLevel layer 1. The search box runs a live audit when the API is set.",
-    switchLabel: "Example reports",
+    examples: "Examples",
+    offline: "Live audit is not connected yet. The chips open saved examples.",
+    progress: ["Contacting the audit service…", "Fetching the product page…", "Reading robots and structured data…", "Scoring this run…"],
+    waking: "If the service was idle, waking it can take about a minute.",
+    errInvalid: "Enter an http or https product URL.",
+    errTimeout: "The audit timed out. Try again.",
+    errBlocked: "The store blocked this fetch.",
+    errRate: "Too many audits from this network. Wait a few minutes.",
+    errNetwork: "Could not reach the audit service.",
+    errExample: "Could not read that example.",
+    scoreCaption: "Optimization priority, not a recommendation probability.",
+    vendors: "Vendors",
+    categories: "Checks",
+    coverage: "Structured data",
+    issues: "Top issues",
+    noIssues: "No issues recorded.",
+    matrix: "Crawler access",
+    allowed: "Allowed",
+    blocked: "Blocked",
+    unknown: "Unknown",
+    unchecked: "Unchecked",
+    ready: "Ready",
+    partial: "Partial",
+    pass: "Pass",
+    warn: "Warn",
+    fail: "Fail",
+    platform: "Platform",
+    high: "High",
+    medium: "Medium",
+    low: "Low",
+    fieldName: "name",
+    fieldPrice: "price",
+    fieldCurrency: "currency",
+    fieldAvailability: "availability",
+    fieldGtin: "gtin",
+    fieldBrand: "brand",
+    fieldImage: "image",
+    fieldRating: "rating",
+    cat: { access: "Accessibility", rendering: "Raw HTML", structured_data: "Structured data", consistency: "Consistency", discovery: "Discovery", content: "Content" },
   },
   zh: {
-    title: "EyeLevel · 给购物代理看的商品页审计",
+    title: "EyeLevel",
     skip: "审计一个商品 URL",
-    navReport: "示例报告",
-    kicker: "第 1 层 · 页面审计",
-    h1: "给购物代理看的商品页审计",
-    lede: "EyeLevel 检查一个商品页能不能被购物和问答代理抓取、读懂。",
-    fact: "分数只排列该先改什么，不代表被推荐的概率。",
+    tagline: "粘贴商品 URL。分数只排列该先改什么。",
     urlLabel: "商品 URL",
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "分析",
     analyzing: "正在分析…",
-    checksHeading: "一次审计会记下什么",
-    cardSharedTitle: "共享检查",
-    cardShared: "可访问性、原始 HTML、结构化数据、价格一致性、sitemap 和内容启发式。训练类爬虫被拒绝只记备注。",
-    cardVendorTitle: "按厂商",
-    cardVendor: "OpenAI、Google、xAI、Perplexity、Microsoft、Anthropic、Amazon。只引用已核对的官方文档。没有字段表就标未知，不当成失败。",
-    cardLocalTitle: "本机审计",
-    cardLocal: "运行 eyelevel serve，打开 http://127.0.0.1:8742。同一页面会请求这个地址上的 API。",
-    reportsTitle: "示例报告",
-    statusLoading: "正在读取示例…",
-    statusReading: "正在读取",
-    statusSaved: "这是保存的示例，不是刚刚重新抓取的。",
-    statusError: "读不到示例文件。",
-    offline: "实时审计还没接上。这个静态页面不能从浏览器去抓其他网站。API 部署好之后，把 docs/config.js 里的 window.EYELEVEL_API_BASE 设成那个地址。在你自己的机器上，运行 eyelevel serve，然后打开 http://127.0.0.1:8742。",
-    progress: [
-      "正在联系审计服务…",
-      "正在抓取商品页…",
-      "正在读 robots.txt、sitemap 和结构化数据…",
-      "正在给这次抓取打分…",
-    ],
-    waking: "如果服务刚从空闲里醒来，大约要一分钟。醒来之后才会开始审计。",
-    errInvalid: "请输入 http 或 https 的商品 URL。",
-    errTimeout: "这次审计超时了。商店可能很慢，或者服务还在醒来。再试一次。",
-    errBlocked: "商店拦住了这次抓取。下面的报告记下了这个结果。",
-    errRate: "这个网络的审计次数太多了。等几分钟再试。",
-    errNetwork: "连不上审计服务。检查 API 地址后再试。",
-    liveTitle: "这一次",
-    liveDone: "审计完成。报告在下面。",
-    score: "优先级分数",
-    platform: "平台",
-    unknown: "未知",
-    categories: "分项",
-    issues: "先改这些",
-    noIssues: "这次没有记下问题。",
-    notes: "备注",
-    weight: "权重",
-    vendors: "按厂商",
-    noVendors: "这份 JSON 还没有厂商小节。",
-    limits: "局限",
-    checks: "检查项",
-    token: "token",
-    role: "角色",
-    result: "结果",
     logitech: "罗技 MX Master 3S",
     "native-union": "Native Union 手机壳",
-    footer: "EyeLevel 第 1 层。接上 API 之后，搜索框会跑实时审计。",
-    switchLabel: "示例报告",
+    examples: "示例",
+    offline: "实时审计还没接上。下面的例子打开已保存的报告。",
+    progress: ["正在联系审计服务…", "正在抓取商品页…", "正在读 robots 和结构化数据…", "正在打分…"],
+    waking: "如果服务刚从空闲里醒来，大约要一分钟。",
+    errInvalid: "请输入 http 或 https 的商品 URL。",
+    errTimeout: "这次审计超时了。再试一次。",
+    errBlocked: "商店拦住了这次抓取。",
+    errRate: "这个网络的审计次数太多了。等几分钟再试。",
+    errNetwork: "连不上审计服务。",
+    errExample: "读不到这个示例。",
+    scoreCaption: "优化优先级，不是被推荐的概率。",
+    vendors: "厂商",
+    categories: "检查",
+    coverage: "结构化数据",
+    issues: "优先问题",
+    noIssues: "没有记下问题。",
+    matrix: "爬虫访问",
+    allowed: "允许",
+    blocked: "拒绝",
+    unknown: "未知",
+    unchecked: "未检查",
+    ready: "就绪",
+    partial: "部分",
+    pass: "通过",
+    warn: "警告",
+    fail: "失败",
+    platform: "平台",
+    high: "高",
+    medium: "中",
+    low: "低",
+    fieldName: "名称",
+    fieldPrice: "价格",
+    fieldCurrency: "币种",
+    fieldAvailability: "库存",
+    fieldGtin: "gtin",
+    fieldBrand: "品牌",
+    fieldImage: "图片",
+    fieldRating: "评分",
+    cat: { access: "可访问性", rendering: "原始 HTML", structured_data: "结构化数据", consistency: "一致性", discovery: "可发现性", content: "内容" },
   },
 };
 
-const statusEl = document.querySelector("#status");
-const reportEl = document.querySelector("#report-body");
-const liveEl = document.querySelector("#live");
-const liveBody = document.querySelector("#live-body");
-const switcher = document.querySelector("#switch");
 const form = document.querySelector("#search");
 const urlInput = document.querySelector("#url");
 const analyzeButton = document.querySelector("#analyze");
@@ -137,13 +134,15 @@ const noteEl = document.querySelector("#search-note");
 const progressEl = document.querySelector("#progress");
 const progressText = document.querySelector("#progress-text");
 const liveError = document.querySelector("#live-error");
+const liveEl = document.querySelector("#live");
+const liveBody = document.querySelector("#live-body");
+const chips = document.querySelector("#chips");
 let lang = "en";
-let current = SAMPLES[0];
 let requestId = 0;
-let sampleRequest = 0;
-let lastQuery = "";
 let busy = false;
 let progressTimer = 0;
+let view = null;
+let openTile = "";
 
 function initialLang() {
   const query = new URLSearchParams(location.search).get("lang");
@@ -151,8 +150,7 @@ function initialLang() {
     localStorage.setItem(KEY, query);
     return query;
   }
-  const saved = localStorage.getItem(KEY);
-  return saved === "zh" ? "zh" : "en";
+  return localStorage.getItem(KEY) === "zh" ? "zh" : "en";
 }
 
 function t(key) {
@@ -171,20 +169,13 @@ function applyCopy() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.title = t("title");
   document.querySelector(".skip").textContent = t("skip");
-  switcher.setAttribute("aria-label", t("switchLabel"));
-  for (const node of document.querySelectorAll("[data-i18n]")) {
-    node.textContent = t(node.dataset.i18n);
-  }
-  for (const node of document.querySelectorAll("[data-i18n-placeholder]")) {
-    node.placeholder = t(node.dataset.i18nPlaceholder);
-  }
+  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll("[data-i18n-placeholder]")) node.placeholder = t(node.dataset.i18nPlaceholder);
   for (const button of document.querySelectorAll("[data-set-lang]")) {
     button.setAttribute("aria-pressed", button.dataset.setLang === lang ? "true" : "false");
   }
-  for (const button of switcher.querySelectorAll("button")) {
-    const sample = SAMPLES.find((item) => item.id === button.dataset.sample);
-    if (sample) button.textContent = t(sample.id);
-  }
+  chips.setAttribute("aria-label", t("examples"));
+  for (const button of chips.querySelectorAll("button")) button.textContent = t(button.dataset.sample);
   if (!busy) analyzeButton.textContent = t("analyze");
   noteEl.textContent = apiBase() === null ? t("offline") : "";
 }
@@ -196,44 +187,46 @@ function setLang(next) {
   url.searchParams.set("lang", lang);
   history.replaceState(null, "", url.pathname + url.search + url.hash);
   applyCopy();
-  load(current);
-  if (lastQuery && apiBase() !== null) analyze(lastQuery);
+  if (view && view.kind === "sample") loadSample(view.id);
+  else if (view && view.kind === "live") analyze(view.url);
 }
 
-function samplePath(sample) {
-  return lang === "en" ? "reports/en/" + sample.file : "reports/" + sample.file;
+function samplePath(id) {
+  const sample = SAMPLES.find((item) => item.id === id);
+  return (lang === "en" ? "reports/en/" : "reports/") + sample.file;
 }
 
-function buildSwitch() {
-  switcher.replaceChildren();
+function buildChips() {
+  chips.replaceChildren();
+  chips.setAttribute("aria-label", t("examples"));
   for (const sample of SAMPLES) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.sample = sample.id;
     button.textContent = t(sample.id);
-    button.addEventListener("click", () => load(sample));
-    switcher.append(button);
+    button.addEventListener("click", () => loadSample(sample.id));
+    chips.append(button);
   }
 }
 
-async function load(sample) {
-  const ticket = ++sampleRequest;
-  current = sample;
-  for (const button of switcher.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", button.dataset.sample === sample.id ? "true" : "false");
-  }
-  statusEl.textContent = t("statusReading") + " " + t(sample.id) + " …";
-  reportEl.replaceChildren();
+async function loadSample(id) {
+  const ticket = ++requestId;
+  view = { kind: "sample", id };
+  showLiveError("");
+  progressEl.hidden = false;
+  progressText.textContent = t("analyzing");
   try {
-    const response = await fetch(samplePath(sample));
+    const response = await fetch(samplePath(id));
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
-    if (ticket !== sampleRequest) return;
-    render(data, reportEl);
-    statusEl.textContent = t("statusSaved");
+    if (ticket !== requestId) return;
+    render(data);
   } catch (error) {
-    if (ticket !== sampleRequest) return;
-    statusEl.textContent = t("statusError") + " " + error.message;
+    if (ticket !== requestId) return;
+    showLiveError(t("errExample"));
+    liveEl.hidden = true;
+  } finally {
+    if (ticket === requestId) progressEl.hidden = true;
   }
 }
 
@@ -259,13 +252,8 @@ function detailMessage(payload) {
 }
 
 function showLiveError(message) {
-  if (!message) {
-    liveError.hidden = true;
-    liveError.textContent = "";
-    return;
-  }
-  liveError.hidden = false;
-  liveError.textContent = message;
+  liveError.hidden = !message;
+  liveError.textContent = message || "";
 }
 
 function startProgress() {
@@ -289,11 +277,8 @@ function seedProblem(data) {
   const page = (data.pages && data.pages[0]) || {};
   const error = String(page.error || "");
   const lower = error.toLowerCase();
-  if (page.challenge || page.status === 401 || page.status === 403 || page.status === 429) {
-    return t("errBlocked") + (page.status ? " (HTTP " + page.status + ")" : "");
-  }
+  if (page.challenge || page.status === 401 || page.status === 403 || page.status === 429) return t("errBlocked");
   if (lower.includes("timed out") || error.includes("超时")) return t("errTimeout");
-  if (error) return error;
   return "";
 }
 
@@ -310,14 +295,12 @@ async function analyze(raw) {
     return;
   }
   const ticket = ++requestId;
-  lastQuery = target;
+  view = { kind: "live", url: target };
   urlInput.value = target;
   busy = true;
   analyzeButton.disabled = true;
   analyzeButton.textContent = t("analyzing");
   showLiveError("");
-  liveEl.hidden = false;
-  liveBody.replaceChildren();
   startProgress();
   try {
     const response = await fetch(base + "/api/audit", {
@@ -326,36 +309,27 @@ async function analyze(raw) {
       body: JSON.stringify({ url: target, lang: lang, max_pages: 1, probe_ua: false }),
     });
     let payload = null;
-    try {
-      payload = await response.json();
-    } catch (error) {
-      payload = null;
-    }
+    try { payload = await response.json(); } catch (error) { payload = null; }
     if (ticket !== requestId) return;
     if (response.status === 429) {
       showLiveError(detailMessage(payload) || t("errRate"));
-      liveEl.hidden = true;
       return;
     }
     if (response.status === 400 || response.status === 422) {
       showLiveError(detailMessage(payload) || t("errInvalid"));
-      liveEl.hidden = true;
       return;
     }
     if (!response.ok || !payload) {
-      showLiveError(t("errNetwork") + " HTTP " + response.status);
-      liveEl.hidden = true;
+      showLiveError(t("errNetwork"));
       return;
     }
-    render(payload, liveBody);
+    render(payload);
     const problem = seedProblem(payload);
-    showLiveError(problem);
-    progressText.textContent = t("liveDone");
+    if (problem) showLiveError(problem);
   } catch (error) {
     if (ticket !== requestId) return;
-    const name = String(error && error.name || "");
+    const name = String((error && error.name) || "");
     showLiveError(name === "TimeoutError" || name === "AbortError" ? t("errTimeout") : t("errNetwork"));
-    liveEl.hidden = true;
   } finally {
     if (ticket === requestId) {
       stopProgress();
@@ -366,116 +340,270 @@ async function analyze(raw) {
   }
 }
 
-function render(data, root) {
-  const banner = el("section", "banner", data.disclaimer || "");
-  const score = el("section", "score");
-  const num = el("div", "score-num");
-  num.append(el("span", "", t("score")), el("strong", "", String(data.scores?.overall ?? "—")));
-  const meta = el("div", "card");
-  const platformName = data.platform?.name;
-  const platformLabel = !platformName || platformName === "unknown" ? t("unknown") : platformName;
-  meta.append(
-    el("p", "", data.input_url || ""),
-    el("p", "muted", t("platform") + " " + platformLabel + " · " + (data.audited_at || "")),
-  );
-  score.append(num, meta);
-
-  const cats = el("section", "cats");
-  for (const category of data.scores?.categories || []) {
-    const card = el("article", "card");
-    card.append(el("h3", "", category.label || category.id), el("strong", "", category.score == null ? "—" : String(category.score)));
-    card.append(el("p", "muted", t("weight") + " " + category.weight));
-    const checks = category.checks || [];
-    if (checks.length) {
-      const list = el("ul", "checks");
-      for (const check of checks) {
-        const item = el("li", "");
-        const earned = check.earned == null ? "—" : String(check.earned);
-        const max = check.max_points == null ? "—" : String(check.max_points);
-        item.append(el("strong", "", (check.label || check.id) + " · " + earned + "/" + max));
-        if (check.evidence) item.append(el("p", "muted", check.evidence));
-        list.append(item);
-      }
-      card.append(list);
-    }
-    cats.append(card);
-  }
-
-  const notes = document.createElement("details");
-  notes.className = "card";
-  if ((data.notes || []).length) {
-    notes.append(el("summary", "", t("notes")));
-    for (const note of data.notes) notes.append(el("p", "", note.text || ""));
-  }
-
-  const issues = el("section", "issues");
-  issues.append(el("h2", "", t("issues")));
-  const list = data.issues || [];
-  if (!list.length) issues.append(el("p", "", t("noIssues")));
-  for (const issue of list) {
-    const card = el("article", "card");
-    const head = el("div", "head");
-    head.append(el("h3", "", issue.title || issue.id), el("span", "sev", issue.severity || ""));
-    card.append(head, el("p", "", issue.why || ""), el("p", "muted", issue.fix || ""));
-    issues.append(card);
-  }
-
-  const vendors = el("section", "vendor-list");
-  vendors.append(el("h2", "", t("vendors")));
-  if (!(data.vendors || []).length) vendors.append(el("p", "", t("noVendors")));
-  for (const vendor of data.vendors || []) vendors.append(vendorCard(vendor));
-
-  const limits = el("section", "card");
-  const lines = data.limitations || [];
-  if (lines.length) {
-    limits.append(el("h2", "", t("limits")));
-    for (const line of lines) limits.append(el("p", "", typeof line === "string" ? line : line.text || ""));
-  }
-
-  const parts = [banner, score, cats];
-  if (notes.childNodes.length) parts.push(notes);
-  parts.push(issues, vendors);
-  if (limits.childNodes.length) parts.push(limits);
-  root.replaceChildren();
-  root.append(...parts);
+function render(data) {
+  openTile = "";
+  liveEl.hidden = false;
+  const gauge = panel(t("scoreCaption"), false);
+  gauge.classList.add("gauge-panel");
+  gauge.append(ring(data.scores && data.scores.overall), captionBlock(data));
+  liveBody.replaceChildren(gauge, vendorChart(data), categoryGrid(data), coverageChart(data), issueList(data), matrixChart(data));
+  liveEl.scrollIntoView({ block: "start" });
 }
 
-function vendorCard(vendor) {
-  const card = el("article", "card");
-  const head = el("div", "head");
-  head.append(el("h3", "", vendor.name || ""), tag(vendor.readiness, vendor.readiness_label));
-  card.append(head, el("p", "", vendor.summary || ""));
-  if ((vendor.crawlers || []).length) {
-    const wrap = el("div", "table-wrap");
-    const table = document.createElement("table");
-    const headRow = document.createElement("tr");
-    for (const label of [t("token"), t("role"), t("result")]) headRow.append(el("th", "", label));
-    const thead = document.createElement("thead");
-    thead.append(headRow);
-    const body = document.createElement("tbody");
-    for (const row of vendor.crawlers) {
-      const tr = document.createElement("tr");
-      tr.append(cell(row.token), cell(row.role), cell((row.status || "") + (row.evidence ? " · " + row.evidence : "")));
-      body.append(tr);
-    }
-    table.append(thead, body);
-    wrap.append(table);
-    card.append(wrap);
+function captionBlock(data) {
+  const block = el("div", "");
+  const caption = el("p", "gauge-caption", t("scoreCaption"));
+  block.append(caption);
+  if (data.input_url) block.append(el("p", "url-line", data.input_url));
+  return block;
+}
+
+function ring(score) {
+  const value = Number.isFinite(Number(score)) ? Math.max(0, Math.min(100, Number(score))) : 0;
+  const radius = 52;
+  const circ = 2 * Math.PI * radius;
+  const svg = svgEl("svg", { class: "gauge", viewBox: "0 0 140 140", role: "img", "aria-label": String(Math.round(value)) });
+  svg.append(svgEl("circle", { cx: "70", cy: "70", r: String(radius), fill: "none", stroke: "#2c4630", "stroke-width": "12" }));
+  svg.append(svgEl("circle", {
+    cx: "70", cy: "70", r: String(radius), fill: "none", stroke: "#c6f19d", "stroke-width": "12",
+    "stroke-dasharray": String(circ), "stroke-dashoffset": String(circ * (1 - value / 100)),
+    transform: "rotate(-90 70 70)",
+  }));
+  const text = svgEl("text", { x: "70", y: "78", "text-anchor": "middle", fill: "#ffffff", "font-size": "36", "font-family": "Geist, Noto Sans SC, sans-serif" });
+  text.textContent = String(Math.round(value));
+  svg.append(text);
+  return svg;
+}
+
+function vendorChart(data) {
+  const card = panel(t("vendors"));
+  const rows = el("div", "bars");
+  const byId = new Map((data.vendors || []).map((vendor) => [vendor.id, vendor]));
+  for (const [id, name] of VENDOR_ORDER) {
+    const vendor = byId.get(id);
+    const readiness = vendor ? vendor.readiness : "unknown";
+    const hatched = readiness === "unknown" || readiness === "not_checked" || !vendor;
+    const width = readiness === "ready" ? 100 : readiness === "partial" ? 62 : readiness === "gaps" ? 38 : 100;
+    const row = el("div", "bar-row");
+    row.append(el("span", "bar-name", name));
+    row.append(barTrack(id, width, hatched));
+    row.append(el("span", "bar-label", readinessWord(readiness)));
+    rows.append(row);
   }
-  for (const protocol of vendor.protocols || []) {
-    const block = el("div", "");
-    block.append(el("h3", "", (protocol.name || "") + " · " + (protocol.result_label || "")), el("p", "", protocol.note || ""));
-    card.append(block);
-  }
+  card.append(rows);
   return card;
 }
 
-function tag(kind, label) {
-  return el("span", "tag " + (kind || "unknown"), label || kind || "");
+function barTrack(id, width, hatched) {
+  const track = el("div", "track");
+  const fill = el("span", hatched ? "fill hatch" : "fill");
+  fill.style.width = width + "%";
+  fill.dataset.vendor = id;
+  track.append(fill);
+  return track;
 }
-function cell(text) {
-  return el("td", "mono", text || "");
+
+function categoryGrid(data) {
+  const card = panel(t("categories"));
+  const grid = el("div", "tiles");
+  const categories = data.scores && data.scores.categories || [];
+  const byId = new Map(categories.map((category) => [category.id, category]));
+  const tiles = [];
+  for (const id of CATEGORY_ORDER) tiles.push(categoryTile(byId.get(id), id));
+  tiles.push(platformTile(data.platform));
+  for (const tile of tiles) grid.append(tile.button);
+  const detail = el("div", "detail");
+  detail.hidden = true;
+  for (const tile of tiles) {
+    tile.button.addEventListener("click", () => {
+      const same = openTile === tile.id;
+      openTile = same ? "" : tile.id;
+      for (const other of tiles) other.button.setAttribute("aria-expanded", other.id === openTile ? "true" : "false");
+      detail.replaceChildren();
+      if (!openTile) {
+        detail.hidden = true;
+        return;
+      }
+      detail.hidden = false;
+      for (const row of tile.rows) detail.append(row);
+      if (!tile.rows.length) detail.append(el("p", "fix", t("unknown")));
+    });
+  }
+  card.append(grid, detail);
+  return card;
 }
+
+function categoryTile(category, id) {
+  const score = category && category.score != null ? Number(category.score) : null;
+  const state = score == null ? "unknown" : score >= 90 ? "pass" : score >= 60 ? "warn" : "fail";
+  const label = (COPY[lang].cat && COPY[lang].cat[id]) || (category && category.label) || id;
+  const button = tileButton(state, label, score == null ? t("unknown") : String(Math.round(score)));
+  button.setAttribute("aria-expanded", "false");
+  const rows = (category && category.checks || []).map((check) => {
+    const line = el("div", "check-row");
+    const earned = check.earned == null ? "—" : String(check.earned);
+    const max = check.max_points == null ? "—" : String(check.max_points);
+    line.append(el("span", "", check.label || check.id), el("span", "", earned + "/" + max));
+    if (check.evidence) line.title = check.evidence;
+    return line;
+  });
+  return { id, button, rows };
+}
+
+function platformTile(platform) {
+  const name = platform && platform.name;
+  const known = name && name !== "unknown";
+  const button = tileButton(known ? "pass" : "unknown", t("platform"), known ? name : t("unknown"));
+  button.setAttribute("aria-expanded", "false");
+  const rows = [];
+  if (known) rows.push(el("div", "check-row", name));
+  for (const signal of (platform && platform.signals) || []) rows.push(el("div", "check-row", signal));
+  return { id: "platform", button, rows };
+}
+
+function tileButton(state, label, score) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "tile " + state;
+  const head = el("strong", "", label);
+  const mark = icon(state);
+  const foot = el("em", "", score);
+  button.append(mark, head, foot);
+  return button;
+}
+
+function coverageChart(data) {
+  const card = panel(t("coverage"));
+  const checks = ((data.scores && data.scores.categories) || []).flatMap((category) => category.checks || []);
+  const byId = new Map(checks.map((check) => [check.id, check]));
+  let present = 0;
+  const row = el("div", "chips-row");
+  for (const [id, key] of FIELD_MAP) {
+    const check = byId.get(id);
+    const ratio = check && check.max_points ? Number(check.earned) / Number(check.max_points) : null;
+    const state = ratio == null ? "unknown" : ratio >= 1 ? "pass" : ratio > 0 ? "warn" : "fail";
+    if (state === "pass") present += 1;
+    row.append(el("span", "field " + state, t(key)));
+  }
+  const bar = el("div", "cover");
+  const fill = el("span", "");
+  fill.style.width = Math.round((present / FIELD_MAP.length) * 100) + "%";
+  bar.append(fill);
+  card.append(bar, row);
+  return card;
+}
+
+function issueList(data) {
+  const card = panel(t("issues"));
+  const issues = (data.issues || []).slice().sort((a, b) => rank(a.severity) - rank(b.severity)).slice(0, 6);
+  if (!issues.length) {
+    card.append(el("p", "fix", t("noIssues")));
+    return card;
+  }
+  const list = el("ol", "issue-list");
+  for (const issue of issues) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    const badge = el("span", "badge " + (issue.severity || "low"), t(issue.severity || "low"));
+    button.append(badge, el("span", "", issue.title || issue.id || ""));
+    const fix = el("p", "fix", issue.fix || "");
+    fix.hidden = true;
+    button.addEventListener("click", () => { fix.hidden = !fix.hidden; });
+    item.append(button);
+    if (issue.fix) item.append(fix);
+    list.append(item);
+  }
+  card.append(list);
+  return card;
+}
+
+function matrixChart(data) {
+  const card = panel(t("matrix"));
+  const wrap = el("div", "matrix-wrap");
+  const table = document.createElement("table");
+  table.className = "matrix";
+  const head = document.createElement("tr");
+  head.append(el("th", "", ""), el("th", "", t("allowed")), el("th", "", t("blocked")), el("th", "", t("unknown")));
+  const thead = document.createElement("thead");
+  thead.append(head);
+  const body = document.createElement("tbody");
+  for (const row of matrixRows(data)) {
+    const tr = document.createElement("tr");
+    tr.append(el("td", "", row.token));
+    for (const state of ["allowed", "blocked", "unknown"]) tr.append(dotCell(state, row.state === state));
+    body.append(tr);
+  }
+  table.append(thead, body);
+  wrap.append(table);
+  card.append(wrap);
+  return card;
+}
+
+function matrixRows(data) {
+  const entries = (data.robots && data.robots.entries) || [];
+  if (entries.length) {
+    return entries.map((entry) => {
+      const path = (entry.paths || [])[0];
+      let state = "unknown";
+      if (path && path.allowed === true) state = "allowed";
+      else if (path && path.allowed === false) state = "blocked";
+      return { token: entry.token, state };
+    });
+  }
+  const rows = [];
+  for (const vendor of data.vendors || []) {
+    for (const crawler of vendor.crawlers || []) {
+      const status = crawler.status;
+      const state = status === "allowed" ? "allowed" : status === "blocked" || status === "disallowed" ? "blocked" : "unknown";
+      rows.push({ token: crawler.token, state });
+    }
+  }
+  return rows;
+}
+
+function dotCell(state, on) {
+  const cell = document.createElement("td");
+  const dot = el("span", "dot" + (on ? " on " + state : ""));
+  cell.append(dot);
+  return cell;
+}
+
+function readinessWord(value) {
+  if (value === "ready") return t("ready");
+  if (value === "partial" || value === "gaps") return t("partial");
+  if (value === "not_checked") return t("unchecked");
+  return t("unknown");
+}
+
+function rank(severity) {
+  if (severity === "high") return 0;
+  if (severity === "medium") return 1;
+  return 2;
+}
+
+function panel(title, heading) {
+  const card = el("section", "panel");
+  if (heading !== false) card.append(el("h2", "", title));
+  return card;
+}
+
+function icon(state) {
+  const svg = svgEl("svg", { width: "16", height: "16", viewBox: "0 0 16 16", "aria-hidden": "true" });
+  const color = state === "pass" ? "#c6f19d" : state === "warn" ? "#f3e2a2" : state === "fail" ? "#f3c3a8" : "#9aa39a";
+  if (state === "pass") svg.append(svgEl("path", { d: "M3 8.5 6.2 12 13 4", fill: "none", stroke: color, "stroke-width": "1.8" }));
+  else if (state === "warn") svg.append(svgEl("path", { d: "M8 2.5 14.5 14H1.5Z", fill: "none", stroke: color, "stroke-width": "1.4" }));
+  else if (state === "fail") svg.append(svgEl("path", { d: "M4 4 12 12 M12 4 4 12", fill: "none", stroke: color, "stroke-width": "1.6" }));
+  else svg.append(svgEl("circle", { cx: "8", cy: "8", r: "5.5", fill: "none", stroke: color, "stroke-width": "1.4", "stroke-dasharray": "2 2" }));
+  return svg;
+}
+
+function svgEl(name, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
 function el(tagName, className, text) {
   const node = document.createElement(tagName);
   if (className) node.className = className;
@@ -491,7 +619,6 @@ form.addEventListener("submit", (event) => {
   analyze(urlInput.value);
 });
 lang = initialLang();
-buildSwitch();
+buildChips();
 applyCopy();
-load(current);
 urlInput.focus();

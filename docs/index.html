@@ -7,7 +7,7 @@
     <meta name="site-kind" content="software" />
     <meta name="description" content="EyeLevel checks whether a product page can be fetched and read by shopping and Q&A agents. The score ranks fixes. It is not a recommendation probability." />
     <meta name="theme-color" content="#0f1f10" />
-    <title>EyeLevel · Product-page audit for shopping agents</title>
+    <title>EyeLevel</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,29 +17,23 @@
   <body>
     <a class="skip" href="#url">Analyze a product URL</a>
     <header class="bar">
-      <div class="wrap bar-row">
-        <a class="mark" href="./">EyeLevel</a>
-        <div class="bar-tools">
-          <a class="text-link" href="#report" data-i18n="navReport">Saved reports</a>
-          <div class="lang" role="group" aria-label="Language">
-            <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-            <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
-          </div>
-        </div>
+      <a class="mark" href="./">EyeLevel</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
       </div>
     </header>
     <main>
       <section class="hero" id="top" data-enter>
-        <div class="wrap">
-          <p class="kicker" data-i18n="kicker">Layer 1 · page audit</p>
-          <h1 data-i18n="h1">Product-page audit for shopping agents</h1>
-          <p class="lede" data-i18n="lede">EyeLevel checks whether a product page can be fetched and read by shopping and Q&amp;A agents.</p>
-          <p class="fact" data-i18n="fact">The score ranks what to fix first. It is not a recommendation probability.</p>
+        <div class="hero-inner">
+          <h1 class="brand">EyeLevel</h1>
+          <p class="tagline" data-i18n="tagline">Paste a product URL. The score ranks what to fix first.</p>
           <form class="search" id="search">
             <label class="sr" for="url" data-i18n="urlLabel">Product URL</label>
             <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example/products/item" data-i18n-placeholder="urlPlaceholder" />
             <button class="button" type="submit" id="analyze" data-i18n="analyze">Analyze</button>
           </form>
+          <div class="chips" id="chips" role="group"></div>
           <p id="search-note" class="note"></p>
           <div id="progress" class="progress" hidden>
             <div class="progress-bar" aria-hidden="true"><span></span></div>
@@ -48,47 +42,12 @@
           <p id="live-error" class="banner warn" hidden></p>
         </div>
       </section>
-      <section class="report-section" id="live" hidden>
+      <section class="results" id="live" hidden>
         <div class="wrap">
-          <h2 data-i18n="liveTitle">This run</h2>
-          <div id="live-body" class="sheet"></div>
-        </div>
-      </section>
-      <section class="band" id="checks">
-        <div class="wrap">
-          <h2 data-i18n="checksHeading">What one audit records</h2>
-          <div class="grid">
-            <article>
-              <h3 data-i18n="cardSharedTitle">Shared checks</h3>
-              <p data-i18n="cardShared">Access, raw HTML, structured data, price consistency, the sitemap, and content heuristics. A blocked training crawler is only a note.</p>
-            </article>
-            <article>
-              <h3 data-i18n="cardVendorTitle">Vendors</h3>
-              <p data-i18n="cardVendor">OpenAI, Google, xAI, Perplexity, Microsoft, Anthropic, and Amazon. Only checked official docs are cited. No field list means unknown, not a failure.</p>
-            </article>
-            <article>
-              <h3 data-i18n="cardLocalTitle">Local audit</h3>
-              <p data-i18n="cardLocal">After pip install -e ., run eyelevel audit URL. Check logs with eyelevel logs. Add --lang zh for Chinese.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="report-section" id="report">
-        <div class="wrap">
-          <div class="row">
-            <h2 data-i18n="reportsTitle">Example reports</h2>
-            <div class="switch" id="switch" role="group" aria-label="Saved reports"></div>
-          </div>
-          <p id="status" class="status" data-i18n="statusLoading">Reading the report…</p>
-          <div id="report-body" class="sheet"></div>
+          <div id="live-body" class="visuals"></div>
         </div>
       </section>
     </main>
-    <footer class="closing">
-      <div class="wrap">
-        <p data-i18n="footer">EyeLevel layer 1. The Pages site shows saved audits only.</p>
-      </div>
-    </footer>
     <script src="config.js"></script>
     <script src="app.js"></script>
   </body>
