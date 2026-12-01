@@ -1,14 +1,14 @@
 # EyeLevel
 
-EyeLevel 的第 1 层：检查一个商品页能不能被购物和问答代理抓取、阅读和理解。
+Layer 1 of EyeLevel: check whether a product page can be fetched, read, and understood by shopping and Q&A agents.
 
-它只报告这次实际抓到并解析出来的内容。分数用来排列该先改什么，**不代表**被 ChatGPT、Gemini、Perplexity、Copilot 或 Grok 推荐的概率。启发式检查会在报告里标明。
+It reports only what this run actually fetched and parsed. Scores rank what to fix first. They do **not** estimate the chance of being recommended by ChatGPT, Gemini, Perplexity, Copilot, or Grok. Heuristic checks are labeled as such in the report.
 
-后续层还没做，只留了位置：Feed / 协议对照（OpenAI Product Feed、Google Merchant Center）、标识符与属性覆盖、受控 A/B 选择模拟、定期监测。当前包只有 `eyelevel.audit` 和 `eyelevel.logs`。
+Later layers are not built yet; only their places are reserved: feed / protocol comparison (OpenAI Product Feed, Google Merchant Center), identifier and attribute coverage, controlled A/B choice simulation, and ongoing monitoring. The current package contains only `eyelevel.audit` and `eyelevel.logs`.
 
-## 本地运行
+## Run locally
 
-需要 Python 3.11+ 和 Node 22+。
+Requires Python 3.11+ and Node 22+.
 
 ```bash
 python3 -m venv .venv
@@ -24,15 +24,15 @@ cd ..
 uvicorn eyelevel.api:app --host 127.0.0.1 --port 8742
 ```
 
-浏览器打开 <http://127.0.0.1:8742>。前端开发时也可以在 `web/` 里跑 `npm run dev`（同样是 8742，并把 `/api` 代理到 8741），同时另开一个端口跑 API：
+Open <http://127.0.0.1:8742> in a browser. For frontend development you can also run `npm run dev` inside `web/` (it uses the same port, 8742, and proxies `/api` to 8741) while the API listens on another port:
 
 ```bash
 uvicorn eyelevel.api:app --host 127.0.0.1 --port 8741
 ```
 
-抓取发生在服务器上。请求之间默认间隔 0.35 秒，单次审计最多约 40 个请求，首页最多再看 10 个商品页。HTML 正文超过约 3.5 MB 会截断，并在报告里说明。遇到 HTTP 429 会按 `Retry-After` 再试一次，最多再等 8 秒。商店若对这个 IP 返回 429 或挑战页，报告记下这次的状态，不会把拦截页当成商品 HTML。
+Fetching happens on the server. Requests are spaced 0.35 seconds apart by default. A single audit makes at most about 40 requests, and the homepage looks at up to 10 additional product pages. HTML bodies larger than about 3.5 MB are truncated, and the report says so. On HTTP 429 it retries once according to `Retry-After`, waiting at most another 8 seconds. If the store returns 429 or a challenge page for this IP, the report records that status for this run and does not treat the interstitial as product HTML.
 
-## 命令行
+## Command line
 
 ```bash
 eyelevel audit https://example.com/products/case
@@ -42,51 +42,51 @@ eyelevel logs /var/log/nginx/access.log --markdown bots.md
 eyelevel bots
 ```
 
-`--probe-ua` 会用 `src/eyelevel/data/bots.json` 里每个可探测的 UA 再请求一次**入口 URL**。这些请求不是从运营商公布的 IP 发出的，CDN / WAF 可能对同一 UA 的官方地址和这次来源区别对待，所以探测只说明这一次拿到了什么。
+`--probe-ua` requests the **entry URL** once more for each probeable user agent in `src/eyelevel/data/bots.json`. Those requests are not sent from the operator's published IP ranges. A CDN or WAF may treat the official addresses and this source differently even for the same user agent, so a probe only describes what this particular run received.
 
-`logs` 解析 Combined 访问日志，以及 Cloudflare / nginx 常见的 JSON 行。它按 UA 认出目录中的机器人，再对有公布地址段的条目做 CIDR 比对。没有做反向 DNS。目录里 `verified: false` 的机器人，即使 IP 落在所引清单里，也不会标成已核实。
+`logs` parses Combined access logs and the JSON lines commonly emitted by Cloudflare and nginx. It recognizes catalog bots by user agent, then checks CIDR membership for entries whose operators publish address ranges. It does not perform reverse DNS. A bot marked `verified: false` in the catalog is not labeled verified, even when its IP falls inside a cited range.
 
-## 机器人目录
+## Bot catalog
 
-文件：`src/eyelevel/data/bots.json`。
+File: `src/eyelevel/data/bots.json`.
 
-`verified: true` 只用于对照过运营商自己的文档的 token。2026-12-01 核对了 OpenAI、Perplexity、Google、Bing Webmaster、Amazonbot 文档和 Anthropic 帮助中心。Apple、Common Crawl、Meta 仍是第三方来源，`verified` 为 false。xAI 的 Web Search 文档没有公布爬虫 token，目录里不编造。`Google-Extended` 没有单独的 HTTP UA，不会被探测；按 Google 的说明，它也不控制 Search 里的 AI Overviews / AI Mode。
+`verified: true` is used only for tokens checked against the operator's own documentation. On 2026-12-01 the OpenAI, Perplexity, Google, Bing Webmaster, and Amazonbot docs, plus the Anthropic Help Center, were checked. Apple, Common Crawl, and Meta are still third-party sources, so `verified` is false. xAI's Web Search documentation does not publish a crawler token, and the catalog does not invent one. `Google-Extended` has no separate HTTP user agent and is not probed. As Google describes it, it also does not control AI Overviews or AI Mode in Search.
 
-审计报告在共享分数之外有一节「厂商」。OpenAI 对照 [product feed](https://developers.openai.com/commerce/specs/file-upload/products)，ACP 结账 API 只标明未调用。Google 对照 [merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)，并记录 `/.well-known/ucp`；UCP 结账和 AP2 凭证不在这次调用里。没有官方字段表的厂商不会被写成不合格。
+Besides the shared score, an audit report has a Vendors section. OpenAI is compared with the [product feed](https://developers.openai.com/commerce/specs/file-upload/products) spec; the ACP checkout API is only marked as not called. Google is compared with [merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing), and `/.well-known/ucp` is recorded. UCP checkout and AP2 credentials are outside this call. Vendors that have no official field list are not written up as failing.
 
 ## GitHub Pages
 
-`docs/` 是可放到 GitHub Pages 的静态页：项目说明，以及用浏览器打开已保存的 JSON 报告。实时审计要 CORS 和服务器抓取，所以 Pages 上不能代替 `eyelevel audit` 或本机 API。`.github/workflows/pages.yml` 在推到 `main` 时把 `docs/` 部署到 Pages。仓库的 Pages 设置需要选 GitHub Actions 作为来源。
+`docs/` is a static site you can publish with GitHub Pages: a short project description, plus saved JSON reports opened in the browser. A live audit needs CORS and a server-side fetch, so the Pages site cannot stand in for `eyelevel audit` or the local API. `.github/workflows/pages.yml` deploys `docs/` to Pages when changes are pushed to `main`. The repository Pages setting has to use GitHub Actions as the source.
 
-## 测试
+## Tests
 
 ```bash
 pytest
 ```
 
-测试使用保存的 HTML、robots 和日志片段，不访问外网。
+Tests use saved HTML, robots files, and log snippets. They do not access the public network.
 
-## 部署
+## Deployment
 
-服务本身无数据库。不要对不受信任的公网用户开放：它会按用户给出的 URL 去抓页面。已拒绝本机、内网和链路本地地址，但这不是完整的隔离。
+The service itself has no database. Do not expose it to untrusted users on the public internet: it fetches whatever URL the caller supplies. Loopback, private-network, and link-local addresses are refused, but that is not complete isolation.
 
-Docker：
+Docker:
 
 ```bash
 docker build -t eyelevel .
 docker run --rm -p 8742:8742 eyelevel
 ```
 
-不用 Docker 时，构建 `web/dist` 后用进程管理器跑：
+Without Docker, build `web/dist` and run the app under a process manager:
 
 ```bash
 uvicorn eyelevel.api:app --host 0.0.0.0 --port 8742
 ```
 
-前面加一层反向代理，并限制谁可以调用 `/api/audit`。单次审计可能要几十秒，代理超时需要留够。
+Put a reverse proxy in front of it and limit who can call `/api/audit`. A single audit can take tens of seconds, so the proxy timeout needs enough headroom.
 
-## 分数
+## Scores
 
-六项加权：可访问性 0.20、原始 HTML 0.15、结构化数据 0.30、一致性 0.15、可发现性 0.10、内容质量 0.10。
+Six weighted parts: accessibility 0.20, raw HTML 0.15, structured data 0.30, consistency 0.15, discoverability 0.10, and content quality 0.10.
 
-结构化数据对照的是 [Google merchant listing 文档](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) 里列出的 required / recommended 属性，不是 Google 的审核结论。训练类爬虫（如 GPTBot、Google-Extended）被拒绝时会记下来，但不因此扣分。`llms.txt` 和 `/.well-known/ucp` 只做信息。Shopify Catalog 是否开通，不能从店面看出来。
+Structured data is checked against the required and recommended properties listed in the [Google merchant listing documentation](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing). That comparison is not a Google review decision. When training crawlers (such as GPTBot and Google-Extended) are disallowed, the report notes it, but the score is not reduced for that reason. `llms.txt` and `/.well-known/ucp` are informational only. Whether Shopify Catalog is enabled cannot be told from the storefront.
