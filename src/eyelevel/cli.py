@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -37,7 +38,19 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("bots", help="打印机器人目录")
     sub.add_parser("layers", help="打印分层路线图")
 
+    serve = sub.add_parser("serve", help="Serve the API and the docs/ page")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8742)
+    serve.add_argument("--docs", default="", help="Directory of the static page. Default: ./docs")
+
     args = parser.parse_args(argv)
+    if args.command == "serve":
+        docs = Path(args.docs) if args.docs else Path.cwd() / "docs"
+        os.environ["EYELEVEL_DOCS"] = str(docs.resolve())
+        import uvicorn
+
+        uvicorn.run("eyelevel.api:app", host=args.host, port=args.port)
+        return 0
     if args.command == "bots":
         json.dump(load_catalog(), sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")

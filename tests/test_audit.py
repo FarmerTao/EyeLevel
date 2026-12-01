@@ -283,10 +283,22 @@ def test_logs_verified_spoofed_and_ua_only():
 
 
 def test_private_ips_blocked():
+    from eyelevel.http_client import HttpClient, guard_url
+
     assert ip_is_blocked("127.0.0.1")
     assert ip_is_blocked("10.1.1.1")
     assert ip_is_blocked("169.254.169.254")
+    assert ip_is_blocked("::1")
+    assert ip_is_blocked("::ffff:127.0.0.1")
     assert ip_is_blocked("8.8.8.8") is False
+    assert guard_url("http://127.0.0.1/")
+    assert guard_url("http://metadata.google.internal/computeMetadata/v1/")
+    assert guard_url("http://0177.0.0.1/")
+    assert guard_url("ftp://example.com/item")
+    expired = HttpClient(deadline=0)
+    result = expired.get("https://example.com/", user_agent="eyelevel-test")
+    assert result.status is None
+    assert result.error and "超时" in result.error
 
 
 def _han(value: str) -> bool:

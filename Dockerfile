@@ -14,4 +14,4 @@ COPY src ./src
 RUN pip install --no-cache-dir .
 COPY --from=web /web/dist ./web/dist
 EXPOSE 8742
-CMD ["uvicorn", "eyelevel.api:app", "--host", "0.0.0.0", "--port", "8742"]
+CMD ["sh", "-c", "uvicorn eyelevel.api:app --host 0.0.0.0 --port ${PORT:-8742}"]

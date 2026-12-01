@@ -36,6 +36,7 @@ def _phrases() -> list[tuple[str, str]]:
     extra = {
         "；Shopify JSON ": "; Shopify JSON ",
         "可访问性": "Accessibility",
+        "请求太频繁，请稍后再试": "Too many audits from this network. Wait a few minutes and try again.",
     }
     raw.update(extra)
     items = [(zh, en) for zh, en in raw.items() if zh and len(zh) >= 2]

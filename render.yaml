@@ -1,0 +1,21 @@
+# Render Blueprint. Free web service, no credit card.
+# Dashboard: New → Blueprint → connect this repo → Apply.
+services:
+  - type: web
+    name: eyelevel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: EYELEVEL_CORS_ORIGINS
+        value: https://farmertao.github.io
+      - key: EYELEVEL_MAX_PAGES
+        value: "3"
+      - key: EYELEVEL_AUDIT_TIMEOUT
+        value: "90"
+      - key: EYELEVEL_RATE_LIMIT
+        value: "6"
+      - key: EYELEVEL_RATE_WINDOW
+        value: "600"

@@ -24,7 +24,13 @@ cd ..
 uvicorn eyelevel.api:app --host 127.0.0.1 --port 8742
 ```
 
-Open <http://127.0.0.1:8742> in a browser. For frontend development you can also run `npm run dev` inside `web/` (it uses the same port, 8742, and proxies `/api` to 8741) while the API listens on another port:
+The Pages UI and the API can also run together:
+
+```bash
+eyelevel serve
+```
+
+Open <http://127.0.0.1:8742>. Paste a product URL and press Enter. `docs/config.js` leaves `window.EYELEVEL_API_BASE` empty, and on localhost the page calls the API on the same origin. For frontend development you can also run `npm run dev` inside `web/` (it uses the same port, 8742, and proxies `/api` to 8741) while the API listens on another port:
 
 ```bash
 uvicorn eyelevel.api:app --host 127.0.0.1 --port 8741
@@ -59,7 +65,9 @@ Besides the shared score, an audit report has a Vendors section. OpenAI is compa
 
 ## GitHub Pages
 
-`docs/` is a static site you can publish with GitHub Pages: a short project description, plus saved JSON reports opened in the browser. The page defaults to English and can switch to Chinese (`?lang=en` or `?lang=zh`). The sample reports follow that choice. A live audit needs CORS and a server-side fetch, so the Pages site cannot stand in for `eyelevel audit` or the local API. `.github/workflows/pages.yml` deploys `docs/` to Pages when changes are pushed to `main`. The repository Pages setting has to use GitHub Actions as the source.
+`docs/` is the static page published by GitHub Pages. The entry point is a product-URL box. English is the default, and Chinese is the other language (`?lang=en` or `?lang=zh`). Example reports stay further down the page.
+
+A browser on Pages cannot fetch arbitrary stores, so Analyze calls the API origin in `docs/config.js` (`window.EYELEVEL_API_BASE`, no trailing slash). Until that value is set, the search area explains that the audit service is not connected, and the example reports still open. `.github/workflows/pages.yml` deploys `docs/` when `main` changes. The repository Pages setting has to use GitHub Actions as the source.
 
 ## Tests
 
@@ -71,22 +79,52 @@ Tests use saved HTML, robots files, and log snippets. They do not access the pub
 
 ## Deployment
 
-The service itself has no database. Do not expose it to untrusted users on the public internet: it fetches whatever URL the caller supplies. Loopback, private-network, and link-local addresses are refused, but that is not complete isolation.
+The public API is the existing FastAPI app. It keeps the Python audit. It is not a Cloudflare Worker port.
 
-Docker:
+Host choice: [Render](https://render.com) free web service, from `render.yaml` and `Dockerfile.api`.
+
+- Render's HTTP limit is 100 minutes, so one audit (many polite fetches, default budget 90 seconds) can finish. Vercel Python functions on the hobby plan stop around 10 seconds. A Worker would mean rewriting the fetch and parse stack.
+- Fly.io, Railway, Cloud Run, and Hugging Face Spaces also run this container, and each one asks for that vendor's account. Render's free web service does not ask for a credit card. The free instance sleeps after 15 idle minutes and wakes in about a minute. The search box says so while it waits.
+- This environment cannot create the Render account. The service URL stays empty in `docs/config.js` until you do the steps below.
+
+The API allows `https://farmertao.github.io` and `http://localhost` / `http://127.0.0.1` (any port). Each request must be `http` or `https`. Loopback, private, link-local, and metadata targets are refused, including `169.254.169.254`, `metadata.google.internal`, and names that resolve to those ranges. The Pages form sends `max_pages: 1`. The server caps `max_pages` at `EYELEVEL_MAX_PAGES` (default 3, hard max 10) and stops new fetches after `EYELEVEL_AUDIT_TIMEOUT` seconds (default 90). Each IP gets `EYELEVEL_RATE_LIMIT` audits per `EYELEVEL_RATE_WINDOW` seconds (default 6 per 10 minutes).
+
+### What you do on Render
+
+1. Open <https://dashboard.render.com/> and sign up with GitHub. The free web service does not require a credit card.
+2. Choose **New +**, then **Blueprint**.
+3. Connect the repository `FarmerTao/EyeLevel`. Authorize Render if GitHub asks. Leave the branch as `main`. Render reads `render.yaml`.
+4. Click **Apply**. Wait until the `eyelevel` web service is **Live**. The first Docker build installs the Python package.
+5. Copy the service URL at the top of the service page. It looks like `https://eyelevel.onrender.com` (Render may add a suffix). No trailing slash.
+6. In this repo, edit `docs/config.js` so it contains exactly:
+
+   ```js
+   window.EYELEVEL_API_BASE = "https://eyelevel.onrender.com";
+   ```
+
+   Use the URL you copied.
+7. Commit that file and push to `main`. The Pages workflow deploys `docs/`.
+8. Open <https://farmertao.github.io/EyeLevel/>, paste a product URL, and press Enter. The first request after the service has been idle can take about a minute while Render wakes it. The report then renders under the box.
+
+Local container, with the React build:
 
 ```bash
 docker build -t eyelevel .
 docker run --rm -p 8742:8742 eyelevel
 ```
 
-Without Docker, build `web/dist` and run the app under a process manager:
+API-only image, the one Render builds:
+
+```bash
+docker build -f Dockerfile.api -t eyelevel-api .
+docker run --rm -p 8742:8742 -e PORT=8742 eyelevel-api
+```
+
+Without Docker:
 
 ```bash
 uvicorn eyelevel.api:app --host 0.0.0.0 --port 8742
 ```
-
-Put a reverse proxy in front of it and limit who can call `/api/audit`. A single audit can take tens of seconds, so the proxy timeout needs enough headroom.
 
 ## Scores
 

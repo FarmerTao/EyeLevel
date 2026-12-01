@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip" href="#report">Read a saved report</a>
+    <a class="skip" href="#url">Analyze a product URL</a>
     <header class="bar">
       <div class="wrap bar-row">
         <a class="mark" href="./">EyeLevel</a>
@@ -35,8 +35,23 @@
           <h1 data-i18n="h1">Product-page audit for shopping agents</h1>
           <p class="lede" data-i18n="lede">EyeLevel checks whether a product page can be fetched and read by shopping and Q&amp;A agents.</p>
           <p class="fact" data-i18n="fact">The score ranks what to fix first. It is not a recommendation probability.</p>
-          <p class="note" data-i18n="note">This page is static. It opens saved JSON reports. A live fetch stays on your machine, with eyelevel audit or the local API, because a browser cannot call other sites.</p>
-          <p class="actions"><a class="button" href="#report" data-i18n="cta">Read a saved report</a></p>
+          <form class="search" id="search">
+            <label class="sr" for="url" data-i18n="urlLabel">Product URL</label>
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example/products/item" data-i18n-placeholder="urlPlaceholder" />
+            <button class="button" type="submit" id="analyze" data-i18n="analyze">Analyze</button>
+          </form>
+          <p id="search-note" class="note"></p>
+          <div id="progress" class="progress" hidden>
+            <div class="progress-bar" aria-hidden="true"><span></span></div>
+            <p id="progress-text" class="status" role="status"></p>
+          </div>
+          <p id="live-error" class="banner warn" hidden></p>
+        </div>
+      </section>
+      <section class="report-section" id="live" hidden>
+        <div class="wrap">
+          <h2 data-i18n="liveTitle">This run</h2>
+          <div id="live-body" class="sheet"></div>
         </div>
       </section>
       <section class="band" id="checks">
@@ -61,7 +76,7 @@
       <section class="report-section" id="report">
         <div class="wrap">
           <div class="row">
-            <h2 data-i18n="reportsTitle">Saved reports</h2>
+            <h2 data-i18n="reportsTitle">Example reports</h2>
             <div class="switch" id="switch" role="group" aria-label="Saved reports"></div>
           </div>
           <p id="status" class="status" data-i18n="statusLoading">Reading the report…</p>
@@ -74,6 +89,7 @@
         <p data-i18n="footer">EyeLevel layer 1. The Pages site shows saved audits only.</p>
       </div>
     </footer>
+    <script src="config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

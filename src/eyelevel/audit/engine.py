@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
@@ -40,13 +41,15 @@ def audit_url(
     fetcher=None,
     bots: list[dict] | None = None,
     lang: str = "en",
+    timeout_s: float | None = None,
 ) -> dict:
     chosen = normalize_lang(lang)
     normalized = normalize_url(url, lang=chosen)
     max_pages = max(1, min(MAX_PAGES, int(max_pages)))
     catalog = bots if bots is not None else load_bots()
     own = fetcher is None
-    client = fetcher or HttpClient()
+    deadline = time.monotonic() + timeout_s if timeout_s else None
+    client = fetcher or HttpClient(deadline=deadline)
     try:
         report = _audit(normalized, probe_ua=probe_ua, max_pages=max_pages, fetcher=client, bots=catalog)
     finally:

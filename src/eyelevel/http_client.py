@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 import socket
 import time
 from dataclasses import dataclass, field
@@ -37,11 +38,21 @@ class FetchResult:
         return self.error is None and self.status is not None and 200 <= self.status < 300
 
 
+_METADATA_HOSTS = {
+    "metadata.google.internal",
+    "metadata.goog",
+    "instance-data",
+}
+
+
 def ip_is_blocked(value: str) -> bool:
     try:
         addr = ipaddress.ip_address(value)
     except ValueError:
         return True
+    mapped = getattr(addr, "ipv4_mapped", None)
+    if mapped is not None:
+        addr = mapped
     if (
         addr.is_private
         or addr.is_loopback
@@ -54,12 +65,33 @@ def ip_is_blocked(value: str) -> bool:
     return not addr.is_global
 
 
-def _guard_host(hostname: str) -> str | None:
+def guard_url(url: str) -> str | None:
+    """Return a refusal when the URL must not be fetched. Unknown DNS is allowed through."""
+    parts = urlsplit((url or "").strip())
+    if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username or parts.password:
+        return "只接受 http 或 https 的公开页面 URL"
+    return _guard_host(parts.hostname, unresolved_ok=True)
+
+
+def _guard_host(hostname: str, unresolved_ok: bool = False) -> str | None:
     host = (hostname or "").strip().rstrip(".").lower()
     if not host:
         return "URL 没有主机名"
-    if host in {"localhost", "localhost.localdomain"} or host.endswith(".local") or host.endswith(".internal"):
+    if (
+        host in {"localhost", "localhost.localdomain"}
+        or host in _METADATA_HOSTS
+        or host.endswith(".local")
+        or host.endswith(".internal")
+        or host.endswith(".localhost")
+    ):
         return f"拒绝访问内部主机 {host}"
+    if re.fullmatch(r"\d{1,10}", host) or re.fullmatch(r"0x[0-9a-f]+", host):
+        return f"拒绝访问非公网地址 {host}"
+    if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", host):
+        try:
+            ipaddress.ip_address(host)
+        except ValueError:
+            return f"拒绝访问非公网地址 {host}"
     try:
         literal = ipaddress.ip_address(host)
     except ValueError:
@@ -69,11 +101,18 @@ def _guard_host(hostname: str) -> str | None:
             return f"拒绝访问非公网地址 {host}"
         return None
     try:
-        infos = socket.getaddrinfo(host, None)
+        previous = socket.getdefaulttimeout()
+        socket.setdefaulttimeout(5.0)
+        try:
+            infos = socket.getaddrinfo(host, None)
+        finally:
+            socket.setdefaulttimeout(previous)
     except socket.gaierror as exc:
+        if unresolved_ok:
+            return None
         return f"无法解析主机 {host}: {exc}"
     if not infos:
-        return f"无法解析主机 {host}"
+        return None if unresolved_ok else f"无法解析主机 {host}"
     for info in infos:
         ip = info[4][0]
         if ip_is_blocked(ip):
@@ -97,10 +136,17 @@ def _flatten_headers(headers: httpx.Headers) -> dict[str, str]:
 
 
 class HttpClient:
-    def __init__(self, min_interval: float = 0.35, timeout: float = 12.0, max_bytes: int = MAX_BYTES):
+    def __init__(
+        self,
+        min_interval: float = 0.35,
+        timeout: float = 12.0,
+        max_bytes: int = MAX_BYTES,
+        deadline: float | None = None,
+    ):
         self.min_interval = min_interval
         self.timeout = timeout
         self.max_bytes = max_bytes
+        self.deadline = deadline
         self._last = 0.0
         self._client = httpx.Client(
             timeout=httpx.Timeout(timeout, connect=5.0),
@@ -136,6 +182,8 @@ class HttpClient:
         rate_retries = 1
         hops = 0
         while hops <= MAX_REDIRECTS:
+            if self.deadline is not None and time.monotonic() >= self.deadline:
+                return self._error(url, current, redirects, user_agent, started, "请求超时")
             if current in seen:
                 return self._error(url, current, redirects, user_agent, started, "重定向循环")
             seen.add(current)
