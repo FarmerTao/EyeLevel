@@ -25,13 +25,35 @@ MAX_PAGES = 10
 FETCH_BUDGET = 40
 SITEMAP_DOCS = 4
 CHALLENGE_MARKERS = (
+    # Cloudflare
     "verifying your connection",
     "just a moment",
     "cf-browser-verification",
     "challenge-platform",
     "attention required",
     "/cdn-cgi/challenge",
+    # Amazon bot / CAPTCHA wall
+    "api-services-support@amazon.com",
+    "/errors/validatecaptcha",
+    "opfcaptcha",
+    "sorry! we just need to make sure you're not a robot",
+    "enter the characters you see below",
+    # DataDome
+    "geo.captcha-delivery.com",
+    "captcha-delivery.com",
+    "datadome.co/captcha",
+    # PerimeterX / HUMAN
+    "px-captcha",
+    "/_px/",
+    "window._pxappid",
+    # Imperva / Incapsula
+    "_incapsula_resource",
+    "incapsula incident id",
+    # AWS WAF
+    "awswafintegration",
+    "window.awswaf",
 )
+PRODUCT_PATH_RE = re.compile(r"/(?:products?|item|goods|p|dp)/[^/]+", re.I)
 GUARD_MARKERS = ("拒绝访问", "解析到非公网地址", "只允许 http", "URL 没有主机名")
 
 
@@ -87,14 +109,25 @@ def _local(tag: str) -> str:
 
 
 def _is_challenge(result: FetchResult) -> bool:
-    if "challenge" in (result.headers.get("cf-mitigated") or "").lower():
+    headers = {key.lower(): (value or "").lower() for key, value in (result.headers or {}).items()}
+    if "challenge" in headers.get("cf-mitigated", ""):
+        return True
+    if "protected" in headers.get("x-datadome", "") or "captcha" in headers.get("x-datadome", ""):
+        return True
+    if headers.get("x-amzn-waf-action", "") in {"challenge", "captcha"}:
+        return True
+    if headers.get("x-px-blocked") or "captcha" in headers.get("x-px-action", ""):
         return True
     if not result.text:
         return False
     if result.status not in {401, 403, 429, 503} and len(result.text) > 80_000:
         return False
     sample = result.text[:30_000].lower()
-    return any(marker in sample for marker in CHALLENGE_MARKERS)
+    if any(marker in sample for marker in CHALLENGE_MARKERS):
+        return True
+    if result.status in {403, 429, 503} and len(result.text) < 10_000 and "access denied" in sample and "reference #" in sample:
+        return True
+    return False
 
 
 def _looks_html(result: FetchResult) -> bool:
@@ -150,17 +183,27 @@ def _parse_sitemap(text: str, page_url: str) -> dict | None:
 
 
 def _product_links(html: str, base: str) -> list[str]:
-    found = []
+    primary: list[str] = []
+    secondary: list[str] = []
+    seen: set[str] = set()
     for match in re.finditer(r"""href=["']([^"'#]+)""", html or "", re.I):
         absolute = urljoin(base, match.group(1))
         path = urlsplit(absolute).path
-        if re.search(r"/products/[^/]+", path) and not path.rstrip("/").endswith("/products"):
-            clean = absolute.split("#")[0]
-            if clean not in found:
-                found.append(clean)
-        if len(found) >= 10:
+        clean_path = path.rstrip("/")
+        if clean_path.endswith(("/products", "/product", "/items", "/item", "/goods")):
+            continue
+        clean = absolute.split("#")[0]
+        if clean in seen:
+            continue
+        if re.search(r"/products?/[^/]+", path, re.I):
+            seen.add(clean)
+            primary.append(clean)
+        elif PRODUCT_PATH_RE.search(path):
+            seen.add(clean)
+            secondary.append(clean)
+        if len(primary) >= 10:
             break
-    return found
+    return (primary + secondary)[:10]
 
 
 def _title_of(html: str) -> str | None:
@@ -271,7 +314,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
                 error = f"HTML 解析失败: {exc.__class__.__name__}"
         readable = error is None and result.status is not None and 200 <= result.status < 300 and html and not challenge and facts is not None
         path = urlsplit(result.final_url or result.requested_url).path.lower()
-        is_product = bool(re.search(r"/products?/[^/]+", path))
+        is_product = bool(PRODUCT_PATH_RE.search(path))
         if facts and facts.get("products"):
             is_product = True
         state = page_state(status=result.status, error=error, challenge=challenge, html=html, readable=readable)
@@ -330,133 +373,157 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         robots_file.parseable = False
         robots_file.error = parsed_robots.error or robots_seen
 
-    catalog_result = grab(origin + "/products.json?limit=10", BROWSER_UA, "products.json")
-    catalog_products = _shopify_catalog(catalog_result)
+    skip_secondary = seed["state"] in TRANSIENT_STATES
     signals = list((seed.get("facts") or {}).get("platform_signals") or [])
-    if catalog_products is not None:
-        signals.append("products.json")
-    platform_name = _platform_name(signals)
-
-    if not seed["is_product"]:
-        discovered = []
-        if catalog_products:
-            for product in catalog_products:
-                handle = product.get("handle")
-                if handle:
-                    discovered.append(origin + "/products/" + str(handle))
-        elif seed_result.text:
-            discovered = _product_links(seed_result.text, seed["final_url"])
-        existing = {hostpath(page["final_url"]) for page in pages}
-        for product_url in discovered:
-            if len([page for page in pages if page["is_product"]]) >= max_pages:
-                break
-            if hostpath(product_url) in existing:
-                continue
-            page = make_page(grab(product_url, BROWSER_UA, "product"))
-            pages.append(page)
-            existing.add(hostpath(page["final_url"]))
-
-    product_pages = [page for page in pages if page["is_product"]]
-    if platform_name == "shopify":
-        for page in product_pages:
-            handle = _handle(page["final_url"])
-            if not handle:
-                continue
-            product_json = grab(origin + f"/products/{handle}.json", BROWSER_UA, "product.json")
-            prices = _shopify_prices(product_json)
-            page["shopify_prices"] = prices
-            page["shopify_json_status"] = product_json.status
-
-    llms = grab(origin + "/llms.txt", BROWSER_UA, "llms.txt")
+    endpoints: list[dict] = []
+    catalog_products = None
+    llms_status = None
+    llms_error = None
     llms_excerpt = ""
-    if llms.status == 200 and llms.text and "html" not in (llms.content_type or "").lower():
-        llms_excerpt = " ".join(llms.text.split())[:240]
-        notes.append({"kind": "llms", "text": f"/llms.txt 返回 200。开头：{llms_excerpt}"})
-    else:
-        notes.append({"kind": "llms", "text": f"/llms.txt 返回 {llms.status or llms.error}。这只是信息，不计分，也不代表站点是否对代理友好。"})
+    ucp = None
+    ucp_status = None
 
-    ucp_result = grab(origin + "/.well-known/ucp", BROWSER_UA, "ucp")
-    ucp = _parse_ucp(ucp_result)
-    if ucp:
-        notes.append({"kind": "ucp", "text": f"抓到 /.well-known/ucp，version={ucp.get('version') or '未知'}，services={', '.join(ucp.get('services') or []) or '无'}。这只说明该 URL 返回了这份清单。"})
-    elif platform_name == "shopify":
-        notes.append({"kind": "ucp", "text": f"/.well-known/ucp 返回 {ucp_result.status or ucp_result.error}。这不能说明商店是否加入 Shopify Catalog，只能说明这个地址没有返回 UCP 清单。"})
+    if not skip_secondary:
+        catalog_result = grab(origin + "/products.json?limit=10", BROWSER_UA, "products.json")
+        catalog_products = _shopify_catalog(catalog_result)
+        if catalog_products is not None:
+            signals.append("products.json")
+        platform_name = _platform_name(signals)
 
-    endpoints = [
-        {
-            "name": "products.json",
-            "url": origin + "/products.json?limit=10",
-            "status": catalog_result.status,
-            "error": catalog_result.error,
-            "sample": _catalog_sample(catalog_products),
-        }
-    ]
-    if platform_name == "shopify":
-        if catalog_products is None:
-            extra_issues.append(
-                {
-                    "id": "platform.products_json",
-                    "severity": "medium",
-                    "category": "discovery",
-                    "title": "Shopify 店面的 /products.json 没有返回商品列表",
-                    "evidence": f"HTTP {catalog_result.status or catalog_result.error}",
-                    "why": "很多抓取会试这个公开目录。它不是 Shopify Catalog，也不是后台 API。打不开只说明这个公开接口不可用。",
-                    "fix": "如果是密码页或应用拦截，确认你是否真的想对未登录请求隐藏目录。Shopify Catalog 的资格要在后台看，不能从这里推断。",
-                    "heuristic": False,
-                    "page_url": origin + "/products.json?limit=10",
-                }
-            )
+        if not seed["is_product"]:
+            discovered = []
+            if catalog_products:
+                for product in catalog_products:
+                    handle = product.get("handle")
+                    if handle:
+                        discovered.append(origin + "/products/" + str(handle))
+            elif seed_result.text:
+                discovered = _product_links(seed_result.text, seed["final_url"])
+            existing = {hostpath(page["final_url"]) for page in pages}
+            for product_url in discovered:
+                if len([page for page in pages if page["is_product"]]) >= max_pages:
+                    break
+                if hostpath(product_url) in existing:
+                    continue
+                page = make_page(grab(product_url, BROWSER_UA, "product"))
+                pages.append(page)
+                existing.add(hostpath(page["final_url"]))
+
+        product_pages = [page for page in pages if page["is_product"]]
+        if platform_name == "shopify":
+            for page in product_pages:
+                handle = _handle(page["final_url"])
+                if not handle:
+                    continue
+                product_json = grab(origin + f"/products/{handle}.json", BROWSER_UA, "product.json")
+                prices = _shopify_prices(product_json)
+                page["shopify_prices"] = prices
+                page["shopify_json_status"] = product_json.status
+
+        llms = grab(origin + "/llms.txt", BROWSER_UA, "llms.txt")
+        llms_status = llms.status
+        llms_error = llms.error
+        if llms.status == 200 and llms.text and "html" not in (llms.content_type or "").lower():
+            llms_excerpt = " ".join(llms.text.split())[:240]
+            notes.append({"kind": "llms", "text": f"/llms.txt 返回 200。开头：{llms_excerpt}"})
         else:
-            sample = endpoints[0]["sample"] or {}
-            notes.append({"kind": "shopify", "text": f"/products.json 返回 {sample.get('count', 0)} 个商品（本次 limit=10）。第一个：{sample.get('title') or '无标题'}。"})
-            if sample.get("count") and not sample.get("has_sku"):
+            notes.append({"kind": "llms", "text": f"/llms.txt 返回 {llms.status or llms.error}。这只是信息，不计分，也不代表站点是否对代理友好。"})
+
+        ucp_result = grab(origin + "/.well-known/ucp", BROWSER_UA, "ucp")
+        ucp_status = ucp_result.status
+        ucp = _parse_ucp(ucp_result)
+        if ucp:
+            notes.append({"kind": "ucp", "text": f"抓到 /.well-known/ucp，version={ucp.get('version') or '未知'}，services={', '.join(ucp.get('services') or []) or '无'}。这只说明该 URL 返回了这份清单。"})
+        elif platform_name == "shopify":
+            notes.append({"kind": "ucp", "text": f"/.well-known/ucp 返回 {ucp_result.status or ucp_result.error}。这不能说明商店是否加入 Shopify Catalog，只能说明这个地址没有返回 UCP 清单。"})
+
+        endpoints = [
+            {
+                "name": "products.json",
+                "url": origin + "/products.json?limit=10",
+                "status": catalog_result.status,
+                "error": catalog_result.error,
+                "sample": _catalog_sample(catalog_products),
+            }
+        ]
+        if platform_name == "shopify":
+            if catalog_products is None:
                 extra_issues.append(
                     {
-                        "id": "platform.products_json_sku",
-                        "severity": "low",
-                        "category": "structured_data",
-                        "title": "抽样的 products.json 变体没有 sku",
-                        "evidence": f"第一个商品 {sample.get('title')} 的变体 sku 为空。抽样范围是本次返回的 {sample.get('count')} 个商品。",
-                        "why": "公开 JSON 里的 sku 常被用来和页面、feed 对齐。",
-                        "fix": "在 Shopify 变体上填写 SKU。",
+                        "id": "platform.products_json",
+                        "severity": "medium",
+                        "category": "discovery",
+                        "title": "Shopify 店面的 /products.json 没有返回商品列表",
+                        "evidence": f"HTTP {catalog_result.status or catalog_result.error}",
+                        "why": "很多抓取会试这个公开目录。它不是 Shopify Catalog，也不是后台 API。打不开只说明这个公开接口不可用。",
+                        "fix": "如果是密码页或应用拦截，确认你是否真的想对未登录请求隐藏目录。Shopify Catalog 的资格要在后台看，不能从这里推断。",
                         "heuristic": False,
                         "page_url": origin + "/products.json?limit=10",
                     }
                 )
+            else:
+                sample = endpoints[0]["sample"] or {}
+                notes.append({"kind": "shopify", "text": f"/products.json 返回 {sample.get('count', 0)} 个商品（本次 limit=10）。第一个：{sample.get('title') or '无标题'}。"})
+                if sample.get("count") and not sample.get("has_sku"):
+                    extra_issues.append(
+                        {
+                            "id": "platform.products_json_sku",
+                            "severity": "low",
+                            "category": "structured_data",
+                            "title": "抽样的 products.json 变体没有 sku",
+                            "evidence": f"第一个商品 {sample.get('title')} 的变体 sku 为空。抽样范围是本次返回的 {sample.get('count')} 个商品。",
+                            "why": "公开 JSON 里的 sku 常被用来和页面、feed 对齐。",
+                            "fix": "在 Shopify 变体上填写 SKU。",
+                            "heuristic": False,
+                            "page_url": origin + "/products.json?limit=10",
+                        }
+                    )
+    else:
+        platform_name = _platform_name(signals)
+        product_pages = [page for page in pages if page["is_product"]]
+        notes.append({"kind": "fetch", "text": "主页面没有成功返回，已跳过 sitemap 和附加端点请求，避免重复触发限流。"})
+
+    if seed["readable"] and not product_pages:
+        notes.append({"kind": "page", "text": "这个页面看起来不像商品详情页，缺少 Product 标记不一定说明站点有问题。"})
 
     matched: dict[str, dict] = {}
     sitemap_notes = []
     sitemap_found = False
     truncated = False
     scanned = 0
-    queue = list(robots_file.sitemaps)
-    if not queue:
-        queue = [origin + "/sitemap.xml"]
-    seen_maps: set[str] = set()
-    fetched_maps = 0
-    while queue and fetched_maps < SITEMAP_DOCS and budget["left"] > 0:
-        sitemap_url = queue.pop(0)
-        if sitemap_url in seen_maps:
-            continue
-        seen_maps.add(sitemap_url)
-        result = grab(sitemap_url, BROWSER_UA, "sitemap")
-        fetched_maps += 1
-        parsed = _parse_sitemap(result.text, result.final_url or sitemap_url) if result.status == 200 else None
-        if not parsed:
-            sitemap_notes.append(f"{sitemap_url} → HTTP {result.status or result.error}")
-            continue
-        sitemap_found = True
-        if parsed["kind"] == "index":
-            sitemap_notes.append(f"{sitemap_url} 是索引，含 {len(parsed['children'])} 个子地址")
-            for child in parsed["children"]:
-                if child not in seen_maps:
-                    queue.append(child)
-        else:
-            scanned += len(parsed["locs"])
-            truncated = truncated or parsed["truncated"]
-            sitemap_notes.append(f"{sitemap_url} 是 urlset，读到 {len(parsed['locs'])} 个 URL")
-            for loc in parsed["locs"]:
-                matched[hostpath(loc["loc"])] = {"lastmod": loc.get("lastmod"), "sitemap": sitemap_url, "loc": loc["loc"]}
+    sitemap_incomplete = False
+    if not skip_secondary:
+        queue = list(robots_file.sitemaps)
+        if not queue:
+            queue = [origin + "/sitemap.xml"]
+        seen_maps: set[str] = set()
+        fetched_maps = 0
+        while queue and fetched_maps < SITEMAP_DOCS and budget["left"] > 0:
+            sitemap_url = queue.pop(0)
+            if sitemap_url in seen_maps:
+                continue
+            seen_maps.add(sitemap_url)
+            result = grab(sitemap_url, BROWSER_UA, "sitemap")
+            fetched_maps += 1
+            parsed = _parse_sitemap(result.text, result.final_url or sitemap_url) if result.status == 200 else None
+            if not parsed:
+                sitemap_notes.append(f"{sitemap_url} → HTTP {result.status or result.error}")
+                continue
+            sitemap_found = True
+            if parsed["kind"] == "index":
+                sitemap_notes.append(f"{sitemap_url} 是索引，含 {len(parsed['children'])} 个子地址")
+                # Prioritize product sitemaps before blog/page shards when only a slice is fetched.
+                prioritized = sorted(parsed["children"], key=lambda item: (0 if "product" in item.lower() else 1))
+                for child in prioritized:
+                    if child not in seen_maps:
+                        queue.append(child)
+            else:
+                scanned += len(parsed["locs"])
+                truncated = truncated or parsed["truncated"]
+                sitemap_notes.append(f"{sitemap_url} 是 urlset，读到 {len(parsed['locs'])} 个 URL")
+                for loc in parsed["locs"]:
+                    matched[hostpath(loc["loc"])] = {"lastmod": loc.get("lastmod"), "sitemap": sitemap_url, "loc": loc["loc"]}
+        sitemap_incomplete = bool(truncated or any(item not in seen_maps for item in queue))
 
     readable_products = [page for page in pages if page["readable"] and page["is_product"]]
     if readable_products:
@@ -566,8 +633,10 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
             "sitemap_evidence": "；".join(sitemap_notes) if sitemap_notes else "没有抓到可解析的 sitemap",
             "sitemap_url": (robots_file.sitemaps or [origin + "/sitemap.xml"])[0],
             "truncated": truncated,
+            "incomplete": sitemap_incomplete,
+            "skipped": skip_secondary,
             "urls_scanned": scanned,
-            "llms_txt": {"url": origin + "/llms.txt", "status": llms.status, "excerpt": llms_excerpt, "error": llms.error},
+            "llms_txt": {"url": origin + "/llms.txt", "status": llms_status, "excerpt": llms_excerpt, "error": llms_error},
         },
         "probe": probe,
         "notes": notes,
@@ -580,7 +649,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         "分数只根据这次抓到并解析出的内容计算。",
         "Shopify Catalog 是否开通，不能从店面 HTML 看出来。",
         "厂商小节只引用已核对的官方文档。Feed 文件和结账 API 没有在这次商品页审计里调用。",
-        f"sitemap 本次最多抓取 {SITEMAP_DOCS} 个文件，扫描到 {scanned} 个 URL。" + (" 结果被截断。" if truncated else ""),
+        f"sitemap 本次最多抓取 {SITEMAP_DOCS} 个文件，扫描到 {scanned} 个 URL。" + (" 结果被截断。" if sitemap_incomplete else ""),
     ]
     if probe_ua:
         limitations.append(PROBE_DISCLAIMER)
@@ -614,6 +683,8 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
             "sitemaps_fetched": sitemap_notes,
             "urls_scanned": scanned,
             "truncated": truncated,
+            "incomplete": sitemap_incomplete,
+            "skipped": skip_secondary,
             "sitemap_found": sitemap_found,
             "matches": [
                 {"url": target, "lastmod": (matched.get(hostpath(target)) or {}).get("lastmod"), "sitemap": (matched.get(hostpath(target)) or {}).get("sitemap")}
@@ -627,7 +698,7 @@ def _audit(url: str, *, probe_ua: bool, max_pages: int, fetcher, bots: list[dict
         "fetches": fetches,
         "page_count": len(pages),
         "product_page_count": len(product_pages),
-        "vendors": build_vendors(_vendor_snapshot(score_pages[0] if score_pages else {}, ctx, ucp, ucp_result.status)),
+        "vendors": build_vendors(_vendor_snapshot(score_pages[0] if score_pages else {}, ctx, ucp, ucp_status)),
     }
 
 

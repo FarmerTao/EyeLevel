@@ -265,6 +265,10 @@ button { font: inherit; color: inherit; }
 .search .button { min-height: 76px; padding: 0 32px; font-size: 18px; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; }
 .chips-label { margin-right: 4px; color: var(--p-muted); font-size: 14px; }
+.search-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin-top: 14px; font-size: 13px; color: var(--p-muted); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--p-ink); cursor: pointer; user-select: none; }
+.toggle input { width: 15px; height: 15px; margin: 0; accent-color: var(--p-accent); cursor: pointer; }
+.opt-hint { color: var(--p-faint); font-size: 12px; }
 .note { margin: 16px auto 0; max-width: 40rem; color: var(--p-muted); font-size: 15px; }
 .progress { max-width: 640px; margin: 20px auto 0; }
 .progress-bar { height: 3px; background: var(--p-line); overflow: hidden; }
@@ -287,6 +291,7 @@ button { font: inherit; color: inherit; }
 .has-report .search .button { min-height: 56px; padding: 0 28px; font-size: 16px; }
 .has-report .chips { justify-content: flex-start; margin-top: 12px; }
 .has-report .chips .pill { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+.has-report .search-opts { justify-content: flex-start; margin-top: 10px; }
 .has-report .note { max-width: none; margin: 10px 0 0; font-size: 14px; }
 .has-report .progress { max-width: none; margin: 14px 0 0; }
 .has-report .progress-meta { justify-content: flex-start; }
@@ -315,14 +320,38 @@ button { font: inherit; color: inherit; }
 .summary {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
-  grid-template-areas: "gauge head" "gauge rest";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "gauge head" "gauge rest" "stages stages";
+  grid-template-rows: auto auto auto;
   column-gap: 28px;
   padding: 24px;
 }
 .summary-gauge { grid-area: gauge; align-self: center; }
 .summary-head { grid-area: head; min-width: 0; }
 .summary-rest { grid-area: rest; min-width: 0; }
+.summary-stages { grid-area: stages; min-width: 0; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--p-line); }
+.verdict-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.verdict-row .tag { margin-bottom: 0; }
+.verdict-headline { margin: 10px 0 0; color: var(--p-ink); font-size: 15px; line-height: 1.5; }
+.info-note { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--p-line-strong); border-radius: var(--radius); background: var(--p-sunken); color: var(--p-muted); font-size: 13px; }
+.cli-retry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--p-line-strong); border-radius: var(--radius); background: var(--p-deep); }
+.cli-retry-text { display: grid; gap: 4px; min-width: 0; flex: 1 1 260px; }
+.cli-retry-label { color: var(--p-muted); font-size: 13px; }
+.cli-retry code { color: var(--p-accent); font: 12px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.diag-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.diag-stage { display: grid; align-content: start; gap: 6px; padding: 12px 14px; border: 1px solid var(--p-line); border-radius: var(--radius); background: var(--p-sunken); }
+.diag-stage.pass { border-color: var(--p-good-line); }
+.diag-stage.warn { border-color: var(--p-warn-line); }
+.diag-stage.fail { border-color: var(--p-fail-line); background: var(--p-fail-bg); }
+.diag-stage.unknown { border-style: dashed; }
+.diag-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.diag-stage-q { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--p-ink); }
+.diag-stage-s { font: 500 11px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+:lang(zh) .diag-stage-s { font-family: var(--font-text); font-size: 12px; letter-spacing: 0; }
+.diag-stage.pass .diag-stage-s { color: var(--p-good); }
+.diag-stage.warn .diag-stage-s { color: var(--p-warn); }
+.diag-stage.fail .diag-stage-s { color: var(--p-fail); }
+.diag-stage.unknown .diag-stage-s { color: var(--p-muted); }
+.diag-stage-why { margin: 0; color: var(--p-muted); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
 .gauge { display: block; width: 160px; height: 160px; }
 .gauge-track { stroke: var(--p-line); }
 .gauge-value { stroke: var(--p-good); }
@@ -509,6 +538,14 @@ a.url-line:hover { color: var(--p-accent); text-decoration: underline; }
 .limits details[open] summary .chev { transform: none; }
 .limits summary:hover { background: var(--p-raised); }
 .limits ul { display: grid; gap: 6px; margin: 0; padding: 0 20px 18px 46px; color: var(--p-muted); font-size: 14px; }
+.jsonld-body { padding: 0 20px 18px; }
+.jsonld-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
+.jsonld-note { margin: 0; color: var(--p-muted); font-size: 13px; }
+.jsonld-code { margin: 0; padding: 14px 16px; max-height: 360px; overflow: auto; background: var(--p-deep); border: 1px solid var(--p-line); border-radius: var(--radius); color: var(--p-ink); font: 12px/1.65 var(--font-mono); white-space: pre; }
+.crawler.warn { border-color: var(--p-warn-line); background: var(--p-warn-bg); }
+.crawler .probe-stat { grid-column: 2; color: var(--p-ink); font: 12px/1.4 var(--font-mono); }
+.crawler.blocked .probe-stat { color: var(--p-fail); }
+.crawler.warn .probe-stat { color: var(--p-warn); }
 
 /* Motion: the hero enters once; a new report rises in and its bars fill. */
 [data-enter] { animation: enter 480ms ease both; }
@@ -775,7 +812,8 @@ a.pill, a.button { text-decoration: none; }
   .search input, .search .button { width: 100%; min-height: 60px; font-size: 18px; }
   .has-report .search input, .has-report .search .button { min-height: 52px; font-size: 16px; }
   .panel { padding: 16px; }
-  .summary { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "gauge head" "rest rest"; column-gap: 16px; padding: 16px; }
+  .summary { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "gauge head" "rest rest" "stages stages"; column-gap: 16px; padding: 16px; }
+  .diag-stages { grid-template-columns: minmax(0, 1fr); }
   .gauge { width: 88px; height: 88px; }
   .summary-title { font-size: 19px; }
   .cat-row { grid-template-columns: 16px minmax(0, 1fr) 64px 2.2em 16px; gap: 10px; }

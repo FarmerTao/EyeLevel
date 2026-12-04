@@ -14,7 +14,7 @@
     <title>EyeLevel</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=2026-12-01" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-04" />
   </head>
   <body>
     <a class="skip" href="#url" data-i18n="skip">Analyze a product URL</a>
@@ -43,6 +43,13 @@
             <button class="button" type="submit" id="analyze" data-i18n="analyze">Analyze</button>
           </form>
           <div class="chips" id="chips" role="group"></div>
+          <div class="search-opts">
+            <label class="toggle" for="probe-ua">
+              <input id="probe-ua" type="checkbox" />
+              <span data-i18n="probeOpt">Probe AI crawler UAs</span>
+            </label>
+            <span class="opt-hint" data-i18n="probeHint">Also tests crawler UA strings from this server (indicative only)</span>
+          </div>
           <p id="search-note" class="note" hidden></p>
           <div id="progress" class="progress" hidden>
             <div class="progress-bar" aria-hidden="true"><span></span></div>
@@ -309,6 +316,6 @@ low · info     2 · 1</pre>
     </footer>
     <noscript><p class="noscript">EyeLevel needs JavaScript to run an audit.</p></noscript>
     <script src="config.js"></script>
-    <script src="app.js?v=2026-12-02"></script>
+    <script src="app.js?v=2026-12-04"></script>
   </body>
 </html>

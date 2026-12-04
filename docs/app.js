@@ -30,6 +30,12 @@ const COPY = {
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "Analyze",
     analyzing: "Analyzing…",
+    probeOpt: "Probe AI crawler UAs",
+    probeHint: "Also tests crawler UA strings from this server (indicative only)",
+    probeTitle: "Crawler UA probe (indicative)",
+    probeChallenge: "Challenge",
+    probeOk: "OK",
+    probeBlocked: "Blocked",
     logitech: "Logitech MX Master 3S",
     "native-union": "Native Union case",
     examples: "Examples",
@@ -46,8 +52,20 @@ const COPY = {
     errNetwork: "Could not reach the audit service.",
     errExample: "Could not read that example.",
     scoreCaption: "Optimization priority, not a recommendation probability.",
+    scoreInconclusive: "Score withheld: the product page was not read in this run.",
     scoreAria: "Overall score {score} out of 100",
     reportReady: "Report ready. Overall score {score} out of 100.",
+    reportInconclusive: "Audit finished: inconclusive.",
+    verdictReady: "Ready",
+    verdictNeedsWork: "Needs work",
+    verdictBlocked: "Blocked",
+    verdictInconclusive: "Inconclusive",
+    notProductNote: "This page does not look like a product detail page; missing Product markup may be expected.",
+    cliRetryLabel: "Run locally from your own IP if this server was rate-limited or blocked:",
+    copyCli: "Copy CLI",
+    jsonldTitle: "Suggested Product JSON-LD",
+    jsonldNote: "Filled with facts parsed from this run. Replace every REPLACE_WITH_* placeholder with real store data before publishing.",
+    copyJsonld: "Copy JSON-LD",
     exampleTag: "Example report",
     untitled: "Product page",
     httpStatus: "HTTP {status}",
@@ -163,6 +181,12 @@ const COPY = {
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "分析",
     analyzing: "正在分析…",
+    probeOpt: "同时用 AI 爬虫 UA 实测探测",
+    probeHint: "从当前服务器模拟各家爬虫 UA 额外发请求（仅供参考，不同于官方 IP）",
+    probeTitle: "AI 爬虫 UA 实测探测（仅供参考）",
+    probeChallenge: "人机挑战页",
+    probeOk: "正常返回",
+    probeBlocked: "被拦截",
     logitech: "罗技 MX Master 3S",
     "native-union": "Native Union 手机壳",
     examples: "示例",
@@ -179,8 +203,20 @@ const COPY = {
     errNetwork: "连不上审计服务。",
     errExample: "读不到这个示例。",
     scoreCaption: "优化优先级，不是被推荐的概率。",
+    scoreInconclusive: "本次未成功读取商品页，不以总分作为页面质量判断。",
     scoreAria: "总分 {score}，满分 100",
     reportReady: "报告已生成。总分 {score}，满分 100。",
+    reportInconclusive: "审计完成：本次无法下结论。",
+    verdictReady: "已就绪",
+    verdictNeedsWork: "需要改进",
+    verdictBlocked: "被挡住",
+    verdictInconclusive: "无法下结论",
+    notProductNote: "这个页面看起来不像商品详情页，缺少 Product 结构化标记不一定代表站点有问题。",
+    cliRetryLabel: "如果店铺限制了当前审计服务器的机房 IP，可以在本地网络执行命令复测：",
+    copyCli: "复制命令",
+    jsonldTitle: "建议补充的 Product JSON-LD 骨架",
+    jsonldNote: "已自动填入本次抓到的商品字段，上线前请把所有 REPLACE_WITH_* 占位符替换为真实数据。",
+    copyJsonld: "复制 JSON-LD",
     exampleTag: "示例报告",
     untitled: "商品页",
     httpStatus: "HTTP {status}",
@@ -292,6 +328,7 @@ const COPY = {
 
 const form = document.querySelector("#search");
 const urlInput = document.querySelector("#url");
+const probeInput = document.querySelector("#probe-ua");
 const analyzeButton = document.querySelector("#analyze");
 const noteEl = document.querySelector("#search-note");
 const progressEl = document.querySelector("#progress");
@@ -420,8 +457,13 @@ function setTitle() {
     return;
   }
   const parts = [];
-  const score = overallScore(report);
-  if (score != null) parts.push(String(score));
+  const diag = report.diagnosis || null;
+  if (diag && diag.verdict === "inconclusive") {
+    parts.push(diag.label || t("verdictInconclusive"));
+  } else {
+    const score = overallScore(report);
+    if (score != null) parts.push(String(score));
+  }
   const host = hostOf(reportUrl(report));
   if (host) parts.push(host);
   document.title = parts.length ? parts.join(" · ") + " — " + t("title") : t("title");
@@ -691,7 +733,8 @@ async function analyze(raw, options) {
   }
   if (fresh) urlInput.value = target;
   const askedLang = lang;
-  const cacheKey = askedLang + "|" + target;
+  const probeUa = Boolean(probeInput && probeInput.checked);
+  const cacheKey = askedLang + "|" + (probeUa ? "1" : "0") + "|" + target;
   // A language switch reuses an audit already made in that language; a new submit always re-runs.
   if (!fresh && liveCache.has(cacheKey)) {
     const cachedTicket = begin();
@@ -715,7 +758,7 @@ async function analyze(raw, options) {
     const response = await fetch(apiBase() + "/api/audit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: target, lang: askedLang, max_pages: 1, probe_ua: false }),
+      body: JSON.stringify({ url: target, lang: askedLang, max_pages: 1, probe_ua: probeUa }),
       signal: controller.signal,
     });
     let payload = null;
@@ -736,8 +779,10 @@ async function analyze(raw, options) {
     liveCache.set(cacheKey, payload);
     view = { kind: "live", url: target };
     render(payload, { fresh });
-    const problem = seedProblem(payload);
-    if (problem) showLiveError(problem);
+    if (!payload.diagnosis) {
+      const problem = seedProblem(payload);
+      if (problem) showLiveError(problem);
+    }
   } catch (error) {
     if (ticket !== requestId) return;
     showLiveError(timedOut ? t("errTimeout") : t("errNetwork"));
@@ -753,6 +798,10 @@ function render(data, options) {
   if (fresh) ui = freshUi();
   report = data;
   const nodes = [summaryPanel(data), issuesPanel(data), breakdownPanel(data), fieldsPanel(data), vendorsPanel(data), crawlersPanel(data)];
+  const probe = probePanel(data);
+  if (probe) nodes.push(probe);
+  const jsonld = jsonldPanel(data);
+  if (jsonld) nodes.push(jsonld);
   const limits = limitsPanel(data);
   if (limits) nodes.push(limits);
   liveBody.replaceChildren(...nodes);
@@ -764,8 +813,13 @@ function render(data, options) {
   syncNote();
   setTitle();
   if (fresh) {
-    const score = overallScore(data);
-    announce(t("reportReady", { score: score == null ? "—" : score }));
+    const diag = data.diagnosis || null;
+    if (diag && diag.verdict === "inconclusive") {
+      announce(t("reportInconclusive"));
+    } else {
+      const score = overallScore(data);
+      announce(t("reportReady", { score: score == null ? "—" : score }));
+    }
     window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
   }
 }
@@ -900,26 +954,77 @@ function evidenceText(value, data) {
   return text;
 }
 
+function verdictState(verdict) {
+  if (verdict === "ready") return "pass";
+  if (verdict === "needs_work") return "warn";
+  if (verdict === "blocked") return "fail";
+  return "unknown";
+}
+
+function verdictLabel(verdict) {
+  if (verdict === "ready") return t("verdictReady");
+  if (verdict === "needs_work") return t("verdictNeedsWork");
+  if (verdict === "blocked") return t("verdictBlocked");
+  return t("verdictInconclusive");
+}
+
 function summaryPanel(data) {
   const card = el("section", "panel summary span-2");
   card.setAttribute("aria-labelledby", "summary-title");
-  const score = overallScore(data);
+  const diag = data.diagnosis || null;
+  const inconclusive = Boolean(diag && diag.verdict === "inconclusive");
+  const score = inconclusive ? null : overallScore(data);
   const gauge = el("div", "summary-gauge");
   gauge.append(ring(score));
   const head = el("div", "summary-head");
-  if (view && view.kind !== "live") head.append(el("span", "tag", t("exampleTag")));
+  const verdictRow = el("div", "verdict-row");
+  if (diag) verdictRow.append(statusPill(verdictState(diag.verdict), diag.label || verdictLabel(diag.verdict)));
+  if (view && view.kind !== "live") verdictRow.append(el("span", "tag", t("exampleTag")));
+  if (verdictRow.children.length) head.append(verdictRow);
   const url = reportUrl(data);
-  const title = String(firstPage(data).title || "").trim();
+  const page = firstPage(data);
+  const title = String(page.title || "").trim();
   const heading = el("h2", "summary-title", title || hostOf(url) || t("untitled"));
   heading.id = "summary-title";
   head.append(heading);
   if (url) head.append(externalLink(url, "url-line"));
+  if (diag && diag.headline) head.append(el("p", "verdict-headline", diag.headline));
   const rest = el("div", "summary-rest");
-  rest.append(severityCounts(data.issues || []));
+  if (page.readable && page.is_product === false && !(data.product_page_count > 0)) {
+    rest.append(el("p", "info-note", t("notProductNote")));
+  }
+  if (diag && (diag.verdict === "inconclusive" || diag.verdict === "blocked") && url) {
+    const cliCmd = "eyelevel audit " + JSON.stringify(url) + (lang === "zh" ? " --lang zh" : "");
+    const retry = el("div", "cli-retry");
+    const textBox = el("div", "cli-retry-text");
+    textBox.append(el("span", "cli-retry-label", t("cliRetryLabel")), el("code", "", cliCmd));
+    const copyCli = pillButton(t("copyCli"), "", "copy");
+    copyCli.addEventListener("click", () => copyText(cliCmd, copyCli, "copyCli"));
+    retry.append(textBox, copyCli);
+    rest.append(retry);
+  }
+  if (!inconclusive) rest.append(severityCounts(data.issues || []));
   const meta = metaLine(data);
   if (meta) rest.append(meta);
-  rest.append(el("p", "caption", t("scoreCaption")), reportActions(data));
+  rest.append(el("p", "caption", t(inconclusive ? "scoreInconclusive" : "scoreCaption")), reportActions(data));
   card.append(gauge, head, rest);
+  if (diag && Array.isArray(diag.stages) && diag.stages.length) {
+    const wrap = el("div", "summary-stages");
+    const stagesList = el("ol", "diag-stages");
+    for (const stage of diag.stages) {
+      const state = ["pass", "warn", "fail", "unknown"].includes(stage.status) ? stage.status : "unknown";
+      const item = el("li", "diag-stage " + state);
+      const top = el("div", "diag-stage-head");
+      const q = el("span", "diag-stage-q");
+      q.append(icon(state), el("span", "", stage.question || stage.id || ""));
+      top.append(q, el("span", "diag-stage-s", stage.status_label || t(state)));
+      item.append(top);
+      if (stage.summary) item.append(el("p", "diag-stage-why", stage.summary));
+      stagesList.append(item);
+    }
+    wrap.append(stagesList);
+    card.append(wrap);
+  }
   return card;
 }
 
@@ -978,7 +1083,7 @@ function reportActions(data) {
   return row;
 }
 
-async function copyText(text, button) {
+async function copyText(text, button, restoreKey) {
   let ok = false;
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -1000,7 +1105,7 @@ async function copyText(text, button) {
     area.remove();
     button.focus();
   }
-  flash(button, t(ok ? "copied" : "copyFailed"), "copyMd");
+  flash(button, t(ok ? "copied" : "copyFailed"), restoreKey || "copyMd");
 }
 
 function flash(button, text, key) {
@@ -1382,6 +1487,62 @@ function matrixRows(data) {
     }
   }
   return rows;
+}
+
+function probePanel(data) {
+  const probe = data.probe;
+  const results = (probe && probe.results) || [];
+  if (!results.length) return null;
+  const card = panel("probe", t("probeTitle"), { wide: true, count: String(results.length) });
+  const grid = el("ul", "crawler-grid");
+  for (const row of results) {
+    const ok = Boolean(row.status && row.status < 400 && !row.challenge && !row.error);
+    const state = row.error ? "unknown" : ok ? "allowed" : "blocked";
+    const item = el("li", "crawler " + state + (row.affects_score === false ? " minor" : ""));
+    item.append(icon(state), el("span", "tok", row.id || ""));
+    const sub = [row.operator, purposeLabel(row.purpose)].filter(Boolean).join(" · ");
+    if (sub) item.append(el("span", "sub", sub));
+    let stat = row.error ? String(row.error) : "HTTP " + row.status;
+    if (row.challenge) stat += " · " + t("probeChallenge");
+    if (row.elapsed_ms != null) stat += " · " + row.elapsed_ms + " ms";
+    item.append(el("span", "probe-stat", stat));
+    grid.append(item);
+  }
+  card.append(grid);
+  if (probe.disclaimer) card.append(el("p", "footnote", probe.disclaimer));
+  return card;
+}
+
+function jsonldPanel(data) {
+  const snippet = String(data.suggested_jsonld || "").trim();
+  if (!snippet) return null;
+  const card = el("section", "panel limits span-2");
+  const details = el("details", "");
+  const missingProduct = (data.issues || []).some((issue) => issue.id === "structured.product");
+  details.open = ui.open.has("jsonld") || (missingProduct && !ui.open.has("jsonld:closed"));
+  details.addEventListener("toggle", () => {
+    if (details.open) {
+      ui.open.add("jsonld");
+      ui.open.delete("jsonld:closed");
+    } else {
+      ui.open.delete("jsonld");
+      ui.open.add("jsonld:closed");
+    }
+  });
+  const summary = el("summary", "");
+  summary.append(chevron(), el("span", "", t("jsonldTitle")));
+  const body = el("div", "jsonld-body");
+  const bar = el("div", "jsonld-bar");
+  bar.append(el("p", "jsonld-note", t("jsonldNote")));
+  const copy = pillButton(t("copyJsonld"), "", "copy");
+  copy.addEventListener("click", () => copyText(snippet, copy, "copyJsonld"));
+  bar.append(copy);
+  const pre = el("pre", "jsonld-code");
+  pre.append(el("code", "", snippet));
+  body.append(bar, pre);
+  details.append(summary, body);
+  card.append(details);
+  return card;
 }
 
 function limitsPanel(data) {

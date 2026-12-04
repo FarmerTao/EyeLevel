@@ -289,3 +289,168 @@ def test_stage_of_and_markdown_insert():
     text = insert_diagnosis("# Title\n\nintro\n\n## Scores\n\nx\n", diagnosis)
     assert text.index("## Diagnosis") < text.index("## Scores")
     assert insert_diagnosis("no headings", diagnosis).endswith("Nothing to fix first in this run.\n\n")
+
+
+def test_jsonld_id_references_resolved():
+    from eyelevel.audit.structured import flatten_offers, parse_structured
+
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@id": "https://shop.example/#brand", "@type": "Brand", "name": "Acme"},
+            {"@id": "https://shop.example/#img", "@type": "ImageObject", "url": "https://shop.example/p.jpg"},
+            {"@id": "https://shop.example/#ship", "@type": "OfferShippingDetails"},
+            {"@id": "https://shop.example/#ret", "@type": "MerchantReturnPolicy", "merchantReturnDays": 30},
+            {
+                "@id": "https://shop.example/#offer",
+                "@type": "Offer",
+                "price": "49.00",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "shippingDetails": {"@id": "https://shop.example/#ship"},
+                "hasMerchantReturnPolicy": {"@id": "https://shop.example/#ret"},
+            },
+            {
+                "@id": "https://shop.example/#v1",
+                "@type": "Product",
+                "name": "Acme Case Black",
+                "sku": "AC-BLK",
+                "offers": {"@id": "https://shop.example/#offer"},
+            },
+            {
+                "@id": "https://shop.example/#group",
+                "@type": "ProductGroup",
+                "name": "Acme Case",
+                "brand": {"@id": "https://shop.example/#brand"},
+                "image": {"@id": "https://shop.example/#img"},
+                "hasVariant": [{"@id": "https://shop.example/#v1"}],
+            },
+        ],
+    }
+    parsed = parse_structured(f'<script type="application/ld+json">{json.dumps(graph)}</script>')
+    assert len(parsed["products"]) == 1
+    product = parsed["products"][0]
+    assert product["brand"] == "Acme"
+    assert product["images"] == ["https://shop.example/p.jpg"]
+    assert len(product["variants"]) == 1
+    offers = flatten_offers(parsed["products"])
+    assert len(offers) == 1
+    assert offers[0]["price"] == "49.00"
+    assert offers[0]["shipping"] is True
+    assert offers[0]["returns"] is True
+
+
+def test_waf_challenges_beyond_cloudflare():
+    cases = [
+        result(URL, "<html><body>Sorry! We just need to make sure you're not a robot. api-services-support@amazon.com</body></html>", status=503),
+        result(URL, "<html><body>blocked</body></html>", status=403, headers={"x-datadome": "protected"}),
+        result(URL, "<html><body><div id='px-captcha'></div></body></html>", status=403),
+        result(URL, "<html><body>blocked</body></html>", status=403, headers={"x-amzn-waf-action": "challenge"}),
+        result(URL, "<html><title>Access Denied</title><body>Access Denied Reference #18.9f2a11</body></html>", status=403),
+    ]
+    for response in cases:
+        routes = shop_routes()
+        routes[URL] = response
+        report = run(routes)
+        assert report["pages"][0]["state"] == "challenge"
+        assert report["diagnosis"]["verdict"] == "blocked"
+        assert han_strings(report) == []
+
+
+def test_rate_limit_skips_secondary_fetches():
+    routes = shop_routes()
+    routes[URL] = result(URL, "Too many requests", status=429, content_type="text/plain")
+    fetcher = MapFetcher(routes)
+    report = audit_url(URL, fetcher=fetcher, lang="en")
+    fetched_urls = [u for u, _ in fetcher.calls]
+    assert URL in fetched_urls
+    assert ROBOTS_URL in fetched_urls
+    assert not any("sitemap.xml" in u or "products.json" in u or "llms.txt" in u for u in fetched_urls)
+    assert not any(issue["id"] == "discovery.sitemap" for issue in report["issues"])
+    assert han_strings(report) == []
+
+
+def test_sitemap_prioritizes_product_shards_and_incomplete_does_not_penalize():
+    # 1) Product shard listed last in index is prioritized first and found.
+    index_xml = (
+        '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<sitemap><loc>https://shop.example/sitemap-blog-{i}.xml</loc></sitemap>" for i in range(1, 6))
+        + "<sitemap><loc>https://shop.example/sitemap-products-1.xml</loc></sitemap>"
+        + "</sitemapindex>"
+    )
+    blog_xml = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://shop.example/blog/1</loc></url></urlset>'
+    prod_xml = f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc><lastmod>2026-12-01</lastmod></url></urlset>'
+    routes = shop_routes()
+    routes["https://shop.example/sitemap.xml"] = result("https://shop.example/sitemap.xml", index_xml, content_type="application/xml")
+    for i in range(1, 6):
+        routes[f"https://shop.example/sitemap-blog-{i}.xml"] = result(f"https://shop.example/sitemap-blog-{i}.xml", blog_xml, content_type="application/xml")
+    routes["https://shop.example/sitemap-products-1.xml"] = result("https://shop.example/sitemap-products-1.xml", prod_xml, content_type="application/xml")
+    report = run(routes)
+    assert len(report["discovery"]["matches"]) == 1
+
+    # 2) When incomplete shards do not contain the URL, discovery.url_listed stays N/A instead of penalizing.
+    index_no_match = (
+        '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<sitemap><loc>https://shop.example/sitemap-blog-{i}.xml</loc></sitemap>" for i in range(1, 6))
+        + "</sitemapindex>"
+    )
+    routes["https://shop.example/sitemap.xml"] = result("https://shop.example/sitemap.xml", index_no_match, content_type="application/xml")
+    report2 = run(routes)
+    assert report2["discovery"]["incomplete"] is True
+    assert not any(issue["id"] == "discovery.url_listed" for issue in report2["issues"])
+    assert han_strings(report2) == []
+
+
+def test_spa_shell_with_header_footer_chrome_detected():
+    chrome = "Navigation Home Shop About Support Contact Privacy Terms Cookie Preferences " * 6
+    html = f"""<!doctype html>
+    <html lang="en"><head><title>Store</title></head>
+    <body>
+      <header><nav>{chrome}</nav></header>
+      <div id="__next"><main></main></div>
+      <footer>{chrome}</footer>
+      <script src="/bundle.js"></script>
+    </body></html>"""
+    routes = shop_routes()
+    routes[URL] = result(URL, html)
+    report = run(routes)
+    assert any(issue["id"] == "rendering.js_shell" for issue in report["issues"])
+    assert han_strings(report) == []
+
+
+def test_bot_meta_and_x_robots_tag_scoping():
+    # Training-only bot noindex should NOT trigger an access failure.
+    training_html = READY_HTML.replace("<head>", '<head><meta name="GPTBot" content="noindex">')
+    routes = ready_routes()
+    routes[READY_URL] = result(READY_URL, training_html, headers={"x-robots-tag": "GPTBot: noindex"})
+    report = run(routes, url=READY_URL)
+    assert not any(issue["id"] in {"access.meta_robots", "access.x_robots"} for issue in report["issues"])
+    assert han_strings(report) == []
+
+    # Shopping/search bot noindex or X-Robots-Tag: none MUST trigger critical failure.
+    blocked_html = READY_HTML.replace("<head>", '<head><meta name="OAI-SearchBot" content="noindex">')
+    routes[READY_URL] = result(READY_URL, blocked_html, headers={"x-robots-tag": "none"})
+    report2 = run(routes, url=READY_URL)
+    ids = {issue["id"] for issue in report2["issues"]}
+    assert {"access.meta_robots", "access.x_robots"} <= ids
+    assert report2["diagnosis"]["verdict"] == "blocked"
+
+
+def test_price_mismatch_does_not_false_match_decimal_100x():
+    from eyelevel.audit.checks import _same_price
+
+    assert _same_price("19.99", "19.99") is True
+    assert _same_price("1999", "19.99") is True
+    assert _same_price("10.00", "1000.00") is False
+    assert _same_price("1.00", "100.00") is False
+
+
+def test_non_product_page_note_and_en_translation():
+    html = "<!doctype html><html lang='en'><head><title>About Us</title></head><body><h1>About Us</h1><p>" + ("Hello world " * 40) + "</p></body></html>"
+    url = "https://shop.example/about"
+    routes = shop_routes()
+    routes[url] = result(url, html)
+    routes["https://shop.example/products.json?limit=10"] = result("https://shop.example/products.json?limit=10", "nope", status=404, content_type="text/plain")
+    report = audit_url(url, fetcher=MapFetcher(routes), max_pages=1, lang="en")
+    assert any("does not look like a product detail page" in note["text"] for note in report["notes"])
+    assert han_strings(report) == []

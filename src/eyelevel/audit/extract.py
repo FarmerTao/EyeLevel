@@ -170,6 +170,31 @@ def _platform_signals(html: str, headers: dict, soup: BeautifulSoup) -> list[str
     return signals
 
 
+SCORED_META_BOTS = {
+    "robots",
+    "googlebot",
+    "storebot-google",
+    "bingbot",
+    "oai-searchbot",
+    "chatgpt-user",
+    "perplexitybot",
+    "perplexity-user",
+    "claude-searchbot",
+    "claude-user",
+    "amzn-searchbot",
+    "amzn-user",
+}
+TRAINING_META_BOTS = {
+    "gptbot",
+    "google-extended",
+    "claudebot",
+    "amazonbot",
+    "applebot-extended",
+    "ccbot",
+    "meta-externalagent",
+}
+
+
 def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> dict:
     headers = {key.lower(): value for key, value in (headers or {}).items()}
     soup = BeautifulSoup(html or "", "lxml")
@@ -191,10 +216,18 @@ def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> 
     html_tag = soup.find("html")
     html_lang = html_tag.get("lang") if html_tag else None
     meta_robots = []
+    meta_robots_training = []
     for tag in soup.find_all("meta"):
-        name = (tag.get("name") or "").lower()
-        if name in {"robots", "googlebot"} and tag.get("content"):
+        name = (tag.get("name") or "").strip().lower()
+        if not tag.get("content"):
+            continue
+        if name in SCORED_META_BOTS:
             meta_robots.append(f"{name}: {tag.get('content')}")
+        elif name in TRAINING_META_BOTS:
+            meta_robots_training.append(f"{name}: {tag.get('content')}")
+    meta_description = _meta(soup, name="description")
+    og_title = _meta(soup, prop="og:title")
+    og_description = _meta(soup, prop="og:description")
     app_root = bool(soup.find(id=re.compile(r"^(root|__next|app|__nuxt)$", re.I)))
     script_count = len(soup.find_all("script"))
     prices: list[dict] = []
@@ -217,20 +250,6 @@ def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> 
         text = tag.get_text(" ", strip=True)
         if text and len(text) < 40:
             prices.extend(_prices_from_text(text, "class*=price", limit=2))
-    visible_soup = BeautifulSoup(html or "", "lxml")
-    visible = _visible_text(visible_soup)
-    prices.extend(_prices_from_text(visible[:12000], "可见文本", limit=4))
-    # Keep a stable, small set.
-    deduped = []
-    seen = set()
-    for price in prices:
-        key = (price["source"], price["value"])
-        if key in seen:
-            continue
-        seen.add(key)
-        deduped.append(price)
-        if len(deduped) >= 8:
-            break
     availability = []
     for tag in soup.find_all(attrs={"itemprop": "availability"}):
         raw = tag.get("content") or tag.get("href") or tag.get_text(" ", strip=True)
@@ -252,6 +271,40 @@ def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> 
         if POLICY_RE.search(href):
             policy_links.append(urljoin(page_url, href) if page_url else href)
     headings = " ".join(tag.get_text(" ", strip=True) for tag in soup.find_all(["h2", "h3", "h4"]))
+    spec_heading = bool(SPEC_RE.search(headings) or soup.find("table") or soup.find("dl"))
+    faq = bool(FAQ_RE.search(headings) or "FAQPage" in (html or ""))
+    platform_signals = _platform_signals(html or "", headers, soup)
+    # Parse structured data and embedded product JSON before decomposing script tags for visible text.
+    structured = parse_structured(html or "", soup=soup)
+    embedded = _embedded_products(soup)
+    for product in embedded:
+        for variant in product["variants"]:
+            if variant["available"] is True:
+                availability.append({"source": "HTML 内嵌 JSON", "value": "available=true", "bucket": "in"})
+                break
+            if variant["available"] is False:
+                availability.append({"source": "HTML 内嵌 JSON", "value": "available=false", "bucket": "out"})
+                break
+    visible = _visible_text(soup)
+    main_tag = soup.find("main") or soup.find(attrs={"role": "main"})
+    if main_tag is not None:
+        main_text = re.sub(r"\s+", " ", main_tag.get_text(" ", strip=True))
+    else:
+        for chrome in soup.find_all(["header", "nav", "footer", "aside"]):
+            chrome.decompose()
+        main_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    prices.extend(_prices_from_text(visible[:12000], "可见文本", limit=4))
+    # Keep a stable, small set.
+    deduped = []
+    seen = set()
+    for price in prices:
+        key = (price["source"], price["value"])
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(price)
+        if len(deduped) >= 8:
+            break
     excerpt = visible[:500]
     strong_avail = []
     window = visible[:8000]
@@ -261,28 +314,20 @@ def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> 
     if not strong_avail and re.search(r"add to cart|加入购物车", window, re.I):
         strong_avail.append({"source": "可见文本", "value": "add to cart", "bucket": "in"})
     availability.extend(strong_avail)
-    structured = parse_structured(html or "")
-    embedded = _embedded_products(BeautifulSoup(html or "", "lxml"))
-    for product in embedded:
-        for variant in product["variants"]:
-            if variant["available"] is True:
-                availability.append({"source": "HTML 内嵌 JSON", "value": "available=true", "bucket": "in"})
-                break
-            if variant["available"] is False:
-                availability.append({"source": "HTML 内嵌 JSON", "value": "available=false", "bucket": "out"})
-                break
     blob = " ".join(filter(None, [title, h1, page_url, " ".join(p.get("name") or "" for p in structured["products"])]))
     return {
         "title": title,
         "h1": h1,
-        "meta_description": _meta(soup, name="description"),
-        "og_title": _meta(soup, prop="og:title"),
-        "og_description": _meta(soup, prop="og:description"),
+        "meta_description": meta_description,
+        "og_title": og_title,
+        "og_description": og_description,
         "canonical": canonical,
         "hreflang": hreflang[:20],
         "html_lang": html_lang,
         "meta_robots": meta_robots,
+        "meta_robots_training": meta_robots_training,
         "visible_text_len": len(visible),
+        "main_text_len": len(main_text),
         "visible_excerpt": excerpt,
         "noscript_text": noscript[:300],
         "app_root": app_root,
@@ -291,10 +336,10 @@ def analyze_html(html: str, headers: dict | None = None, page_url: str = "") -> 
         "availability": availability[:12],
         "variant_controls": variant_controls,
         "embedded_products": embedded,
-        "spec_heading": bool(SPEC_RE.search(headings) or soup.find("table") or soup.find("dl")),
-        "faq": bool(FAQ_RE.search(headings) or "FAQPage" in (html or "")),
+        "spec_heading": spec_heading,
+        "faq": faq,
         "policy_links": policy_links[:8],
-        "platform_signals": _platform_signals(html or "", headers, soup),
+        "platform_signals": platform_signals,
         "products": structured["products"],
         "jsonld_errors": structured["jsonld_errors"],
         "syntaxes": structured["syntaxes"],

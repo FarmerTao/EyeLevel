@@ -598,5 +598,12 @@
   "，按 RFC 9309 视为没有限制。": ", which RFC 9309 treats as no rules.",
   "这次请求 robots.txt 没有拿到响应": "This request for robots.txt got no response",
   "，所以不知道它的规则。可能是对方的问题，也可能只是这次网络不通。": ", so its rules are unknown. The site may be at fault, or the network may have failed only this time.",
-  "，无法判断规则。": ", so the rules cannot be judged."
+  "，无法判断规则。": ", so the rules cannot be judged.",
+  "主页面没有成功返回，已跳过 sitemap 和附加端点请求，避免重复触发限流。": "The main page did not return normally, so sitemap and extra endpoint requests were skipped to avoid triggering rate limits.",
+  "这个页面看起来不像商品详情页，缺少 Product 标记不一定说明站点有问题。": "This page does not look like a product detail page; missing Product markup does not necessarily indicate a site issue.",
+  "主页面未成功返回，跳过 sitemap 检查": "The main page did not return normally, so sitemap checks were skipped",
+  "主体文本 ": "main text ",
+  " 字符": " characters",
+  "来源摘录": "Source excerpt",
+  "已忽略仅针对训练爬虫的指令": "training-only crawler directives ignored"
 }

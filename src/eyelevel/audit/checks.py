@@ -77,8 +77,15 @@ def _same_price(left: str, right: str) -> bool:
         return False
     if abs(a - b) < 0.011:
         return True
-    if a and b and (abs(a - b * 100) < 0.2 or abs(b - a * 100) < 0.2):
-        return True
+    # Only allow a 100x heuristic match when one side looks like integer cents (no decimal point)
+    # and the other is a decimal currency amount, avoiding false matches like $10.00 vs $1000.00.
+    left_int = "." not in str(left)
+    right_int = "." not in str(right)
+    if left_int != right_int and a and b:
+        if left_int and abs(a - b * 100) < 0.2:
+            return True
+        if right_int and abs(b - a * 100) < 0.2:
+            return True
     return False
 
 
@@ -91,7 +98,7 @@ def _price_set(values: list[str]) -> list[str]:
 
 
 def _directives(values: list[str]) -> str:
-    return " ".join(values).lower()
+    return "; ".join(values).lower()
 
 
 def _fraction(have: int, total: int, points: float) -> float:
@@ -362,11 +369,14 @@ def checks_for_page(page: dict) -> list[dict]:
             page_url=url,
         )
     )
+    main_len = int(facts.get("main_text_len") if facts.get("main_text_len") is not None else visible_len)
     shell = (
-        visible_len < 120
-        and not products
+        not products
         and not facts.get("embedded_products")
-        and (facts.get("app_root") or "javascript" in (facts.get("noscript_text") or "").lower())
+        and (
+            (visible_len < 120 and (facts.get("app_root") or "javascript" in (facts.get("noscript_text") or "").lower()))
+            or (bool(facts.get("app_root")) and main_len < 120 and not visible_prices and not avail_signals)
+        )
     )
     checks.append(
         _check(
@@ -376,7 +386,7 @@ def checks_for_page(page: dict) -> list[dict]:
             max_points=20,
             earned=0 if shell else 20,
             evidence=(
-                f"可见文本 {visible_len} 字符，app root={facts.get('app_root')}，noscript={facts.get('noscript_text')[:120]!r}"
+                f"可见文本 {visible_len} 字符（主体文本 {main_len} 字符），app root={facts.get('app_root')}，noscript={facts.get('noscript_text')[:120]!r}"
                 if shell
                 else f"可见文本 {visible_len} 字符；结构化商品 {len(products)} 个；内嵌商品 JSON {len(facts.get('embedded_products') or [])} 个"
             ),
@@ -413,14 +423,55 @@ def checks_for_page(page: dict) -> list[dict]:
     return checks
 
 
+_TRAINING_HEADER_BOTS = {
+    "gptbot",
+    "google-extended",
+    "claudebot",
+    "amazonbot",
+    "applebot-extended",
+    "ccbot",
+    "meta-externalagent",
+}
+
+
+def _effective_robots_directives(blob: str) -> tuple[str, bool]:
+    """Filter out training-only bot scopes from X-Robots-Tag / meta robots blobs."""
+    if not blob:
+        return "", False
+    # Split on commas or newlines, keeping bot-scoped groups like "gptbot: noindex, nofollow" together.
+    active: list[str] = []
+    ignored_training = False
+    current_training = False
+    for part in re.split(r"[\n,;]+", blob):
+        token = part.strip().lower()
+        if not token:
+            continue
+        if ":" in token:
+            prefix, rest = token.split(":", 1)
+            bot = prefix.strip()
+            if bot in _TRAINING_HEADER_BOTS:
+                current_training = True
+                ignored_training = True
+                continue
+            current_training = False
+            if rest.strip():
+                active.append(rest.strip())
+        elif not current_training:
+            active.append(token)
+    return " ".join(active), ignored_training
+
+
 def _robots_meta_check(check_id: str, label: str, blob: str, url: str, points: float) -> dict:
-    if "noindex" in blob:
+    effective, ignored_training = _effective_robots_directives(blob)
+    if re.search(r"\b(noindex|none)\b", effective):
         earned, title, severity = 0, f"{label} 含有 noindex", "critical"
-    elif "nosnippet" in blob:
+    elif re.search(r"\bnosnippet\b", effective):
         earned, title, severity = points * 0.4, f"{label} 含有 nosnippet", "medium"
     else:
         earned, title, severity = points, None, "info"
     evidence = blob or f"没有 {label}"
+    if ignored_training and title is None:
+        evidence = f"{evidence}（已忽略仅针对训练爬虫的指令）"
     return _check(
         id=check_id,
         category="access",
@@ -1066,11 +1117,17 @@ def site_checks(ctx: dict) -> list[dict]:
     paths = discovery.get("target_urls") or []
     matched = discovery.get("matched") or {}
     found_sitemap = bool(discovery.get("sitemap_found"))
+    skipped_discovery = bool(discovery.get("skipped"))
+    incomplete_sitemap = bool(discovery.get("incomplete") or discovery.get("truncated"))
 
     def listed(url: str) -> bool:
         return hostpath(url) in matched
 
-    if not paths:
+    if skipped_discovery:
+        listed_applicable = False
+        listed_earned = 0
+        listed_ev = "主页面未成功返回，跳过 sitemap 检查"
+    elif not paths:
         listed_applicable = False
         listed_earned = 0
         listed_ev = "没有商品 URL 需要在 sitemap 里查找"
@@ -1080,14 +1137,20 @@ def site_checks(ctx: dict) -> list[dict]:
         listed_ev = "没有拿到 sitemap，所以没有查找商品 URL"
     else:
         hits = [url for url in paths if listed(url)]
-        listed_applicable = True
-        listed_earned = _fraction(len(hits), len(paths), 25)
         missing = [url for url in paths if not listed(url)]
         listed_ev = f"在已抓取的 sitemap 中找到 {len(hits)}/{len(paths)}。"
-        if discovery.get("truncated"):
+        if incomplete_sitemap and missing:
+            # Only a slice of the sitemap was scanned; avoid penalizing large stores for un-fetched shards.
+            listed_applicable = False
+            listed_earned = 0
             listed_ev += " 只抓了部分分片，未找到不等于全站 sitemap 都没有这个 URL。"
-        if missing:
-            listed_ev += " 未在已抓分片出现: " + ", ".join(missing[:3])
+        else:
+            listed_applicable = True
+            listed_earned = _fraction(len(hits), len(paths), 25)
+            if incomplete_sitemap:
+                listed_ev += " 只抓了部分分片，未找到不等于全站 sitemap 都没有这个 URL。"
+            if missing:
+                listed_ev += " 未在已抓分片出现: " + ", ".join(missing[:3])
     checks.append(
         _check(
             id="discovery.sitemap",
@@ -1095,9 +1158,10 @@ def site_checks(ctx: dict) -> list[dict]:
             label="sitemap",
             max_points=20,
             earned=20 if found_sitemap else 0,
-            evidence=discovery.get("sitemap_evidence") or "没有 sitemap",
+            applicable=not skipped_discovery,
+            evidence="主页面未成功返回，跳过 sitemap 检查" if skipped_discovery else (discovery.get("sitemap_evidence") or "没有 sitemap"),
             severity="medium",
-            issue_title=None if found_sitemap else "没有拿到 sitemap",
+            issue_title=None if (found_sitemap or skipped_discovery) else "没有拿到 sitemap",
             why="商品 URL 如果不在 sitemap 里，新页面会更慢被发现。代理也会少一条核对 lastmod 的途径。",
             fix="在 robots.txt 里声明 Sitemap，并为商品 URL 提供带 lastmod 的 urlset。",
             page_url=discovery.get("sitemap_url"),
@@ -1119,10 +1183,10 @@ def site_checks(ctx: dict) -> list[dict]:
             page_url=paths[0] if paths else None,
         )
     )
-    if not found_sitemap or not paths:
+    if skipped_discovery or not found_sitemap or not paths:
         last_applicable = False
         last_earned = 0
-        last_ev = "没有已匹配的 sitemap URL，不评价 lastmod"
+        last_ev = "主页面未成功返回，跳过 sitemap 检查" if skipped_discovery else "没有已匹配的 sitemap URL，不评价 lastmod"
         last_title = None
     else:
         hits = [matched[hostpath(url)] for url in paths if hostpath(url) in matched]
