@@ -91,7 +91,7 @@ curl -X POST "{import_url}" \\
 curl -X POST "{ingest_url}" \\
   -H "Content-Type: application/json" \\
   -H "X-EyeLevel-Key: {ingest_key}" \\
-  -d '{{"url":"https://{domain}/products/sample-item","status":200,"ip":"23.98.142.176","ua":"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"}}'"""
+  -d '{{"url":"https://{domain}/products/sample-item","status":200,"ip":"104.210.140.130","ua":"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"}}'"""
 
     return {
         "cloudflare_worker": cloudflare_worker,

@@ -287,8 +287,8 @@
   };
 
   const SAMPLE_LOG_TEXT = [
-    '23.98.142.176 - - [04/Dec/2026:08:12:10 +0000] "GET /products/titanium-magsafe-case HTTP/1.1" 200 45210 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"',
-    '23.98.142.176 - - [04/Dec/2026:08:12:14 +0000] "GET /products/usb-c-gan-charger-65w HTTP/1.1" 200 39820 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"',
+    '104.210.140.130 - - [04/Dec/2026:08:12:10 +0000] "GET /products/titanium-magsafe-case HTTP/1.1" 200 45210 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"',
+    '104.210.140.130 - - [04/Dec/2026:08:12:14 +0000] "GET /products/usb-c-gan-charger-65w HTTP/1.1" 200 39820 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"',
     '198.51.100.44 - - [04/Dec/2026:09:04:01 +0000] "GET /products/titanium-magsafe-case HTTP/1.1" 403 1842 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"',
     '66.249.66.1 - - [04/Dec/2026:10:21:19 +0000] "GET /products/magnetic-wallet-stand HTTP/1.1" 200 41200 "-" "Mozilla/5.0 (compatible; Storebot-Google/1.0)"',
     '44.208.221.197 - - [04/Dec/2026:11:15:33 +0000] "GET /products/magnetic-wallet-stand HTTP/1.1" 403 2011 "-" "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"',
@@ -560,7 +560,7 @@
         },
         body: JSON.stringify({
           ts: new Date().toISOString(),
-          ip: "23.98.142.176",
+          ip: "104.210.140.130",
           url: "https://" + domain + "/products/eyelevel-test-item",
           status: 200,
           ua: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
