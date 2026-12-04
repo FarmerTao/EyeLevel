@@ -1,7 +1,7 @@
-"""Roadmap for later EyeLevel layers.
+"""Roadmap for EyeLevel layers.
 
-Only the audit layer is implemented. Planned entries have no package and no
-behavior, so they cannot be mistaken for a working feed audit or experiment.
+Planned entries have no package and no behavior, so they cannot be mistaken for
+working feed audits or experiments.
 """
 
 LAYERS = [
@@ -44,10 +44,10 @@ LAYERS = [
     {
         "id": "monitor",
         "name": "持续监测",
-        "status": "planned",
-        "package": None,
-        "summary": "对同一批 URL 定期复检，并对照服务器日志里的真实爬虫访问。",
-        "name_en": "Ongoing monitoring",
-        "summary_en": "Re-check the same URLs on a schedule and compare them with real crawler visits in server logs.",
+        "status": "current",
+        "package": "eyelevel.monitor",
+        "summary": "监控真实 AI 爬虫来访、页面与商品曝光、拦截告警与 AI 来源点击，并对照官方 IP 段核实身份。",
+        "name_en": "Crawler & exposure monitor",
+        "summary_en": "Track real AI crawler visits, page and product exposure, blocked requests, and AI referral clicks with official IP verification.",
     },
 ]

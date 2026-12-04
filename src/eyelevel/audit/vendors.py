@@ -18,7 +18,8 @@ ACP_SPEC = "https://github.com/agentic-commerce-protocol/agentic-commerce-protoc
 ACP_STRIPE = "https://docs.stripe.com/agentic-commerce/protocols/acp"
 GOOGLE_MERCHANT = "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
 GOOGLE_CRAWLERS = "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
-GOOGLE_EXTENDED = "https://developers.google.com/crawling/docs/crawlers-fetchers/google-extended"
+GOOGLE_SPECIAL_CRAWLERS = "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+GOOGLE_EXTENDED = "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers#google-extended"
 GOOGLE_UCP = "https://developers.google.com/merchant/ucp/guides/overview/native-checkout"
 AP2_SPEC = "https://ap2-protocol.org/ap2/specification/"
 XAI_SEARCH = "https://docs.x.ai/developers/tools/web-search"
@@ -220,12 +221,12 @@ def build_vendors(snapshot: dict) -> list[dict]:
             "Google",
             True,
             "Merchant listing 的必填项来自 Google Search Central。Google-Extended 只记录训练偏好，不计入就绪，也不控制 AI Overviews。UCP 结账 API 和 AP2 授权凭证这次都没有调用。",
-            [GOOGLE_MERCHANT, GOOGLE_CRAWLERS, GOOGLE_EXTENDED, GOOGLE_UCP, AP2_SPEC],
+            [GOOGLE_MERCHANT, GOOGLE_CRAWLERS, GOOGLE_SPECIAL_CRAWLERS, GOOGLE_EXTENDED, GOOGLE_UCP, AP2_SPEC],
             _crawlers(
                 snapshot,
                 [
                     {"token": "Googlebot", "role": "搜索索引", "affects": True, "verified": True, "source": GOOGLE_CRAWLERS},
-                    {"token": "Storebot-Google", "role": "购物抓取", "affects": True, "verified": True, "source": GOOGLE_CRAWLERS},
+                    {"token": "Storebot-Google", "role": "购物抓取", "affects": True, "verified": True, "source": GOOGLE_SPECIAL_CRAWLERS},
                     {"token": "Google-Extended", "role": "训练偏好", "affects": False, "verified": True, "source": GOOGLE_EXTENDED},
                 ],
             ),

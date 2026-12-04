@@ -14,12 +14,18 @@
     <title>EyeLevel</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=2026-12-04" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-05" />
   </head>
   <body>
     <a class="skip" href="#url" data-i18n="skip">Analyze a product URL</a>
     <header class="bar">
-      <a class="mark" href="./"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span>EyeLevel</span></a>
+      <div class="bar-left">
+        <a class="mark" href="./" id="brand-home"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span>EyeLevel</span></a>
+        <div class="mode-switch" role="tablist" aria-label="Workspace" data-i18n-label="modeLabel">
+          <button type="button" class="mode-btn" data-mode="audit" role="tab" aria-selected="true" data-i18n="modeAudit">Page Audit</button>
+          <button type="button" class="mode-btn" data-mode="monitor" role="tab" aria-selected="false" data-i18n="modeMonitor">Crawler Monitor</button>
+        </div>
+      </div>
       <nav class="nav" aria-label="Sections" data-i18n-label="navLabel">
         <a href="#preview" data-i18n="navReport">Report</a>
         <a href="#checks" data-i18n="navChecks">Checks</a>
@@ -61,7 +67,7 @@
           <p id="live-error" class="banner warn" role="alert" hidden></p>
           <ul class="facts">
             <li><strong>6</strong><span data-i18n="factChecks">weighted checks</span></li>
-            <li><strong>19</strong><span data-i18n="factCrawlers">crawlers matched</span></li>
+            <li><strong>21</strong><span data-i18n="factCrawlers">crawlers matched</span></li>
             <li><strong>7</strong><span data-i18n="factVendors">vendors compared with their docs</span></li>
           </ul>
         </div>
@@ -186,7 +192,7 @@
           <div class="wrap split map-split">
             <div class="section-head">
               <p class="eyebrow" data-i18n="crawlersEyebrow">Who reads it</p>
-              <h2 id="crawlers-title" data-i18n="crawlersTitle">19 crawlers, matched one by one</h2>
+              <h2 id="crawlers-title" data-i18n="crawlersTitle">21 crawlers, matched one by one</h2>
               <p class="lead" data-i18n="crawlersLead">Each token is checked against your robots.txt. Search and shopping crawlers count toward the score. Training crawlers are listed but never lower it.</p>
               <p class="lead small" data-i18n="crawlersVendors">Vendor readiness is compared with each vendor's own documentation, and the report cites it.</p>
               <ul class="key">
@@ -303,11 +309,16 @@ low · info     2 · 1</pre>
           </div>
         </section>
       </div>
+
+      <section class="monitor-shell" id="monitor-view" aria-label="AI Crawler & Exposure Monitor" hidden>
+        <div class="wrap" id="monitor-root"></div>
+      </section>
+
       <p id="announce" class="sr" aria-live="polite"></p>
     </main>
     <footer class="foot">
       <div class="wrap">
-        <span class="foot-brand"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span data-i18n="footLayer">EyeLevel, layer 1: can agents fetch and read the page</span></span>
+        <span class="foot-brand"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span data-i18n="footLayer">EyeLevel: page audit + live AI crawler & exposure monitor</span></span>
         <span class="foot-links">
           <a href="https://github.com/FarmerTao/EyeLevel" target="_blank" rel="noopener noreferrer" data-i18n="footSource">Source on GitHub</a>
           <a href="fonts/OFL.txt" data-i18n="footFonts">Geist and Geist Mono, SIL Open Font License</a>
@@ -316,6 +327,7 @@ low · info     2 · 1</pre>
     </footer>
     <noscript><p class="noscript">EyeLevel needs JavaScript to run an audit.</p></noscript>
     <script src="config.js"></script>
-    <script src="app.js?v=2026-12-04"></script>
+    <script src="app.js?v=2026-12-05"></script>
+    <script src="monitor.js?v=2026-12-05"></script>
   </body>
 </html>

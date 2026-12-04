@@ -120,6 +120,9 @@ const COPY = {
     navChecks: "Checks",
     navCrawlers: "Crawlers",
     navCli: "CLI",
+    modeLabel: "Workspace",
+    modeAudit: "Page Audit",
+    modeMonitor: "Crawler Monitor",
     headline: "Can AI shopping agents read your product page?",
     factChecks: "weighted checks",
     factCrawlers: "crawlers matched",
@@ -143,7 +146,7 @@ const COPY = {
     contentText: "Is there enough to answer a shopper: a specific title, a description, specs, FAQ and policies.",
     tag: { status: "HTTP status", timing: "Response time", priceMachine: "Machine-readable price", stockSignal: "Availability signal", gtin: "gtin or mpn", priceMatch: "Prices match", stockMatch: "Availability matches", specs: "Spec table", policy: "Policy links" },
     crawlersEyebrow: "Who reads it",
-    crawlersTitle: "19 crawlers, matched one by one",
+    crawlersTitle: "21 crawlers, matched one by one",
     crawlersLead: "Each token is checked against your robots.txt. Search and shopping crawlers count toward the score. Training crawlers are listed but never lower it.",
     crawlersVendors: "Vendor readiness is compared with each vendor's own documentation, and the report cites it.",
     legendSearch: "Search and shopping, scored",
@@ -169,7 +172,7 @@ const COPY = {
     closeTitle: "The score ranks what to fix first. It is not the chance that an agent recommends you.",
     closeText: "No headless browser runs and page JavaScript is not executed. A report covers only what that run fetched.",
     closeCta: "Analyze a product URL",
-    footLayer: "EyeLevel, layer 1: can agents fetch and read the page",
+    footLayer: "EyeLevel: page audit + live AI crawler & exposure monitor",
     footSource: "Source on GitHub",
     footFonts: "Geist and Geist Mono, SIL Open Font License",
   },
@@ -271,6 +274,9 @@ const COPY = {
     navChecks: "检查项",
     navCrawlers: "爬虫",
     navCli: "命令行",
+    modeLabel: "功能切换",
+    modeAudit: "页面诊断",
+    modeMonitor: "爬虫与曝光监控",
     headline: "AI 购物代理读得懂你的商品页吗？",
     factChecks: "项加权检查",
     factCrawlers: "个爬虫逐个核对",
@@ -294,7 +300,7 @@ const COPY = {
     contentText: "内容够不够回答购物者：具体的标题、描述、规格、FAQ 和政策。",
     tag: { status: "HTTP 状态", timing: "响应时间", priceMachine: "机器可读价格", stockSignal: "库存信号", gtin: "gtin 或 mpn", priceMatch: "价格一致", stockMatch: "库存一致", specs: "规格表", policy: "政策链接" },
     crawlersEyebrow: "谁在读",
-    crawlersTitle: "19 个爬虫，逐个核对",
+    crawlersTitle: "21 个爬虫，逐个核对",
     crawlersLead: "每个爬虫标识都会和你的 robots.txt 逐条匹配。搜索和购物爬虫计入分数；训练爬虫只列出来，不会扣分。",
     crawlersVendors: "厂商就绪度按各家官方文档核对，报告里附上出处。",
     legendSearch: "搜索与购物，计分",
@@ -320,7 +326,7 @@ const COPY = {
     closeTitle: "分数只排列先改什么，不是被代理推荐的概率。",
     closeText: "不运行无头浏览器，也不执行页面 JavaScript。报告只覆盖那一次抓到的内容。",
     closeCta: "分析一个商品 URL",
-    footLayer: "EyeLevel 第 1 层：代理能不能抓到并读懂页面",
+    footLayer: "EyeLevel：页面诊断 + AI 爬虫与曝光监控",
     footSource: "GitHub 源码",
     footFonts: "Geist 与 Geist Mono，SIL Open Font License",
   },
@@ -482,6 +488,7 @@ function setLang(next) {
     // Some embedded contexts refuse replaceState. The language still switches.
   }
   applyCopy();
+  window.dispatchEvent(new CustomEvent("eyelevel:lang", { detail: { lang } }));
   // Relabel what is on screen at once; report text follows when the other language arrives.
   if (report) render(report, { fresh: false });
   if (previewReady) showPreview(false);
@@ -1897,5 +1904,19 @@ function boot() {
     showLiveError(t("errScript"));
   }
 }
+
+window.EyeLevelHost = {
+  getLang: () => lang,
+  apiBase,
+  demoMode,
+  copyText,
+  el,
+  svgEl,
+  icon,
+  pillButton,
+  panel,
+  announce,
+  downloadJson,
+};
 
 boot();
