@@ -1983,7 +1983,10 @@ function previewNodes(data) {
 function initWeights() {
   const nodes = [...document.querySelectorAll(".weights .seg, .cards .card")];
   const light = (cat, on) => {
-    for (const node of nodes) if (node.dataset.cat === cat) node.classList.toggle("is-hot", on);
+    for (const node of nodes) {
+      node.classList.toggle("is-hot", on && node.dataset.cat === cat);
+      node.classList.toggle("is-dim", on && node.dataset.cat !== cat);
+    }
   };
   for (const node of nodes) {
     node.addEventListener("pointerenter", () => light(node.dataset.cat, true));
