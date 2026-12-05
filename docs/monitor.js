@@ -12,57 +12,61 @@
   const MCOPY = {
     en: {
       pageTitle: "Crawler & Exposure Monitor",
-      pageSub: "See which AI shopping crawlers really visited, which product pages got exposed, where WAF blocked them, and how many shoppers clicked in from ChatGPT, Perplexity, Gemini, or Claude.",
+      pageSub: "Real AI crawler visits, official IP verification, WAF blocks & AI clicks.",
       tabLive: "Live Monitor",
-      tabLogs: "Quick Log Check",
-      offlineNotice: "Live monitoring needs the EyeLevel API server. Configure window.EYELEVEL_API_BASE or run `eyelevel serve`.",
-      createTitle: "Start monitoring a store",
-      createDesc: "Generates a site ID, write-only ingest key (for Cloudflare Worker / Shopify Pixel / log push), and a read-only dashboard link.",
+      tabLogs: "Log Check",
+      offlineNotice: "Live monitoring needs the EyeLevel API (`eyelevel serve` or configured API).",
+      createTitle: "Monitor a store",
+      createDesc: "Get a Site ID, ingest key, and read-only dashboard link.",
       domainLabel: "Store domain",
       domainPlaceholder: "shop.example.com",
-      nameLabel: "Display name (optional)",
+      nameLabel: "Name (optional)",
       namePlaceholder: "My Shopify Store",
       createBtn: "Create monitor",
-      createSampleBtn: "Create with 14d sample data",
+      createSampleBtn: "Try 14d sample",
       creating: "Creating…",
-      connectTitle: "Open an existing monitor",
-      connectDesc: "Enter a site ID and either its read-only view token or ingest key.",
+      connectTitle: "Open existing monitor",
+      connectDesc: "Enter your Site ID and view token or ingest key.",
       siteIdLabel: "Site ID",
       siteIdPlaceholder: "site_xxxxxxxxxxxx",
       tokenLabel: "View token or ingest key",
       tokenPlaceholder: "elv_... or elk_...",
       connectBtn: "Open dashboard",
-      savedTitle: "Saved in this browser",
+      savedTitle: "Saved monitors",
       openBtn: "Open",
       removeBtn: "Remove",
-      switchSite: "Switch site",
+      switchSite: "Switch",
       refresh: "Refresh",
       refreshing: "Refreshing…",
-      sendTest: "Send test visit",
-      seedSample: "Load 14d sample",
-      clearEvents: "Clear events",
+      sendTest: "Test visit",
+      seedSample: "14d sample",
+      clearEvents: "Clear",
       clearConfirm: "Delete all recorded events for this site?",
-      readOnlyTag: "Read-only view",
-      ownerTag: "Read / write",
+      readOnlyTag: "Read-only",
+      ownerTag: "Owner",
       daysLabel: "{d}d",
-      kpiCrawls: "AI crawler visits",
-      kpiCrawlsSub: "{verified} verified · {signed} signed · {ua} UA-only",
-      kpiBlocked: "Blocked crawlers",
-      kpiBlockedSub: "HTTP 401 / 403 / 429 / 5xx",
+      kpiCrawls: "AI crawls",
+      kpiCrawlsSub: "{verified} IP · {signed} signed · {ua} UA · {spoofed} spoof",
+      kpiBlocked: "Blocked",
+      kpiBlockedSub: "401 / 403 / 429 / 5xx",
       kpiExposed: "Exposed pages",
-      kpiExposedSub: "{products} product pages crawled",
-      kpiReferrals: "AI referral clicks",
-      kpiReferralsSub: "Human clicks from AI answers",
-      kpiSpoofed: "Suspected spoofed",
-      kpiSpoofedSub: "Bot UA outside official IP ranges",
-      trendTitle: "Daily crawl & AI exposure trend",
-      trendSub: "Last {d} days (UTC)",
-      legVerified: "Verified crawls",
-      legOther: "UA-only / signed / unverified",
-      legBlocked: "Blocked (401/403/429/5xx)",
-      legReferral: "AI referral clicks",
-      botsTitle: "Which AI crawlers visited",
-      botsEmpty: "No AI crawler visits recorded in this window yet. Deploy a snippet below, import a log, or click “Send test visit”.",
+      kpiExposedSub: "{products} product pages",
+      kpiReferrals: "AI clicks",
+      kpiReferralsSub: "From AI answers",
+      kpiSpoofed: "Spoofed UA",
+      kpiSpoofedSub: "Outside official IP ranges",
+      trendTitle: "Daily crawls & AI clicks",
+      trendSub: "Last {d}d (UTC)",
+      tipHint: "Hover a bar for daily breakdown",
+      verifyMixTitle: "Verification mix",
+      opShareTitle: "Crawls by operator",
+      opEmpty: "No operator traffic yet.",
+      legVerified: "Verified IP",
+      legOther: "UA-only / signed",
+      legBlocked: "Blocked",
+      legReferral: "AI clicks",
+      botsTitle: "AI crawlers",
+      botsEmpty: "No AI visits yet. Deploy a snippet below, import a log, or click Test visit.",
       colBot: "Crawler",
       colOperator: "Operator",
       colPurpose: "Purpose",
@@ -71,61 +75,64 @@
       colSpoofed: "Spoofed",
       colUaSigned: "UA / Signed",
       colBlocked: "Blocked",
-      colPages: "Unique URLs",
+      colPages: "URLs",
       colLastSeen: "Last seen",
-      pagesTitle: "Top exposed pages & products",
-      pagesEmpty: "No exposed pages in this window yet.",
+      pagesTitle: "Top exposed pages",
+      pagesEmpty: "No exposed pages yet.",
       colPath: "Path",
       colCrawls: "Crawls",
       colReferrals: "AI clicks",
       colBots: "Crawlers",
       productTag: "Product",
-      referralsTitle: "AI referral clicks (exposure -> traffic)",
-      referralsEmpty: "No AI referrals recorded yet. Add the Shopify Web Pixel or Cloudflare Worker below to capture ChatGPT / Perplexity / Gemini / Claude clicks.",
+      referralsTitle: "AI referral clicks",
+      referralsEmpty: "No AI clicks yet. Add Cloudflare Worker or Shopify Pixel below.",
       refMeta: "{urls} pages · {prods} products",
       alertsTitle: "Blocked crawler alerts",
-      alertsEmpty: "No blocked AI crawlers (401/403/429/5xx) detected in this window.",
+      alertsEmpty: "No blocked AI crawlers (401/403/429/5xx) detected.",
       alertHits: "{hits} hits ({verified} verified)",
       recentTitle: "Recent activity",
-      recentEmpty: "Waiting for incoming crawler or AI referral events…",
+      recentEmpty: "Waiting for incoming events…",
       colTime: "Time (UTC)",
-      colEvent: "Event",
+      colEvent: "Identity",
       colStatus: "HTTP",
       colIp: "Source IP",
-      setupTitle: "Connect your store (telemetry & log import)",
-      setupHint: "Save your ingest key and view token — raw secrets are only stored in this browser's localStorage and hashed on the server.",
+      setupTitle: "Connect your store",
+      setupHint: "Secrets stay in localStorage; server stores hashes only.",
       credSiteId: "Site ID",
       credIngestKey: "Ingest key (write)",
       credShareLink: "Read-only share link",
       copy: "Copy",
       copied: "Copied",
       copyFailed: "Copy failed",
-      snipWorker: "Cloudflare Worker (Full)",
-      snipShopify: "Shopify Web Pixel",
-      snipLogCurl: "Nginx / Log Import",
+      snipWorker: "Cloudflare Worker",
+      snipShopify: "Shopify Pixel",
+      snipLogCurl: "Log Push",
       snipTestCurl: "Test cURL",
-      snipNoteWorker: "Recommended for full coverage (server-side AI crawlers + RFC 9421 Signature-Agent + AI referral clicks). Works on Cloudflare-proxied sites and Shopify stores using Cloudflare O2O. Zero shopper latency via ctx.waitUntil().",
-      snipNoteShopify: "Paste into Shopify Admin -> Settings -> Customer events -> Add custom pixel. Tracks real shopper arrivals referred by ChatGPT, Perplexity, Gemini, Claude, Copilot & Grok. Note: browser pixels cannot observe headless server-side crawlers; pair with Cloudflare O2O or log import for crawler hits.",
-      snipNoteLog: "Push Nginx Combined, Caddy, or Cloudflare Logpush NDJSON files directly into this monitor from your server or cron job.",
-      snipNoteTest: "Run from any terminal to send one OAI-SearchBot event immediately.",
-      importTitle: "Import access log into this monitor",
-      importPlaceholder: "Paste Nginx Combined or Cloudflare Logpush JSON lines here, or choose a log file below…",
-      importBtn: "Import into monitor",
+      capServer: "Server crawlers",
+      capIp: "IP verified",
+      capRef: "AI clicks",
+      capZero: "0ms latency",
+      capBrowserOnly: "Browser clicks only",
+      capOffline: "Nginx / Cloudflare logs",
+      capQuickTest: "1-line smoke test",
+      importTitle: "Import access log",
+      importPlaceholder: "Paste Nginx Combined or Cloudflare Logpush JSON lines…",
+      importBtn: "Import log",
       importing: "Importing…",
-      importDone: "Imported {accepted} AI events ({crawlers} crawlers, {signed} signed agents, {refs} AI referrals; {ignored} non-AI lines ignored).",
-      testSent: "Sent 1 test OAI-SearchBot visit ({accepted} accepted).",
-      sampleLoaded: "Loaded 14-day sample dataset ({accepted} events).",
+      importDone: "Imported {accepted} AI events ({crawlers} crawlers, {signed} signed, {refs} clicks; {ignored} ignored).",
+      testSent: "Sent 1 OAI-SearchBot test event ({accepted} accepted).",
+      sampleLoaded: "Loaded 14-day sample ({accepted} events).",
       clearedMsg: "Cleared {deleted} events.",
-      errDomain: "Enter a valid store domain, e.g. shop.example.com.",
-      errConnect: "Enter both a Site ID and a view token / ingest key.",
+      errDomain: "Enter a valid domain, e.g. shop.example.com.",
+      errConnect: "Enter Site ID and token / ingest key.",
       errApi: "Request failed: {msg}",
-      logsTitle: "Instant access-log analyzer (no setup required)",
-      logsDesc: "Upload or paste Nginx Combined or Cloudflare Logpush JSON logs. EyeLevel verifies crawler source IPs against official published ranges, highlights WAF blocks, and breaks down page/product exposure and AI referrals.",
-      logsPlaceholder: "Paste Nginx Combined or Cloudflare Logpush JSON lines here…",
+      logsTitle: "Instant access-log analyzer",
+      logsDesc: "Upload or paste Nginx / Cloudflare logs for IP verification & exposure stats.",
+      logsPlaceholder: "Paste Nginx Combined or Cloudflare Logpush JSON lines…",
       logsAnalyze: "Analyze log",
-      logsAnalyzing: "Analyzing log…",
+      logsAnalyzing: "Analyzing…",
       logsSample: "Load sample log",
-      logsLines: "Lines parsed: {parsed} / {read} (skipped: {skipped})",
+      logsLines: "Parsed {parsed}/{read} lines (skipped {skipped})",
       ipListsTitle: "Official IP lists checked",
       copyMd: "Copy Markdown",
       downloadJson: "Download JSON",
@@ -133,15 +140,15 @@
         verified: "Verified IP",
         spoofed: "Spoofed",
         ua_only: "UA only",
-        range_match_unverified: "Range match (unverified)",
+        range_match_unverified: "Range match",
         signed_agent: "Signed-Agent",
-        referral: "AI referral",
+        referral: "AI click",
       },
       purpose: {
         search_index: "Search",
         user_triggered_fetch: "User fetch",
         training: "Training",
-        agent_browser: "Agent browser",
+        agent_browser: "Agent",
         ads: "Ads",
         referral: "Referral",
         unknown: "Other",
@@ -149,138 +156,145 @@
     },
     zh: {
       pageTitle: "AI 爬虫与曝光监控",
-      pageSub: "实时追踪哪些 AI 购物爬虫真正来过、抓了哪些商品页、在哪被 WAF 拦截，以及有多少真实用户从 ChatGPT / Perplexity / Gemini / Claude 点击进店。",
-      tabLive: "实时监控看板",
-      tabLogs: "离线日志分析",
-      offlineNotice: "实时监控需要连接 EyeLevel 后端服务。请配置 window.EYELEVEL_API_BASE 或在本地运行 `eyelevel serve`。",
+      pageSub: "真实 AI 爬虫来访、官方 IP 核验、WAF 拦截告警与 AI 引流点击。",
+      tabLive: "实时看板",
+      tabLogs: "日志分析",
+      offlineNotice: "实时监控需要后端服务（运行 `eyelevel serve` 或配置 API）。",
       createTitle: "新建站点监控",
-      createDesc: "生成站点 ID、只写采集密钥（用于 Cloudflare Worker / Shopify Pixel / 日志推送）以及只读分享链接。",
+      createDesc: "生成站点 ID、采集密钥与只读分享链接。",
       domainLabel: "店铺域名",
       domainPlaceholder: "shop.example.com",
-      nameLabel: "显示名称（选填）",
+      nameLabel: "名称（选填）",
       namePlaceholder: "我的 Shopify 店铺",
-      createBtn: "创建监控站点",
-      createSampleBtn: "创建并导入 14 天示例数据体验",
-      creating: "正在创建…",
-      connectTitle: "连接已有监控站点",
-      connectDesc: "输入站点 ID 以及只读查看令牌（elv_...）或采集密钥（elk_...）。",
+      createBtn: "创建监控",
+      createSampleBtn: "14 天示例体验",
+      creating: "创建中…",
+      connectTitle: "打开已有监控",
+      connectDesc: "输入站点 ID 及只读令牌或采集密钥。",
       siteIdLabel: "站点 ID",
       siteIdPlaceholder: "site_xxxxxxxxxxxx",
-      tokenLabel: "查看令牌或采集密钥",
+      tokenLabel: "令牌或密钥",
       tokenPlaceholder: "elv_... 或 elk_...",
-      connectBtn: "打开监控看板",
-      savedTitle: "本机已保存的监控站点",
+      connectBtn: "打开看板",
+      savedTitle: "已保存的站点",
       openBtn: "打开",
       removeBtn: "移除",
-      switchSite: "切换站点",
+      switchSite: "切换",
       refresh: "刷新",
-      refreshing: "正在刷新…",
-      sendTest: "发送测试爬虫",
-      seedSample: "填充 14 天示例",
-      clearEvents: "清空数据",
+      refreshing: "刷新中…",
+      sendTest: "发测试访问",
+      seedSample: "填充示例",
+      clearEvents: "清空",
       clearConfirm: "确定要清空该站点的全部监控记录吗？",
-      readOnlyTag: "只读视图",
-      ownerTag: "可写管理",
+      readOnlyTag: "只读",
+      ownerTag: "可写",
       daysLabel: "近 {d} 天",
       kpiCrawls: "AI 爬虫抓取",
-      kpiCrawlsSub: "官方IP核实 {verified} · 签名代理 {signed} · 仅UA {ua}",
-      kpiBlocked: "被拦截抓取",
-      kpiBlockedSub: "HTTP 401 / 403 / 429 / 5xx",
-      kpiExposed: "曝光独立页面",
-      kpiExposedSub: "其中商品详情页 {products} 个",
-      kpiReferrals: "AI 曝光引流点击",
-      kpiReferralsSub: "用户从 AI 回答点击进店",
+      kpiCrawlsSub: "官方IP {verified} · 签名 {signed} · 仅UA {ua} · 伪造 {spoofed}",
+      kpiBlocked: "被拦截",
+      kpiBlockedSub: "401 / 403 / 429 / 5xx",
+      kpiExposed: "曝光页面",
+      kpiExposedSub: "含 {products} 个商品页",
+      kpiReferrals: "AI 引流点击",
+      kpiReferralsSub: "来自 AI 回答跳转",
       kpiSpoofed: "疑似伪造 UA",
-      kpiSpoofedSub: "UA 匹配但来源 IP 不在官方段",
-      trendTitle: "每日抓取与 AI 曝光趋势",
-      trendSub: "近 {d} 天（UTC）",
-      legVerified: "官方 IP 已核实",
-      legOther: "仅 UA / 签名代理 / 未核实",
-      legBlocked: "被拦截（401/403/429/5xx）",
-      legReferral: "AI 来源引流点击",
-      botsTitle: "哪些 AI 爬虫来过",
-      botsEmpty: "该时间窗口还没有收到 AI 爬虫访问。请在下方部署代码、导入访问日志，或点击「发送测试爬虫」立即体验。",
+      kpiSpoofedSub: "IP 不在官方地址段",
+      trendTitle: "每日抓取与 AI 点击趋势",
+      trendSub: "近 {d} 天 (UTC)",
+      tipHint: "悬停柱条查看当日明细",
+      verifyMixTitle: "核验结构",
+      opShareTitle: "运营商抓取占比",
+      opEmpty: "暂无运营商访问记录。",
+      legVerified: "官方 IP 核实",
+      legOther: "仅 UA / 签名",
+      legBlocked: "被拦截",
+      legReferral: "AI 点击",
+      botsTitle: "来访 AI 爬虫",
+      botsEmpty: "暂无来访记录。部署下方代码、导入日志或点击「发测试访问」。",
       colBot: "爬虫",
       colOperator: "运营商",
       colPurpose: "用途",
       colHits: "命中",
       colVerified: "已核实",
       colSpoofed: "伪造",
-      colUaSigned: "仅UA/签名",
+      colUaSigned: "UA/签名",
       colBlocked: "拦截",
-      colPages: "独立页面",
+      colPages: "页面数",
       colLastSeen: "最近来访",
-      pagesTitle: "被抓取与曝光最多的页面 / 商品",
-      pagesEmpty: "该时间窗口暂无页面曝光记录。",
+      pagesTitle: "高频曝光页面",
+      pagesEmpty: "暂无页面曝光记录。",
       colPath: "页面路径",
-      colCrawls: "爬虫抓取",
+      colCrawls: "抓取",
       colReferrals: "AI 点击",
       colBots: "来访爬虫",
       productTag: "商品页",
-      referralsTitle: "AI 平台引流曝光（谁给你带了流量）",
-      referralsEmpty: "暂无 AI 来源点击记录。接入下方 Shopify Custom Pixel 或 Cloudflare Worker 后，即可统计从 ChatGPT / Perplexity / Gemini / Claude 进店的曝光点击。",
+      referralsTitle: "AI 平台引流点击",
+      referralsEmpty: "暂无 AI 引流记录。接入 Cloudflare Worker 或 Shopify Pixel 即可采集。",
       refMeta: "{urls} 个页面 · {prods} 个商品页",
       alertsTitle: "爬虫拦截告警",
-      alertsEmpty: "该时间窗口内未检测到 AI 爬虫被 401/403/429/5xx 拦截。",
-      alertHits: "被拦 {hits} 次（官方 IP {verified} 次）",
-      recentTitle: "最近活动记录",
-      recentEmpty: "等待爬虫来访或 AI 来源点击事件…",
+      alertsEmpty: "未检测到 AI 爬虫被 401/403/429/5xx 拦截。",
+      alertHits: "被拦 {hits} 次（官方 IP {verified}）",
+      recentTitle: "最近活动",
+      recentEmpty: "等待事件接入…",
       colTime: "时间 (UTC)",
       colEvent: "身份 / 来源",
-      colStatus: "状态码",
+      colStatus: "状态",
       colIp: "来源 IP",
-      setupTitle: "接入你的站点（实时采集代码 & 日志导入）",
-      setupHint: "请妥善保存采集密钥与查看令牌——服务端只保存哈希值，明文仅暂存在当前浏览器的 localStorage 中。",
+      setupTitle: "接入站点",
+      setupHint: "密钥明文仅存本地 localStorage，服务端只保存哈希。",
       credSiteId: "站点 ID",
       credIngestKey: "采集密钥（只写）",
-      credShareLink: "只读看板分享链接",
+      credShareLink: "只读分享链接",
       copy: "复制",
       copied: "已复制",
       copyFailed: "复制失败",
-      snipWorker: "Cloudflare Worker（推荐全量）",
-      snipShopify: "Shopify 自定义像素",
-      snipLogCurl: "Nginx / 日志推送",
-      snipTestCurl: "测试 cURL",
-      snipNoteWorker: "推荐方案：同时监控服务端 AI 爬虫（含官方 IP 核验）、RFC 9421 Signature-Agent 浏览器代理、以及真实用户 AI 引流点击。适用于 Cloudflare 代理站点和开启 Cloudflare O2O 的 Shopify 店铺。使用 ctx.waitUntil() 异步上报，对访客 0 延迟。",
-      snipNoteShopify: "复制到 Shopify 后台 -> Settings -> Customer events -> Add custom pixel。用于追踪真实买家从 ChatGPT / Perplexity / Gemini / Claude / Copilot / Grok 点击进店的曝光转化。说明：浏览器像素无法直接捕获无头服务端爬虫（如 OAI-SearchBot / Storebot-Google），完整爬虫监控请配合 Cloudflare O2O 或日志导入。",
-      snipNoteLog: "直接把 Nginx Combined、Caddy 或 Cloudflare Logpush NDJSON 日志推送到本监控看板（也可写进定时任务）。",
-      snipNoteTest: "在任意终端执行，立即发送一条 OAI-SearchBot 测试记录验证连通性。",
-      importTitle: "直接导入访问日志到当前监控",
-      importPlaceholder: "在此粘贴 Nginx Combined 或 Cloudflare Logpush JSON 日志，或在下方选择日志文件…",
-      importBtn: "导入到监控看板",
-      importing: "正在导入…",
-      importDone: "已导入 {accepted} 条 AI 相关事件（爬虫 {crawlers}、签名代理 {signed}、AI 引流 {refs}；忽略普通流量 {ignored} 条）。",
-      testSent: "已发送 1 条 OAI-SearchBot 测试访问（入库 {accepted} 条）。",
-      sampleLoaded: "已填充 14 天演示数据（入库 {accepted} 条事件）。",
-      clearedMsg: "已清空 {deleted} 条历史事件。",
-      errDomain: "请输入有效的店铺域名，例如 shop.example.com。",
-      errConnect: "请同时输入站点 ID 和查看令牌 / 采集密钥。",
+      snipWorker: "Cloudflare Worker",
+      snipShopify: "Shopify 像素",
+      snipLogCurl: "日志推送",
+      snipTestCurl: "测试命令",
+      capServer: "服务端爬虫",
+      capIp: "官方 IP 核验",
+      capRef: "AI 引流点击",
+      capZero: "访客 0 延迟",
+      capBrowserOnly: "仅浏览器端引流",
+      capOffline: "Nginx / Cloudflare 日志",
+      capQuickTest: "一键连通性测试",
+      importTitle: "导入访问日志",
+      importPlaceholder: "粘贴 Nginx Combined 或 Cloudflare Logpush JSON 日志…",
+      importBtn: "导入日志",
+      importing: "导入中…",
+      importDone: "已导入 {accepted} 条 AI 事件（爬虫 {crawlers}、签名 {signed}、点击 {refs}；忽略 {ignored} 条）。",
+      testSent: "已发送 1 条 OAI-SearchBot 测试记录（入库 {accepted}）。",
+      sampleLoaded: "已加载 14 天示例数据（{accepted} 条）。",
+      clearedMsg: "已清空 {deleted} 条事件。",
+      errDomain: "请输入有效域名，如 shop.example.com。",
+      errConnect: "请输入站点 ID 和令牌/密钥。",
       errApi: "请求失败：{msg}",
-      logsTitle: "离线访问日志即时分析（免建站）",
-      logsDesc: "上传或粘贴 Nginx Combined / Cloudflare Logpush JSON 访问日志。自动对照运营商公开 IP 段核验真伪，统计哪些爬虫来过、被拦记录、商品页曝光以及 AI 引流点击。",
-      logsPlaceholder: "在此粘贴 Nginx Combined 或 Cloudflare Logpush JSON 日志…",
-      logsAnalyze: "立即分析日志",
-      logsAnalyzing: "正在分析日志…",
+      logsTitle: "离线访问日志分析",
+      logsDesc: "上传或粘贴 Nginx / Cloudflare 日志，自动核验官方 IP 与商品曝光。",
+      logsPlaceholder: "粘贴 Nginx Combined 或 Cloudflare Logpush JSON 日志…",
+      logsAnalyze: "分析日志",
+      logsAnalyzing: "分析中…",
       logsSample: "加载示例日志",
-      logsLines: "解析成功：{parsed} / {read} 行（跳过 {skipped} 行）",
+      logsLines: "已解析 {parsed}/{read} 行（跳过 {skipped} 行）",
       ipListsTitle: "已核验的官方 IP 清单",
       copyMd: "复制 Markdown",
       downloadJson: "下载 JSON",
       verdict: {
-        verified: "官方 IP 核实",
+        verified: "IP 核实",
         spoofed: "疑似伪造",
-        ua_only: "仅 UA 识别",
-        range_match_unverified: "段匹配（目录未核实）",
-        signed_agent: "签名代理声明",
-        referral: "AI 曝光引流",
+        ua_only: "仅 UA",
+        range_match_unverified: "段匹配",
+        signed_agent: "签名代理",
+        referral: "AI 引流",
       },
       purpose: {
-        search_index: "搜索索引",
-        user_triggered_fetch: "用户触发抓取",
-        training: "模型训练",
-        agent_browser: "代理浏览器",
-        ads: "广告抓取",
-        referral: "来源引流",
+        search_index: "搜索",
+        user_triggered_fetch: "用户抓取",
+        training: "训练",
+        agent_browser: "代理",
+        ads: "广告",
+        referral: "引流",
         unknown: "其他",
       },
     },
@@ -308,6 +322,7 @@
     tab: "live", // "live" | "logs"
     windowDays: 14,
     activeSite: null, // { site_id, name, domain, ingest_key?, view_token?, snippets? }
+    prefillDomain: "",
     summary: null,
     loading: false,
     busyAction: "",
@@ -746,6 +761,21 @@
     const refW = Math.max(2, pairW * 0.32);
     const labelEvery = days.length > 20 ? 5 : days.length > 10 ? 2 : 1;
 
+    const tip = el("div", "mon-chart-tip", mt("tipHint"));
+    const updateTip = (d) => {
+      if (!d) {
+        tip.textContent = mt("tipHint");
+        return;
+      }
+      tip.replaceChildren(
+        el("b", "", d.day),
+        el("span", "t-good", mt("legVerified") + " " + (d.verified_hits || 0)),
+        el("span", "", mt("colCrawls") + " " + (d.crawler_hits || 0)),
+        el("span", "t-fail", mt("legBlocked") + " " + (d.blocked_hits || 0)),
+        el("span", "t-ref", mt("legReferral") + " " + (d.ai_referrals || 0))
+      );
+    };
+
     days.forEach((d, idx) => {
       const cx = padL + idx * slotW + slotW / 2;
       const xCrawl = cx - pairW / 2;
@@ -757,7 +787,11 @@
       const other = Math.max(0, totalC - verified - blocked);
       const refs = d.ai_referrals || 0;
 
-      const g = svgEl("g", {});
+      const g = svgEl("g", { class: "mon-chart-col", tabindex: "0" });
+      g.append(svgEl("rect", { class: "mon-chart-hover", x: (padL + idx * slotW).toFixed(1), y: String(padT), width: slotW.toFixed(1), height: String(plotH), rx: "2" }));
+      g.addEventListener("pointerenter", () => updateTip(d));
+      g.addEventListener("focus", () => updateTip(d));
+      g.addEventListener("click", () => updateTip(d));
       const titleNode = svgEl("title", {});
       titleNode.textContent =
         d.day +
@@ -795,6 +829,7 @@
         svg.append(lbl);
       }
     });
+    svg.addEventListener("pointerleave", () => updateTip(null));
 
     const legend = el("ul", "mon-legend");
     [
@@ -808,8 +843,88 @@
       legend.append(li);
     });
 
-    wrap.append(svg, legend);
+    wrap.append(tip, svg, legend);
     return wrap;
+  }
+
+  function renderVisualSplit(totals, byOperator) {
+    const grid = el("div", "mon-grid-2");
+
+    // Left: Verification mix stacked bar
+    const mixCard = panel("mon-mix", mt("verifyMixTitle"));
+    const v = totals.verified_hits || 0;
+    const sg = totals.signed_agent_hits || 0;
+    const ua = (totals.ua_only_hits || 0) + (totals.range_match_unverified || 0);
+    const sp = totals.spoofed_hits || 0;
+    const total = v + sg + ua + sp;
+    if (!total) {
+      mixCard.append(el("p", "empty", mt("botsEmpty")));
+    } else {
+      const bar = el("div", "mon-dist-bar");
+      [
+        [v, "good"],
+        [sg, "accent"],
+        [ua, "other"],
+        [sp, "warn"],
+      ].forEach(([count, cls]) => {
+        if (!count) return;
+        const seg = el("span", "mon-dist-seg " + cls);
+        seg.style.setProperty("--v", String(count));
+        bar.append(seg);
+      });
+      const chips = el("div", "mon-chips");
+      chips.style.marginTop = "12px";
+      const addPct = (label, count, cls) => {
+        if (!count) return;
+        const pct = Math.round((count / total) * 100);
+        chips.append(el("span", "mon-chip " + cls, label + " " + count + " (" + pct + "%)"));
+      };
+      addPct(mt("verdict.verified"), v, "good");
+      addPct(mt("verdict.signed_agent"), sg, "accent");
+      addPct(mt("verdict.ua_only"), ua, "");
+      addPct(mt("verdict.spoofed"), sp, "warn");
+      mixCard.append(bar, chips);
+    }
+
+    // Right: Operator share horizontal bars
+    const opCard = panel("mon-ops", mt("opShareTitle"), {
+      count: byOperator && byOperator.length ? String(byOperator.length) : "",
+    });
+    if (!byOperator || !byOperator.length) {
+      opCard.append(el("p", "empty", mt("opEmpty")));
+    } else {
+      const maxHits = Math.max(1, ...byOperator.map((o) => o.hits || 0));
+      const list = el("ul", "mon-op-list");
+      for (const op of byOperator.slice(0, 6)) {
+        const li = el("li", "mon-op-row");
+        const hits = op.hits || 0;
+        const blk = op.blocked || 0;
+        const ver = Math.min(op.verified || 0, Math.max(0, hits - blk));
+        const oth = Math.max(0, hits - ver - blk);
+        const track = el("div", "mon-op-track");
+        if (ver) {
+          const s = el("span", "mon-op-fill-v");
+          s.style.width = ((ver / maxHits) * 100).toFixed(1) + "%";
+          track.append(s);
+        }
+        if (oth) {
+          const s = el("span", "mon-op-fill-o");
+          s.style.width = ((oth / maxHits) * 100).toFixed(1) + "%";
+          track.append(s);
+        }
+        if (blk) {
+          const s = el("span", "mon-op-fill-b");
+          s.style.width = ((blk / maxHits) * 100).toFixed(1) + "%";
+          track.append(s);
+        }
+        li.append(el("span", "mon-op-name", op.operator), track, el("span", "mon-op-num", String(hits)));
+        list.append(li);
+      }
+      opCard.append(list);
+    }
+
+    grid.append(mixCard, opCard);
+    return grid;
   }
 
   function renderBotsTable(byBot) {
@@ -881,13 +996,18 @@
     thead.append(hr);
 
     const tbody = el("tbody", "");
+    const maxVol = Math.max(1, ...topPages.map((p) => (p.crawler_hits || 0) + (p.ai_referrals || 0)));
     for (const page of topPages) {
       const tr = el("tr", "");
-      const tdPath = el("td", "");
+      const tdPath = el("td", "mon-col-path");
       const pathBox = el("div", "mon-chips");
       pathBox.append(el("span", "mon-path", page.path));
       if (page.is_product) pathBox.append(el("span", "mon-chip accent", mt("productTag")));
-      tdPath.append(pathBox);
+      const bar = el("span", "mon-path-bar");
+      const fill = el("span", "");
+      fill.style.width = Math.max(6, Math.round((((page.crawler_hits || 0) + (page.ai_referrals || 0)) / maxVol) * 100)) + "%";
+      bar.append(fill);
+      tdPath.append(pathBox, bar);
 
       const tdC = el("td", "mon-num", String(page.crawler_hits || 0));
       const tdV = el("td", "mon-num", String(page.verified_hits || 0));
@@ -1045,10 +1165,10 @@
 
     if (snippets) {
       const tabSpecs = [
-        { id: "cloudflare_worker", label: mt("snipWorker"), note: mt("snipNoteWorker") },
-        { id: "shopify_pixel", label: mt("snipShopify"), note: mt("snipNoteShopify") },
-        { id: "log_import_curl", label: mt("snipLogCurl"), note: mt("snipNoteLog") },
-        { id: "test_event_curl", label: mt("snipTestCurl"), note: mt("snipNoteTest") },
+        { id: "cloudflare_worker", label: mt("snipWorker"), caps: [["good", mt("capServer")], ["good", mt("capIp")], ["good", mt("capRef")], ["accent", mt("capZero")]] },
+        { id: "shopify_pixel", label: mt("snipShopify"), caps: [["good", mt("capRef")], ["warn", mt("capBrowserOnly")]] },
+        { id: "log_import_curl", label: mt("snipLogCurl"), caps: [["good", mt("capOffline")], ["good", mt("capIp")]] },
+        { id: "test_event_curl", label: mt("snipTestCurl"), caps: [["accent", mt("capQuickTest")]] },
       ];
       const bar = el("div", "mon-code-bar");
       const tabs = el("div", "tabs");
@@ -1071,7 +1191,9 @@
       const copyBtn = pillButton(mt("copy"), "", "copy");
       copyBtn.addEventListener("click", () => copySimple(codeText, copyBtn));
       bar.append(tabs, copyBtn);
-      card.append(bar, el("p", "mon-notice", activeSpec.note), el("pre", "mon-code", codeText));
+      const capRow = el("div", "mon-cap-chips");
+      for (const [tone, txt] of activeSpec.caps) capRow.append(el("span", "mon-chip " + tone, txt));
+      card.append(bar, capRow, el("pre", "mon-code", codeText));
     }
 
     // Inline log import into this site
@@ -1125,6 +1247,7 @@
     domInput.type = "text";
     domInput.placeholder = mt("domainPlaceholder");
     domInput.autocomplete = "off";
+    if (state.prefillDomain) domInput.value = state.prefillDomain;
     fDom.append(el("label", "", mt("domainLabel")), domInput);
 
     const fName = el("div", "mon-field");
@@ -1258,13 +1381,13 @@
     controls.append(refreshBtn);
 
     if (canWrite) {
-      const testBtn = pillButton(mt("sendTest"));
+      const testBtn = pillButton(mt("sendTest"), "accent");
       testBtn.disabled = Boolean(state.busyAction);
       testBtn.addEventListener("click", () => sendTestEvent());
       const seedBtn = pillButton(mt("seedSample"));
       seedBtn.disabled = Boolean(state.busyAction);
       seedBtn.addEventListener("click", () => seedSampleData());
-      const clearBtn = pillButton(mt("clearEvents"));
+      const clearBtn = pillButton(mt("clearEvents"), "danger");
       clearBtn.disabled = Boolean(state.busyAction);
       clearBtn.addEventListener("click", () => clearSiteEvents());
       controls.append(testBtn, seedBtn, clearBtn);
@@ -1300,6 +1423,7 @@
           verified: totals.verified_hits || 0,
           signed: totals.signed_agent_hits || 0,
           ua: totals.ua_only_hits || 0,
+          spoofed: totals.spoofed_hits || 0,
         }),
         totals.verified_hits > 0 ? "good" : ""
       ),
@@ -1317,6 +1441,9 @@
     });
     trendPanel.append(renderTimelineChart(sum.timeline));
     stack.append(trendPanel);
+
+    // Verification mix + Operator share visual split
+    stack.append(renderVisualSplit(totals, sum.by_operator));
 
     // Crawlers table
     const botsPanel = panel("mon-bots", mt("botsTitle"), {
@@ -1426,7 +1553,7 @@
       kpiCard(
         mt("kpiCrawls"),
         s.ai_hits || 0,
-        mt("kpiCrawlsSub", { verified: s.verified || 0, signed: s.signed_agents || 0, ua: s.ua_only || 0 }),
+        mt("kpiCrawlsSub", { verified: s.verified || 0, signed: s.signed_agents || 0, ua: s.ua_only || 0, spoofed: s.spoofed || 0 }),
         s.verified > 0 ? "good" : ""
       ),
       kpiCard(mt("kpiBlocked"), s.blocked_hits || 0, mt("kpiBlockedSub"), s.blocked_hits > 0 ? "fail" : ""),
@@ -1577,6 +1704,26 @@
       setMode("monitor", { updateHash: false });
     }
   }
+
+  window.EyeLevelMonitor = {
+    openForDomain(domain) {
+      const clean = String(domain || "").trim();
+      state.tab = "live";
+      state.prefillDomain = clean;
+      const saved = loadSavedSites();
+      const match = clean && saved.find((item) => item && item.domain && item.domain.toLowerCase() === clean.toLowerCase());
+      if (match) {
+        state.activeSite = { ...match };
+        state.summary = null;
+      } else {
+        state.activeSite = null;
+        state.summary = null;
+        state.notice = null;
+      }
+      setMode("monitor");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+  };
 
   bootMonitor();
 })();

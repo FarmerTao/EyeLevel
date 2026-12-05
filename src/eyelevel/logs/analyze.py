@@ -98,6 +98,9 @@ ip_cache = IpRangeCache()
 def _load_networks(url: str, fetcher) -> tuple[list, bool, str | None]:
     try:
         payload = fetcher(url)
+        head = (payload or "").lstrip()[:64].lower()
+        if head.startswith("<!doctype") or head.startswith("<html"):
+            return [], False, "IP list URL returned HTML instead of JSON"
         prefixes = _prefixes(payload)
         nets = []
         for prefix in prefixes:
@@ -601,7 +604,7 @@ def _prefixes(payload: str) -> list[str]:
         if isinstance(item, str):
             prefixes.append(item)
         elif isinstance(item, dict):
-            for key in ("ipv4Prefix", "ipv6Prefix", "prefix", "cidr", "ip"):
+            for key in ("ipv4Prefix", "ipv6Prefix", "ip_prefix", "ipv6_prefix", "prefix", "cidr", "ip"):
                 if item.get(key):
                     prefixes.append(str(item[key]))
     return prefixes

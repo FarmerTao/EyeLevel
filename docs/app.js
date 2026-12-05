@@ -1,4 +1,5 @@
 const KEY = "eyelevel.lang";
+const RECENT_KEY = "eyelevel.recent.v1";
 const SAMPLES = [
   { id: "logitech", file: "logitech.json" },
   { id: "native-union", file: "native-union.json" },
@@ -25,12 +26,14 @@ const COPY = {
   en: {
     title: "EyeLevel",
     skip: "Analyze a product URL",
-    tagline: "Paste a product URL. The score ranks what to fix first.",
+    tagline: "Paste a product URL. See what breaks and what to fix first.",
     urlLabel: "Product URL",
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "Analyze",
     analyzing: "Analyzing…",
-    probeOpt: "Probe AI crawler UAs",
+    backOverview: "Overview",
+    monitorStore: "Monitor this store",
+    probeOpt: "Probe crawler UAs",
     probeHint: "Also tests crawler UA strings from this server (indicative only)",
     probeTitle: "Crawler UA probe (indicative)",
     probeChallenge: "Challenge",
@@ -38,12 +41,12 @@ const COPY = {
     probeBlocked: "Blocked",
     logitech: "Logitech MX Master 3S",
     "native-union": "Native Union case",
-    examples: "Examples",
-    offline: "Live audit is not connected. Analyze opens a labeled example, not a result for the URL you typed.",
+    examples: "Try",
+    offline: "Live audit is not connected. Analyze opens a labeled example.",
     demoBanner: "Demo mode: showing example report for {sample}; live analysis of {url} needs the audit service.",
     errScript: "The page script hit an error. The search box is still usable.",
-    progress: ["Contacting the audit service…", "Fetching the product page…", "Reading robots and structured data…", "Scoring this run…"],
-    waking: "If the service was idle, waking it can take about a minute.",
+    progress: ["Contacting audit service…", "Fetching product page…", "Parsing HTML & structured data…", "Scoring signals…"],
+    waking: "First request may take a moment.",
     elapsed: "{s} s",
     errInvalid: "Enter an http or https product URL.",
     errTimeout: "The audit timed out. Try again.",
@@ -51,8 +54,8 @@ const COPY = {
     errRate: "Too many audits from this network. Wait a few minutes.",
     errNetwork: "Could not reach the audit service.",
     errExample: "Could not read that example.",
-    scoreCaption: "Optimization priority, not a recommendation probability.",
-    scoreInconclusive: "Score withheld: the product page was not read in this run.",
+    scoreCaption: "Priority score — not recommendation odds.",
+    scoreInconclusive: "Score withheld: page was not read in this run.",
     scoreAria: "Overall score {score} out of 100",
     reportReady: "Report ready. Overall score {score} out of 100.",
     reportInconclusive: "Audit finished: inconclusive.",
@@ -60,16 +63,16 @@ const COPY = {
     verdictNeedsWork: "Needs work",
     verdictBlocked: "Blocked",
     verdictInconclusive: "Inconclusive",
-    notProductNote: "This page does not look like a product detail page; missing Product markup may be expected.",
-    cliRetryLabel: "Run locally from your own IP if this server was rate-limited or blocked:",
+    notProductNote: "Not a product detail page — missing Product markup may be expected.",
+    cliRetryLabel: "Run locally from your own IP if blocked:",
     copyCli: "Copy CLI",
     jsonldTitle: "Suggested Product JSON-LD",
-    jsonldNote: "Filled with facts parsed from this run. Replace every REPLACE_WITH_* placeholder with real store data before publishing.",
+    jsonldNote: "Replace REPLACE_WITH_* placeholders with real store data before publishing.",
     copyJsonld: "Copy JSON-LD",
-    exampleTag: "Example report",
+    exampleTag: "Example",
     untitled: "Product page",
     httpStatus: "HTTP {status}",
-    took: "Audit took {s} s",
+    took: "{s} s",
     copyMd: "Copy Markdown",
     copied: "Copied",
     copyFailed: "Copy failed",
@@ -78,7 +81,7 @@ const COPY = {
     noIssues: "No issues recorded.",
     showAll: "Show all {n} issues",
     showFewer: "Show fewer",
-    why: "Why it matters",
+    why: "Why",
     evidence: "Evidence",
     fix: "Fix",
     breakdown: "Score breakdown",
@@ -86,8 +89,8 @@ const COPY = {
     heuristic: "Heuristic",
     notApplicable: "N/A",
     coverage: "Structured data fields",
-    fieldsComplete: "{n} of {total} fields complete",
-    points: "{earned}/{max} points",
+    fieldsComplete: "{n}/{total} complete",
+    points: "{earned}/{max}",
     complete: "Complete",
     partialField: "Partial",
     missing: "Missing",
@@ -97,9 +100,9 @@ const COPY = {
     sources: "Sources",
     checkedOn: "Docs checked {date}",
     matrix: "Crawler access",
-    robotsUnread: "robots.txt could not be read ({detail}), so the rules for these crawlers are unknown.",
-    trainingNote: "Dashed cards are training crawlers. They are listed but do not change the score.",
-    limits: "Notes and limits of this run",
+    robotsUnread: "robots.txt could not be read ({detail}); rules unknown.",
+    trainingNote: "Dashed = training / ads (not scored).",
+    limits: "Notes & limits",
     allowed: "Allowed",
     blocked: "Blocked",
     unknown: "Unknown",
@@ -114,150 +117,153 @@ const COPY = {
     low: "Low",
     info: "Info",
     cat: { access: "Accessibility", rendering: "Raw HTML", structured_data: "Structured data", consistency: "Consistency", discovery: "Discovery", content: "Content" },
-    purpose: { search_index: "Search index", training: "Training", user_triggered_fetch: "User fetch" },
+    catShort: { access: "Access", rendering: "HTML", structured_data: "Schema", consistency: "Match", discovery: "Discover", content: "Content" },
+    purpose: { search_index: "Search", training: "Training", user_triggered_fetch: "User fetch" },
     navLabel: "Sections",
     navReport: "Report",
     navChecks: "Checks",
     navCrawlers: "Crawlers",
+    navMonitor: "Monitor",
     navCli: "CLI",
     modeLabel: "Workspace",
     modeAudit: "Page Audit",
-    modeMonitor: "Crawler Monitor",
+    modeMonitor: "Monitor",
     headline: "Can AI shopping agents read your product page?",
-    factChecks: "weighted checks",
-    factCrawlers: "crawlers matched",
-    factVendors: "vendors compared with their docs",
-    scrollCue: "See a sample report",
+    factChecks: "checks",
+    factCrawlers: "crawlers",
+    factVendors: "vendors",
+    scrollCue: "Sample report",
     previewEyebrow: "The report",
-    previewTitle: "A report you can work from",
-    previewLead: "Every run ends in one score, a fix list ranked by severity, and the evidence behind each line. This is a saved run, drawn by the same code as a live one.",
+    previewTitle: "Visual diagnosis at a glance",
+    previewLead: "One score, three agent gates, and prioritized fixes backed by raw evidence.",
     previewTabs: "Example reports",
-    previewOpen: "Open the full report",
-    previewLoading: "Loading the saved run…",
+    previewOpen: "Open full report",
+    previewLoading: "Loading saved run…",
     previewOverall: "Overall",
     checksEyebrow: "What it checks",
-    checksTitle: "Six checks, weighted by what an agent needs",
-    checksLead: "Structured data weighs the most, because that is where agents read price, stock and identifiers. The report lists every check behind each part.",
-    accessText: "Can a crawler get the page at all: status, HTTPS, speed, challenge pages, noindex and robots.txt.",
-    renderingText: "Is the product in the HTML before any script runs: title, h1, visible text, price and stock.",
-    structuredText: "Product JSON-LD or microdata, compared field by field with Google's merchant listing docs.",
-    consistencyText: "Do the markup, the visible page and Open Graph agree on name, price and stock?",
-    discoveryText: "Can the URL be found again: canonical, hreflang, robots.txt and the sitemap.",
-    contentText: "Is there enough to answer a shopper: a specific title, a description, specs, FAQ and policies.",
-    tag: { status: "HTTP status", timing: "Response time", priceMachine: "Machine-readable price", stockSignal: "Availability signal", gtin: "gtin or mpn", priceMatch: "Prices match", stockMatch: "Availability matches", specs: "Spec table", policy: "Policy links" },
+    checksTitle: "Six weighted signals",
+    checksLead: "Weighted by what shopping agents read first.",
+    accessText: "Status, challenge walls, noindex & robots.txt.",
+    renderingText: "Title, price & stock before JavaScript runs.",
+    structuredText: "JSON-LD & microdata vs. Merchant Listing spec.",
+    consistencyText: "Visible page, markup & Open Graph match.",
+    discoveryText: "Canonical, hreflang, sitemap & lastmod.",
+    contentText: "Specific title, specs, compatibility & policies.",
     crawlersEyebrow: "Who reads it",
-    crawlersTitle: "21 crawlers, matched one by one",
-    crawlersLead: "Each token is checked against your robots.txt. Search and shopping crawlers count toward the score. Training crawlers are listed but never lower it.",
-    crawlersVendors: "Vendor readiness is compared with each vendor's own documentation, and the report cites it.",
-    legendSearch: "Search and shopping, scored",
-    legendTraining: "Training, listed only",
-    trainingSr: " (training)",
-    pageNode: "Your product page",
-    howEyebrow: "How a run works",
-    howTitle: "Three steps, all on the server",
-    howLead: "The lines under each step come from the saved Logitech run above.",
+    crawlersTitle: "21 crawlers, mapped one by one",
+    crawlersLead: "Shopping crawlers affect your score. Training and ads bots are listed only.",
+    legendSearch: "13 search & shopping (scored)",
+    legendTraining: "8 training / ads (listed only)",
+    pageNode: "Product page",
+    monShowEyebrow: "Live monitor",
+    monShowTitle: "Track real AI crawler visits & clicks",
+    monShowLead: "Verify official IPs, catch WAF 403/429 blocks, and count clicks from ChatGPT, Perplexity & Gemini.",
+    monShowCta: "Open Crawler Monitor →",
+    howEyebrow: "Pipeline",
+    howTitle: "Three steps on the server",
     step1Title: "Fetch like a crawler",
-    step1Text: "The page, robots.txt, sitemaps and llms.txt, 0.35 s apart and about 40 requests at most. A 429 is retried once.",
-    step2Title: "Read the raw HTML",
-    step2Text: "No headless browser and no page JavaScript: JSON-LD, microdata, the visible price and stock, canonical and Open Graph.",
-    step3Title: "Score and rank",
-    step3Text: "Six weighted parts make one score. Issues are sorted by severity, each with its evidence and a fix.",
+    step1Text: "Polite requests, 0.35 s apart.",
+    step2Title: "Parse raw HTML",
+    step2Text: "No headless browser or JS.",
+    step3Title: "Score & rank",
+    step3Text: "Weighted score + fix order.",
     cliEyebrow: "Open source",
-    cliTitle: "Run the audit on your own machine",
-    cliLead: "The same audit runs from the command line and writes Markdown or JSON. It can also read your access logs to show which AI crawlers really came.",
-    cliAudit: "One URL, the same report as this page.",
-    cliLogs: "AI crawler visits in nginx or Cloudflare logs, checked against published IP ranges.",
-    cliServe: "This page and its API on localhost.",
-    cliSource: "View the source on GitHub",
-    closeTitle: "The score ranks what to fix first. It is not the chance that an agent recommends you.",
-    closeText: "No headless browser runs and page JavaScript is not executed. A report covers only what that run fetched.",
+    cliTitle: "Run locally or in CI",
+    cliAudit: "Diagnose URLs with CI exit codes.",
+    cliLogs: "Verify crawler IPs in access logs.",
+    cliServe: "Run this web app + API locally.",
+    cliSource: "View source on GitHub",
+    closeTitle: "The score ranks fixes — not recommendation odds.",
+    closeText: "Raw HTML only, no JavaScript executed.",
     closeCta: "Analyze a product URL",
-    footLayer: "EyeLevel: page audit + live AI crawler & exposure monitor",
-    footSource: "Source on GitHub",
-    footFonts: "Geist and Geist Mono, SIL Open Font License",
+    footLayer: "EyeLevel · Page audit & AI crawler monitor",
+    footSource: "GitHub",
+    footFonts: "Geist Fonts (OFL)",
   },
   zh: {
     title: "EyeLevel",
     skip: "审计一个商品 URL",
-    tagline: "粘贴商品 URL。分数只排列该先改什么。",
+    tagline: "贴入商品页链接，一眼看清卡在哪、先改什么。",
     urlLabel: "商品 URL",
     urlPlaceholder: "https://shop.example/products/item",
     analyze: "分析",
-    analyzing: "正在分析…",
-    probeOpt: "同时用 AI 爬虫 UA 实测探测",
-    probeHint: "从当前服务器模拟各家爬虫 UA 额外发请求（仅供参考，不同于官方 IP）",
-    probeTitle: "AI 爬虫 UA 实测探测（仅供参考）",
-    probeChallenge: "人机挑战页",
-    probeOk: "正常返回",
+    analyzing: "分析中…",
+    backOverview: "返回概览",
+    monitorStore: "监控该店铺",
+    probeOpt: "实测爬虫 UA",
+    probeHint: "从当前服务器模拟各家爬虫 UA 额外请求（仅供参考，非官方 IP）",
+    probeTitle: "爬虫 UA 实测（仅供参考）",
+    probeChallenge: "人机挑战",
+    probeOk: "正常",
     probeBlocked: "被拦截",
     logitech: "罗技 MX Master 3S",
     "native-union": "Native Union 手机壳",
     examples: "示例",
-    offline: "实时审计还没接上。点分析会打开一份标明来源的示例，不是你输入的网址的结果。",
-    demoBanner: "演示模式：正在展示「{sample}」的示例报告；对 {url} 的实时分析需要审计服务。",
-    errScript: "页面脚本出错了。搜索框仍然可以用。",
-    progress: ["正在联系审计服务…", "正在抓取商品页…", "正在读 robots 和结构化数据…", "正在打分…"],
-    waking: "如果服务刚从空闲里醒来，大约要一分钟。",
+    offline: "实时审计未连接，点击分析将展示示例报告。",
+    demoBanner: "演示模式：当前展示「{sample}」示例报告；实时分析 {url} 需要后端服务。",
+    errScript: "页面脚本出错，搜索框仍可使用。",
+    progress: ["连接审计服务…", "抓取商品页…", "解析 HTML 与结构化数据…", "计算分项得分…"],
+    waking: "首次请求可能需要稍等片刻。",
     elapsed: "{s} 秒",
     errInvalid: "请输入 http 或 https 的商品 URL。",
-    errTimeout: "这次审计超时了。再试一次。",
-    errBlocked: "商店拦住了这次抓取。",
-    errRate: "这个网络的审计次数太多了。等几分钟再试。",
-    errNetwork: "连不上审计服务。",
-    errExample: "读不到这个示例。",
-    scoreCaption: "优化优先级，不是被推荐的概率。",
-    scoreInconclusive: "本次未成功读取商品页，不以总分作为页面质量判断。",
+    errTimeout: "审计超时，请重试。",
+    errBlocked: "商店拦截了本次抓取。",
+    errRate: "请求过于频繁，请几分钟后再试。",
+    errNetwork: "无法连接审计服务。",
+    errExample: "示例报告加载失败。",
+    scoreCaption: "修复优先级分数，非推荐概率。",
+    scoreInconclusive: "本次未读到页面，暂不计总分。",
     scoreAria: "总分 {score}，满分 100",
-    reportReady: "报告已生成。总分 {score}，满分 100。",
+    reportReady: "报告已生成，总分 {score}。",
     reportInconclusive: "审计完成：本次无法下结论。",
     verdictReady: "已就绪",
-    verdictNeedsWork: "需要改进",
+    verdictNeedsWork: "待改进",
     verdictBlocked: "被挡住",
-    verdictInconclusive: "无法下结论",
-    notProductNote: "这个页面看起来不像商品详情页，缺少 Product 结构化标记不一定代表站点有问题。",
-    cliRetryLabel: "如果店铺限制了当前审计服务器的机房 IP，可以在本地网络执行命令复测：",
+    verdictInconclusive: "无法判断",
+    notProductNote: "该页不像商品详情页，缺少 Product 标记属正常现象。",
+    cliRetryLabel: "若机房 IP 被限流，可在本地网络运行复测：",
     copyCli: "复制命令",
-    jsonldTitle: "建议补充的 Product JSON-LD 骨架",
-    jsonldNote: "已自动填入本次抓到的商品字段，上线前请把所有 REPLACE_WITH_* 占位符替换为真实数据。",
+    jsonldTitle: "建议补充的 Product JSON-LD",
+    jsonldNote: "上线前请替换所有 REPLACE_WITH_* 占位符。",
     copyJsonld: "复制 JSON-LD",
-    exampleTag: "示例报告",
+    exampleTag: "示例",
     untitled: "商品页",
     httpStatus: "HTTP {status}",
-    took: "审计用时 {s} 秒",
+    took: "{s} 秒",
     copyMd: "复制 Markdown",
     copied: "已复制",
     copyFailed: "复制失败",
     downloadJson: "下载 JSON",
     issues: "优先问题",
-    noIssues: "没有记下问题。",
-    showAll: "显示全部 {n} 个问题",
+    noIssues: "未发现问题。",
+    showAll: "展开全部 {n} 项",
     showFewer: "收起",
-    why: "为什么重要",
+    why: "影响",
     evidence: "证据",
-    fix: "怎么改",
+    fix: "改法",
     breakdown: "分项得分",
     weight: "权重 {n}%",
     heuristic: "启发式",
     notApplicable: "不适用",
-    coverage: "结构化数据字段",
-    fieldsComplete: "{total} 个字段里 {n} 个完整",
-    points: "{earned}/{max} 分",
+    coverage: "结构化字段覆盖",
+    fieldsComplete: "{n}/{total} 完整",
+    points: "{earned}/{max}",
     complete: "完整",
     partialField: "部分",
     missing: "缺失",
-    vendors: "厂商",
+    vendors: "厂商对照",
     crawlers: "爬虫",
     specs: "规范",
-    sources: "来源",
-    checkedOn: "文档核对于 {date}",
-    matrix: "爬虫访问",
-    robotsUnread: "这次读不到 robots.txt（{detail}），这些爬虫的规则未知。",
-    trainingNote: "虚线卡片是训练爬虫：只列出来，不影响分数。",
-    limits: "这次审计的说明与局限",
+    sources: "出处",
+    checkedOn: "核对于 {date}",
+    matrix: "爬虫放行矩阵",
+    robotsUnread: "无法读取 robots.txt（{detail}），规则未知。",
+    trainingNote: "虚线卡片为训练/广告爬虫，不计入总分。",
+    limits: "审计说明与局限",
     allowed: "允许",
     blocked: "拒绝",
     unknown: "未知",
-    unchecked: "未检查",
+    unchecked: "未查",
     ready: "就绪",
     partial: "部分",
     gaps: "有缺口",
@@ -268,67 +274,68 @@ const COPY = {
     low: "低",
     info: "提示",
     cat: { access: "可访问性", rendering: "原始 HTML", structured_data: "结构化数据", consistency: "一致性", discovery: "可发现性", content: "内容" },
-    purpose: { search_index: "搜索索引", training: "训练", user_triggered_fetch: "用户触发抓取" },
+    catShort: { access: "访问", rendering: "HTML", structured_data: "结构化", consistency: "一致", discovery: "发现", content: "内容" },
+    purpose: { search_index: "搜索", training: "训练", user_triggered_fetch: "用户抓取" },
     navLabel: "页面导航",
     navReport: "报告",
     navChecks: "检查项",
     navCrawlers: "爬虫",
-    navCli: "命令行",
+    navMonitor: "监控",
+    navCli: "CLI",
     modeLabel: "功能切换",
     modeAudit: "页面诊断",
-    modeMonitor: "爬虫与曝光监控",
-    headline: "AI 购物代理读得懂你的商品页吗？",
-    factChecks: "项加权检查",
-    factCrawlers: "个爬虫逐个核对",
-    factVendors: "家厂商按官方文档对照",
-    scrollCue: "看一份示例报告",
-    previewEyebrow: "报告",
-    previewTitle: "一份能照着改的报告",
-    previewLead: "每次审计都会给出一个分数、一份按严重程度排好的修改清单，以及每一条背后的证据。下面是一次保存下来的审计，和实时结果用同一套代码绘制。",
+    modeMonitor: "爬虫监控",
+    headline: "AI 代理读得懂你的商品页吗？",
+    factChecks: "项检查",
+    factCrawlers: "个爬虫",
+    factVendors: "家厂商",
+    scrollCue: "看示例报告",
+    previewEyebrow: "诊断报告",
+    previewTitle: "一眼看清问题与改法",
+    previewLead: "一个总分、三道关卡、逐条证据，不用翻日志。",
     previewTabs: "示例报告",
     previewOpen: "打开完整报告",
-    previewLoading: "正在读取保存的审计…",
+    previewLoading: "正在加载示例…",
     previewOverall: "总分",
-    checksEyebrow: "检查什么",
-    checksTitle: "六项检查，按代理的需要加权",
-    checksLead: "结构化数据权重最高，因为代理从这里读价格、库存和商品标识。报告会列出每一项背后的全部检查。",
-    accessText: "爬虫到底能不能拿到页面：状态码、HTTPS、速度、挑战页、noindex 和 robots.txt。",
-    renderingText: "不跑任何脚本时，HTML 里有没有商品：标题、h1、可见文字、价格和库存。",
-    structuredText: "Product 的 JSON-LD 或 microdata，逐个字段对照 Google merchant listing 文档。",
-    consistencyText: "标记、页面可见内容和 Open Graph 在名称、价格、库存上是否一致？",
-    discoveryText: "这个 URL 还能不能被找到：canonical、hreflang、robots.txt 和 sitemap。",
-    contentText: "内容够不够回答购物者：具体的标题、描述、规格、FAQ 和政策。",
-    tag: { status: "HTTP 状态", timing: "响应时间", priceMachine: "机器可读价格", stockSignal: "库存信号", gtin: "gtin 或 mpn", priceMatch: "价格一致", stockMatch: "库存一致", specs: "规格表", policy: "政策链接" },
-    crawlersEyebrow: "谁在读",
-    crawlersTitle: "21 个爬虫，逐个核对",
-    crawlersLead: "每个爬虫标识都会和你的 robots.txt 逐条匹配。搜索和购物爬虫计入分数；训练爬虫只列出来，不会扣分。",
-    crawlersVendors: "厂商就绪度按各家官方文档核对，报告里附上出处。",
-    legendSearch: "搜索与购物，计分",
-    legendTraining: "训练，只列出",
-    trainingSr: "（训练）",
-    pageNode: "你的商品页",
-    howEyebrow: "一次审计怎么跑",
-    howTitle: "三步，全部在服务器上完成",
-    howLead: "每一步下面的几行，都来自上面那次保存的罗技审计。",
-    step1Title: "像爬虫一样抓取",
-    step1Text: "商品页、robots.txt、sitemap 和 llms.txt，请求间隔 0.35 秒，最多约 40 次。遇到 429 只重试一次。",
-    step2Title: "读原始 HTML",
-    step2Text: "不用无头浏览器，也不执行页面 JavaScript：读 JSON-LD、microdata、可见的价格和库存、canonical 和 Open Graph。",
-    step3Title: "打分并排序",
-    step3Text: "六个加权部分合成一个分数；问题按严重程度排序，每条都附证据和改法。",
-    cliEyebrow: "开源",
-    cliTitle: "在自己的机器上跑审计",
-    cliLead: "同样的审计可以在命令行运行，输出 Markdown 或 JSON；还能读访问日志，看哪些 AI 爬虫真的来过。",
-    cliAudit: "一个 URL，和本页一样的报告。",
-    cliLogs: "从 nginx 或 Cloudflare 日志里找 AI 爬虫，并对照公开的 IP 段。",
-    cliServe: "在 localhost 上运行本页和它的 API。",
-    cliSource: "在 GitHub 查看源码",
-    closeTitle: "分数只排列先改什么，不是被代理推荐的概率。",
-    closeText: "不运行无头浏览器，也不执行页面 JavaScript。报告只覆盖那一次抓到的内容。",
-    closeCta: "分析一个商品 URL",
-    footLayer: "EyeLevel：页面诊断 + AI 爬虫与曝光监控",
-    footSource: "GitHub 源码",
-    footFonts: "Geist 与 Geist Mono，SIL Open Font License",
+    checksEyebrow: "检查维度",
+    checksTitle: "六大加权信号",
+    checksLead: "按购物代理的读取优先级加权。",
+    accessText: "状态码、挑战页、noindex 与 robots.txt。",
+    renderingText: "不跑 JS 时的标题、价格与库存。",
+    structuredText: "JSON-LD / Microdata 对照商户规范。",
+    consistencyText: "页面可见内容与结构化标记一致。",
+    discoveryText: "canonical、hreflang、sitemap 与 lastmod。",
+    contentText: "标题、规格表、兼容信息与政策页。",
+    crawlersEyebrow: "覆盖范围",
+    crawlersTitle: "21 个爬虫逐一匹配",
+    crawlersLead: "购物与搜索爬虫计分；训练与广告爬虫仅记录。",
+    legendSearch: "13 个购物与搜索（计分）",
+    legendTraining: "8 个训练 / 广告（仅列出）",
+    pageNode: "商品页",
+    monShowEyebrow: "实时监控",
+    monShowTitle: "看见真实 AI 爬虫来访与引流",
+    monShowLead: "核验官方 IP、捕捉 WAF 403/429 拦截、统计 ChatGPT / Perplexity / Gemini 引流点击。",
+    monShowCta: "进入爬虫监控 →",
+    howEyebrow: "执行流程",
+    howTitle: "服务端三步完成",
+    step1Title: "按爬虫节奏抓取",
+    step1Text: "间隔 0.35 秒，限额抓取。",
+    step2Title: "直读原始 HTML",
+    step2Text: "不跑无头浏览器和 JS。",
+    step3Title: "加权打分排序",
+    step3Text: "六项合成总分与修复顺序。",
+    cliEyebrow: "开源本地运行",
+    cliTitle: "命令行与 CI 集成",
+    cliAudit: "命令行诊断，支持 CI 退出码。",
+    cliLogs: "离线解析访问日志并核验 IP。",
+    cliServe: "本地一键启动网页与 API。",
+    cliSource: "GitHub 源码",
+    closeTitle: "分数只排修复顺序，不代表推荐概率。",
+    closeText: "仅解析原始 HTML，不执行页面脚本。",
+    closeCta: "立即分析商品页",
+    footLayer: "EyeLevel · 页面诊断与 AI 爬虫监控",
+    footSource: "GitHub",
+    footFonts: "Geist 字体 (OFL)",
   },
 };
 
@@ -414,15 +421,41 @@ function configuredBase() {
 }
 
 function apiBase() {
-  const configured = configuredBase();
-  if (configured) return configured;
+  try {
+    const override = new URLSearchParams(location.search).get("api");
+    if (override) return override.trim().replace(/\/$/, "");
+  } catch (error) {
+    // ignore
+  }
   const host = location.hostname;
   if (host === "localhost" || host === "127.0.0.1") return "";
+  const configured = configuredBase();
+  if (configured) return configured;
   return null;
 }
 
 function demoMode() {
-  return !configuredBase() && apiBase() === null;
+  return apiBase() === null;
+}
+
+function loadRecent() {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((u) => typeof u === "string" && /^https?:\/\//i.test(u)).slice(0, 3) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveRecent(url) {
+  try {
+    const list = loadRecent().filter((item) => item !== url);
+    list.unshift(url);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 3)));
+  } catch (error) {
+    // ignore
+  }
 }
 
 function reducedMotion() {
@@ -439,6 +472,7 @@ function applyCopy() {
   for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
   for (const node of document.querySelectorAll("[data-i18n-placeholder]")) node.placeholder = t(node.dataset.i18nPlaceholder);
   for (const node of document.querySelectorAll("[data-i18n-label]")) node.setAttribute("aria-label", t(node.dataset.i18nLabel));
+  for (const node of document.querySelectorAll("[data-i18n-title]")) node.setAttribute("title", t(node.dataset.i18nTitle));
   for (const button of document.querySelectorAll("[data-set-lang]")) {
     button.setAttribute("aria-pressed", button.dataset.setLang === lang ? "true" : "false");
   }
@@ -543,6 +577,15 @@ function buildChips() {
     const warm = () => fetchSample(sample.id, lang).catch(() => {});
     button.addEventListener("pointerenter", warm, { once: true });
     button.addEventListener("focus", warm, { once: true });
+    chips.append(button);
+  }
+  for (const recentUrl of loadRecent()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pill chip recent";
+    button.textContent = hostOf(recentUrl) || recentUrl;
+    button.title = recentUrl;
+    button.addEventListener("click", () => analyze(recentUrl));
     chips.append(button);
   }
 }
@@ -765,7 +808,7 @@ async function analyze(raw, options) {
     const response = await fetch(apiBase() + "/api/audit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: target, lang: askedLang, max_pages: 1, probe_ua: probeUa }),
+      body: JSON.stringify({ url: target, lang: askedLang, max_pages: 3, probe_ua: probeUa }),
       signal: controller.signal,
     });
     let payload = null;
@@ -784,6 +827,8 @@ async function analyze(raw, options) {
       return;
     }
     liveCache.set(cacheKey, payload);
+    saveRecent(target);
+    buildChips();
     view = { kind: "live", url: target };
     render(payload, { fresh });
     if (!payload.diagnosis) {
@@ -1079,6 +1124,16 @@ function metaLine(data) {
 
 function reportActions(data) {
   const row = el("div", "actions");
+  const domain = hostOf(reportUrl(data));
+  if (domain) {
+    const mon = pillButton(t("monitorStore"), "accent");
+    mon.addEventListener("click", () => {
+      if (window.EyeLevelMonitor && typeof window.EyeLevelMonitor.openForDomain === "function") {
+        window.EyeLevelMonitor.openForDomain(domain);
+      }
+    });
+    row.append(mon);
+  }
   if (data.markdown) {
     const copy = pillButton(t("copyMd"), "", "copy");
     copy.addEventListener("click", () => copyText(String(data.markdown), copy));
@@ -1188,6 +1243,24 @@ function tallyList(rows) {
   return { list, tally };
 }
 
+function severityStrip(issues) {
+  const tally = new Map();
+  for (const issue of issues) {
+    const sev = severityOf(issue);
+    tally.set(sev, (tally.get(sev) || 0) + 1);
+  }
+  const strip = el("div", "sev-strip");
+  strip.setAttribute("aria-hidden", "true");
+  for (const sev of SEVERITY_ORDER) {
+    const n = tally.get(sev);
+    if (!n) continue;
+    const seg = el("span", "sev-seg " + sev);
+    seg.style.setProperty("--n", String(n));
+    strip.append(seg);
+  }
+  return strip;
+}
+
 function issuesPanel(data) {
   const issues = sortIssues(data);
   const card = panel("issues", t("issues"), { count: issues.length ? String(issues.length) : "" });
@@ -1195,6 +1268,7 @@ function issuesPanel(data) {
     card.append(el("p", "empty", t("noIssues")));
     return card;
   }
+  card.append(severityStrip(issues));
   const list = el("ol", "issue-list");
   const extras = [];
   issues.forEach((issue, index) => {
@@ -1255,6 +1329,51 @@ function orderedCategories(data) {
   return ordered.concat(categories.filter((category) => !CATEGORY_ORDER.includes(category.id)));
 }
 
+function radarChart(categories) {
+  const list = categories.slice(0, 6);
+  if (list.length < 3) return null;
+  const cx = 150;
+  const cy = 108;
+  const R = 72;
+  const n = list.length;
+  const point = (index, ratio) => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / n;
+    return [cx + Math.cos(angle) * R * ratio, cy + Math.sin(angle) * R * ratio];
+  };
+  const wrap = el("div", "radar-wrap");
+  const svg = svgEl("svg", { class: "radar-svg", viewBox: "0 0 300 216", role: "img", "aria-label": t("breakdown") });
+  for (const level of [0.33, 0.66, 1]) {
+    const pts = list.map((_, idx) => point(idx, level).map((v) => v.toFixed(1)).join(",")).join(" ");
+    svg.append(svgEl("polygon", { class: "radar-ring", points: pts }));
+  }
+  list.forEach((cat, idx) => {
+    const [x, y] = point(idx, 1);
+    svg.append(svgEl("line", { class: "radar-axis", x1: String(cx), y1: String(cy), x2: x.toFixed(1), y2: y.toFixed(1) }));
+  });
+  const dataPts = list.map((cat, idx) => {
+    const raw = Number(cat.score);
+    const ratio = cat.score == null || !Number.isFinite(raw) ? 0 : Math.max(0.06, Math.min(1, raw / 100));
+    return point(idx, ratio);
+  });
+  svg.append(svgEl("polygon", { class: "radar-poly", points: dataPts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ") }));
+  list.forEach((cat, idx) => {
+    const raw = Number(cat.score);
+    const val = cat.score == null || !Number.isFinite(raw) ? null : Math.round(raw);
+    const [px, py] = dataPts[idx];
+    svg.append(svgEl("circle", { class: "radar-dot " + scoreState(val), cx: px.toFixed(1), cy: py.toFixed(1), r: "4" }));
+    const [lx, ly] = point(idx, 1.24);
+    const anchor = Math.abs(lx - cx) < 12 ? "middle" : lx > cx ? "start" : "end";
+    const shortName = (COPY[lang].catShort && COPY[lang].catShort[cat.id]) || catLabel(cat.id, cat.label);
+    const label = svgEl("text", { class: "radar-lbl", x: lx.toFixed(1), y: (ly - 2).toFixed(1), "text-anchor": anchor });
+    label.textContent = shortName;
+    const scoreTxt = svgEl("text", { class: "radar-val", x: lx.toFixed(1), y: (ly + 11).toFixed(1), "text-anchor": anchor });
+    scoreTxt.textContent = val == null ? "—" : String(val);
+    svg.append(label, scoreTxt);
+  });
+  wrap.append(svg);
+  return wrap;
+}
+
 function breakdownPanel(data) {
   const card = panel("breakdown", t("breakdown"));
   const categories = orderedCategories(data);
@@ -1262,6 +1381,8 @@ function breakdownPanel(data) {
     card.append(el("p", "empty", t("unknown")));
     return card;
   }
+  const radar = radarChart(categories);
+  if (radar) card.append(radar);
   const list = el("ul", "rows");
   for (const category of categories) {
     const raw = Number(category.score);
@@ -1344,6 +1465,25 @@ function orderedVendors(vendors) {
   return known.filter((id) => byId.has(id)).map((id) => byId.get(id)).concat(vendors.filter((vendor) => !known.includes(vendor.id)));
 }
 
+function vendorMeter(protocols) {
+  let present = 0;
+  let total = 0;
+  for (const p of protocols || []) {
+    for (const f of p.fields || []) {
+      if (f.status === "present" || f.status === "missing") {
+        total += 1;
+        if (f.status === "present") present += 1;
+      }
+    }
+  }
+  const box = el("span", "vendor-meter");
+  if (!total) return box;
+  const pct = Math.round((present / total) * 100);
+  const state = present === total ? "pass" : present > 0 ? "warn" : "fail";
+  box.append(meter(pct, state), el("span", "mono", present + "/" + total));
+  return box;
+}
+
 function vendorsPanel(data) {
   const card = panel("vendors", t("vendors"));
   const vendors = orderedVendors(data.vendors || []);
@@ -1357,7 +1497,13 @@ function vendorsPanel(data) {
     const protocols = vendor.protocols || [];
     const item = el("li", "");
     const button = rowButton("vendor-row");
-    button.append(el("span", "row-title", VENDOR_NAMES[vendor.id] || vendor.name || vendor.id), crawlerDots(crawlers), statusPill(readinessState(vendor.readiness), readinessWord(vendor.readiness)), chevron());
+    button.append(
+      el("span", "row-title", VENDOR_NAMES[vendor.id] || vendor.name || vendor.id),
+      crawlerDots(crawlers),
+      vendorMeter(protocols),
+      statusPill(readinessState(vendor.readiness), readinessWord(vendor.readiness)),
+      chevron()
+    );
     const detail = el("div", "row-detail vendor-detail");
     if (vendor.readiness_label) detail.append(el("p", "lead", vendor.readiness_label));
     if (vendor.summary) detail.append(el("p", "", vendor.summary));
@@ -1775,6 +1921,20 @@ async function showPreview(animate) {
 }
 
 function previewNodes(data) {
+  const nodes = [];
+  const diag = data.diagnosis || null;
+  if (diag && Array.isArray(diag.stages) && diag.stages.length) {
+    const strip = el("div", "pv-stages");
+    for (const stage of diag.stages) {
+      const st = ["pass", "warn", "fail", "unknown"].includes(stage.status) ? stage.status : "unknown";
+      const box = el("div", "pv-stage " + st);
+      const left = el("span", "pv-stage-l");
+      left.append(icon(st), el("span", "", stage.question || stage.id || ""));
+      box.append(left, el("span", "pv-stage-s", stage.status_label || t(st)));
+      strip.append(box);
+    }
+    nodes.push(strip);
+  }
   const main = el("div", "pv-col pv-main");
   const head = el("div", "pv-head");
   const label = el("div", "pv-label");
@@ -1816,7 +1976,8 @@ function previewNodes(data) {
     chips.append(chip);
   }
   foot.append(chips, tallyList(matrixRows(data)).list);
-  return [main, side, foot];
+  nodes.push(main, side, foot);
+  return nodes;
 }
 
 function initWeights() {
@@ -1898,8 +2059,41 @@ function boot() {
     buildChips();
     applyCopy();
     initLanding();
-    // Focusing on load would pop the keyboard open on phones.
-    if (finePointer()) urlInput.focus({ preventScroll: true });
+    const backBtn = document.querySelector("#back-overview");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        clearReport();
+        scheduleLines();
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      });
+    }
+    const brandHome = document.querySelector("#brand-home");
+    if (brandHome) {
+      brandHome.addEventListener("click", (event) => {
+        if (report) {
+          event.preventDefault();
+          clearReport();
+          scheduleLines();
+          window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+        }
+      });
+    }
+    const openMonitorCta = document.querySelector("#open-monitor-cta");
+    if (openMonitorCta) {
+      openMonitorCta.addEventListener("click", () => {
+        const monBtn = document.querySelector('[data-mode="monitor"]');
+        if (monBtn) monBtn.click();
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      });
+    }
+    const queryUrl = new URLSearchParams(location.search).get("url");
+    if (queryUrl && !String(location.hash || "").startsWith("#monitor")) {
+      urlInput.value = queryUrl;
+      analyze(queryUrl);
+    } else if (finePointer()) {
+      // Focusing on load would pop the keyboard open on phones.
+      urlInput.focus({ preventScroll: true });
+    }
   } catch (error) {
     showLiveError(t("errScript"));
   }

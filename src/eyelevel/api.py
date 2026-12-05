@@ -178,6 +178,8 @@ class ReportCache:
 
 limiter = RateLimiter()
 site_limiter = RateLimiter(limit_env="EYELEVEL_SITE_RATE_LIMIT", default_limit=15)
+log_limiter = RateLimiter(limit_env="EYELEVEL_LOG_RATE_LIMIT", default_limit=20)
+ingest_limiter = RateLimiter(limit_env="EYELEVEL_INGEST_RATE_LIMIT", default_limit=300)
 slots = AuditSlots()
 cache = ReportCache()
 
@@ -394,11 +396,14 @@ def post_audit(body: AuditRequest, request: Request) -> dict:
 
 
 @app.post("/api/logs")
-async def post_logs(file: UploadFile = File(...), lang: str = "en") -> dict:
+async def post_logs(request: Request, file: UploadFile = File(...), lang: str = "en") -> dict:
     try:
         chosen = normalize_lang(lang)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    log_limiter.prune()
+    if not log_limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say(chosen, "请求太频繁，请稍后再试"))
     raw = await file.read(8_000_000)
     if not raw:
         raise HTTPException(status_code=400, detail=say(chosen, "日志文件是空的"))
@@ -407,7 +412,10 @@ async def post_logs(file: UploadFile = File(...), lang: str = "en") -> dict:
 
 
 @app.post("/api/logs/text")
-def post_logs_text(body: LogTextRequest) -> dict:
+def post_logs_text(body: LogTextRequest, request: Request) -> dict:
+    log_limiter.prune()
+    if not log_limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say(body.lang, "请求太频繁，请稍后再试"))
     if not body.text or not body.text.strip():
         raise HTTPException(status_code=400, detail=say(body.lang, "日志内容为空"))
     if len(body.text.encode("utf-8")) > 8_000_000:
@@ -463,6 +471,9 @@ def monitor_site_summary(site_id: str, request: Request, days: int = 14, token: 
 
 @app.post("/api/monitor/ingest")
 async def monitor_ingest(request: Request) -> dict:
+    ingest_limiter.prune()
+    if not ingest_limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say("en", "请求太频繁，请稍后再试"))
     raw_bytes = await request.body()
     if len(raw_bytes) > 2_000_000:
         raise HTTPException(status_code=413, detail="Payload exceeds 2 MB limit")
@@ -498,6 +509,9 @@ async def monitor_ingest(request: Request) -> dict:
 
 @app.post("/api/monitor/beacon")
 async def monitor_beacon(request: Request) -> dict:
+    ingest_limiter.prune()
+    if not ingest_limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say("en", "请求太频繁，请稍后再试"))
     raw_bytes = await request.body()
     if len(raw_bytes) > 64_000:
         raise HTTPException(status_code=413, detail="Beacon payload too large")
@@ -535,6 +549,9 @@ async def monitor_import_log(site_id: str, request: Request, lang: str = "en") -
         chosen = normalize_lang(lang)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    log_limiter.prune()
+    if not log_limiter.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=say(chosen, "请求太频繁，请稍后再试"))
     key = _ingest_key_from(request)
     if not key:
         raise HTTPException(status_code=401, detail=say(chosen, "缺少采集密钥"))

@@ -104,12 +104,7 @@ def _guard_host(hostname: str, unresolved_ok: bool = False) -> str | None:
             return f"拒绝访问非公网地址 {host}"
         return None
     try:
-        previous = socket.getdefaulttimeout()
-        socket.setdefaulttimeout(5.0)
-        try:
-            infos = socket.getaddrinfo(host, None)
-        finally:
-            socket.setdefaulttimeout(previous)
+        infos = socket.getaddrinfo(host, None)
     except socket.gaierror as exc:
         if unresolved_ok:
             return None

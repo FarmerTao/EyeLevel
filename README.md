@@ -24,7 +24,7 @@ Every audit answers three questions, in the order an agent meets them:
 
 | Question | What EyeLevel checks |
 | --- | --- |
-| **Can agents fetch it?** | HTTP status, bot-challenge pages, `noindex` and `nosnippet`, and robots.txt for 19 crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Googlebot, Storebot-Google, Claude-SearchBot, Bingbot, Amzn-SearchBot and more), read per RFC 9309 |
+| **Can agents fetch it?** | HTTP status, bot-challenge pages, `noindex` and `nosnippet`, and robots.txt for 21 crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Googlebot, Storebot-Google, Claude-SearchBot, Bingbot, Amzn-SearchBot and more), read per RFC 9309 |
 | **Can they read the product facts?** | The raw HTML only, with no JavaScript run: Product and Offer markup (JSON-LD, Microdata, RDFa), price, currency and availability, and whether the visible page agrees with its own markup |
 | **Is it ready to be recommended?** | Brand, GTIN or MPN, shipping and return policies, description and specs, canonical URL, sitemap listing, and the page fields OpenAI, Google and Microsoft publish for shopping |
 
@@ -151,6 +151,14 @@ The API is a FastAPI app (`eyelevel.api:app`). Interactive reference: `/docs`.
 | --- | --- |
 | `POST /api/audit` | Run an audit. Body: `url` (required), `lang` (`en`/`zh`), `max_pages` (1–10), `probe_ua`, `fresh` |
 | `POST /api/logs` | Upload an access log (multipart `file`, up to 8 MB); `?lang=en\|zh` |
+| `POST /api/logs/text` | Analyze pasted access-log text (`{"text": "...", "lang": "en"}`, up to 8 MB) |
+| `POST /api/monitor/sites` | Create a monitored store (`domain`, optional `name`, `seed_sample`) and get `ingest_key`, `view_token` & integration snippets |
+| `GET /api/monitor/sites/{site_id}/summary` | Dashboard metrics, timeline, crawler verification breakdown, top exposed pages & AI referral clicks |
+| `POST /api/monitor/ingest` | Push server-side crawler / Signature-Agent / AI referral events (Cloudflare Worker, edge proxy) |
+| `POST /api/monitor/beacon` | Storefront browser beacon for AI referral clicks (e.g. Shopify Custom Web Pixel) |
+| `POST /api/monitor/sites/{site_id}/import-log` | Import Nginx / Caddy / Cloudflare Logpush logs into a monitored site |
+| `POST /api/monitor/sites/{site_id}/sample` | Populate a 14-day demonstration dataset for a monitored site |
+| `DELETE /api/monitor/sites/{site_id}/events` | Clear all recorded events for a monitored site |
 | `GET /api/health` | Liveness and version |
 | `GET /api/meta` | Version, roadmap layers and the crawler catalog |
 
@@ -180,6 +188,8 @@ Identical requests within `EYELEVEL_CACHE_TTL` are answered from a cache; `"fres
 | `EYELEVEL_MAX_PAGES` | 3 | Cap on `max_pages` (hard maximum 10) |
 | `EYELEVEL_AUDIT_TIMEOUT` | 90 | Seconds after which an audit starts no new requests |
 | `EYELEVEL_RATE_LIMIT` / `EYELEVEL_RATE_WINDOW` | 6 / 600 | Audits per client address per window (seconds) |
+| `EYELEVEL_LOG_RATE_LIMIT` / `EYELEVEL_INGEST_RATE_LIMIT` | 20 / 300 | Log analysis and telemetry ingest requests per client address per window |
+| `EYELEVEL_DB_PATH` | `/tmp/eyelevel-monitor.db` | SQLite file for Crawler Monitor sites & events (point to a persistent disk in production) |
 | `EYELEVEL_MAX_CONCURRENT` | 3 | Audits running at once |
 | `EYELEVEL_CACHE_TTL` | 300 | Seconds a report is reused; `0` turns the cache off |
 | `EYELEVEL_CLIENT_IP_HEADER` | `cf-connecting-ip,x-forwarded-for` | Headers tried, in order, for the address the rate limit counts. Render runs behind Cloudflare, which sets `CF-Connecting-IP` and does not let clients forge it. Leave it empty to use the socket address |
@@ -255,12 +265,13 @@ The tests use saved HTML, robots files and log snippets, and never touch the net
 | `src/eyelevel/audit/extract.py`, `structured.py`, `robots.py` | HTML facts, JSON-LD / Microdata / RDFa, robots.txt rules |
 | `src/eyelevel/cli.py`, `terminal.py` | The command line and its summary |
 | `src/eyelevel/api.py` | The HTTP API, rate limit, cache and static files |
-| `src/eyelevel/logs/` | Access-log analysis |
-| `docs/` | The GitHub Pages site |
-| `web/` | The React app bundled by `Dockerfile` |
+| `src/eyelevel/logs/` | Access-log analysis, IP range verification, AI referral & Signature-Agent matching |
+| `src/eyelevel/monitor/` | SQLite telemetry store and copy-ready Cloudflare Worker / Shopify Pixel snippets |
+| `docs/` | The GitHub Pages site (Page Audit + Crawler Monitor) |
+| `web/` | Legacy React app bundled by `Dockerfile` |
 
 Report text is written in Chinese in the source and translated through `src/eyelevel/data/en_phrases.json`. A test fails if an English report still contains Chinese, so add a phrase whenever you add or change a sentence.
 
 ## Roadmap
 
-Only the page audit exists. The later layers have reserved places and no code yet: feed and protocol comparison (OpenAI Product Feed, Google Merchant Center), identifier and attribute coverage, controlled A/B choice simulation, and ongoing monitoring of the same URLs against real crawler visits in server logs. `eyelevel layers` prints the list.
+Two layers are live today: **Page audit** (`eyelevel.audit`) and **Crawler & exposure monitor** (`eyelevel.monitor`, tracking real AI crawler visits, official IP verification, WAF blocks and AI referral clicks). The remaining layers have reserved places in `eyelevel layers`: feed and protocol comparison (OpenAI Product Feed, Google Merchant Center), identifier and attribute coverage, and controlled A/B choice simulation.

@@ -73,11 +73,13 @@ def render_markdown(report: dict) -> str:
         "| 分类 | 分数 | 权重 | 说明 |",
         "| --- | --- | --- | --- |",
     ]
-    for category in report.get("scores", {}).get("categories") or []:
+    categories = report.get("scores", {}).get("categories") or []
+    for category in categories:
         score = "不适用" if category.get("score") is None else str(category["score"])
         heuristic = "启发式" if category.get("heuristic") else "按抓取结果"
         lines.append(f"| {category['label']} | {score} | {category['weight']} | {heuristic} |")
-        lines.append("")
+    lines.append("")
+    for category in categories:
         lines.append(f"**{category['label']}的计分办法。** {category.get('rubric')}")
         lines.append("")
         for check in category.get("checks") or []:

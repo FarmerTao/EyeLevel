@@ -257,7 +257,10 @@ def test_seed_sample_and_logs_text_endpoint(monitor_client):
     ).json()
     assert summary["can_write"] is True
     assert "snippets" in summary
-    assert summary["totals"]["verified_hits"] > 10
+    assert summary["totals"]["verified_hits"] > 40
+    by_bot = {row["id"]: row for row in summary["by_bot"]}
+    assert by_bot["storebot-google"]["verified"] == by_bot["storebot-google"]["hits"]
+    assert by_bot["googlebot"]["verified"] == by_bot["googlebot"]["hits"]
     assert summary["totals"]["blocked_hits"] >= 3
     assert summary["totals"]["ai_referrals"] >= 10
     assert summary["totals"]["signed_agent_hits"] >= 2
@@ -296,3 +299,53 @@ def test_store_prunes_when_over_event_cap(tmp_path, monkeypatch):
     assert res["accepted"] == 520
     summary = store.summary(site, days=7)
     assert summary["all_time_events"] == 500
+
+
+def test_prefixes_support_aws_ip_prefix_and_reject_html():
+    from eyelevel.logs.analyze import _load_networks
+
+    nets, ok, err = _load_networks(
+        "https://example.test/amazon.json",
+        lambda _u: '{"prefixes":[{"ip_prefix":"3.82.67.224/32"},{"ipv6_prefix":"2600:1f18::/32"}]}',
+    )
+    assert ok is True
+    assert err is None
+    assert len(nets) == 2
+
+    nets2, ok2, err2 = _load_networks(
+        "https://example.test/html-page",
+        lambda _u: "<!doctype html><html><body>Docs</body></html>",
+    )
+    assert ok2 is False
+    assert nets2 == []
+    assert "HTML" in (err2 or "")
+
+
+def test_markdown_category_table_stays_contiguous():
+    from eyelevel.audit.report import render_markdown
+
+    md = render_markdown(
+        {
+            "input_url": "https://shop.example/p",
+            "audited_at": "2026-12-05T00:00:00Z",
+            "platform": {"name": "shopify"},
+            "page_count": 1,
+            "product_page_count": 1,
+            "probe_ua": False,
+            "scores": {
+                "overall": 90,
+                "formula": "test",
+                "categories": [
+                    {"label": "可访问性", "score": 100, "weight": 0.2, "heuristic": False, "rubric": "r1", "checks": []},
+                    {"label": "原始 HTML", "score": 90, "weight": 0.15, "heuristic": False, "rubric": "r2", "checks": []},
+                ],
+            },
+            "issues": [],
+            "vendors": [],
+        }
+    )
+    lines = md.splitlines()
+    idx = lines.index("| 分类 | 分数 | 权重 | 说明 |")
+    assert lines[idx + 1] == "| --- | --- | --- | --- |"
+    assert lines[idx + 2].startswith("| 可访问性 |")
+    assert lines[idx + 3].startswith("| 原始 HTML |")

@@ -458,6 +458,7 @@ class MonitorStore:
             "https://openai.com/searchbot.json": '{"prefixes":[{"ipv4Prefix":"192.0.2.0/24"}]}',
             "https://openai.com/chatgpt-user.json": '{"prefixes":[{"ipv4Prefix":"192.0.2.0/24"}]}',
             "https://openai.com/gptbot.json": '{"prefixes":[{"ipv4Prefix":"192.0.2.0/24"}]}',
+            "https://developers.google.com/static/crawling/ipranges/common-crawlers.json": '{"prefixes":[{"ipv4Prefix":"198.51.100.0/24"}]}',
             "https://developers.google.com/static/search/apis/ipranges/googlebot.json": '{"prefixes":[{"ipv4Prefix":"198.51.100.0/24"}]}',
             "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json": '{"prefixes":[{"ipv4Prefix":"198.51.100.0/24"}]}',
             "https://www.perplexity.ai/perplexitybot.json": '{"prefixes":[{"ipv4Prefix":"203.0.113.0/24"}]}',
