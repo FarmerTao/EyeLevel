@@ -14,7 +14,7 @@
     <title>EyeLevel</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=2026-12-06b" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-06c" />
   </head>
   <body>
     <a class="skip" href="#url" data-i18n="skip">Analyze a product URL</a>
@@ -23,7 +23,7 @@
         <a class="mark" href="./" id="brand-home"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span>EyeLevel</span></a>
         <div class="mode-switch" role="tablist" aria-label="Workspace" data-i18n-label="modeLabel">
           <button type="button" class="mode-btn" data-mode="audit" role="tab" aria-selected="true" data-i18n="modeAudit">Page Audit</button>
-          <button type="button" class="mode-btn" data-mode="monitor" role="tab" aria-selected="false" data-i18n="modeMonitor">Monitor</button>
+          <button type="button" class="mode-btn" data-mode="monitor" role="tab" aria-selected="false"><span data-i18n="modeMonitor">Monitor</span><span class="wip-tag" data-i18n="wipBadge">In Dev</span></button>
         </div>
       </div>
       <nav class="nav" aria-label="Sections" data-i18n-label="navLabel">
@@ -267,11 +267,11 @@
           <div class="wrap">
             <div class="mon-show-head">
               <div class="section-head compact">
-                <p class="eyebrow" data-i18n="monShowEyebrow">Live monitor</p>
+                <p class="eyebrow" data-i18n="monShowEyebrow">Live monitor · In development</p>
                 <h2 id="mon-show-title" data-i18n="monShowTitle">Track real AI crawler visits &amp; clicks</h2>
-                <p class="lead" data-i18n="monShowLead">Verify official IPs, catch WAF 403/429 blocks, and count clicks from ChatGPT, Perplexity &amp; Gemini.</p>
+                <p class="lead" data-i18n="monShowLead">In development (early preview): verify official IPs, catch WAF 403/429 blocks, and count clicks from ChatGPT, Perplexity &amp; Gemini.</p>
               </div>
-              <button type="button" class="button" id="open-monitor-cta" data-i18n="monShowCta">Open Crawler Monitor →</button>
+              <button type="button" class="button" id="open-monitor-cta" data-i18n="monShowCta">Preview Monitor (In Dev) →</button>
             </div>
             <div class="app-frame mon-preview-frame" aria-hidden="true">
               <div class="frame-bar">
@@ -412,13 +412,12 @@ low · info     2 · 1</pre>
         <span class="foot-brand"><svg class="logo-mark" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye" d="M2.5 12C5.7 7.9 8.8 6.3 12 6.3S18.3 7.9 21.5 12C18.3 16.1 15.2 17.7 12 17.7S5.7 16.1 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path class="ticks" d="M6.9 10.6V13.4M17.1 10.6V13.4" fill="none" stroke="#b8fb98" stroke-width="1.35" stroke-linecap="round" /><circle class="pupil" cx="12" cy="12" r="3.3" fill="#b8fb98" /></svg><span data-i18n="footLayer">EyeLevel · Page audit &amp; AI crawler monitor</span></span>
         <span class="foot-links">
           <a href="https://github.com/FarmerTao/EyeLevel" target="_blank" rel="noopener noreferrer" data-i18n="footSource">GitHub</a>
-          <a href="fonts/OFL.txt" data-i18n="footFonts">Geist Fonts (OFL)</a>
         </span>
       </div>
     </footer>
     <noscript><p class="noscript">EyeLevel needs JavaScript to run an audit.</p></noscript>
-    <script src="config.js?v=2026-12-06b"></script>
-    <script src="app.js?v=2026-12-06b"></script>
-    <script src="monitor.js?v=2026-12-06b"></script>
+    <script src="config.js?v=2026-12-06c"></script>
+    <script src="app.js?v=2026-12-06c"></script>
+    <script src="monitor.js?v=2026-12-06c"></script>
   </body>
 </html>

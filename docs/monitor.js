@@ -13,6 +13,8 @@
     en: {
       pageTitle: "Crawler & Exposure Monitor",
       pageSub: "Real AI crawler visits, official IP verification, WAF blocks & AI clicks.",
+      wipBadge: "In development",
+      wipNotice: "In development: Crawler Monitor is an early preview and still being improved. Page Audit is ready to use.",
       tabLive: "Live Monitor",
       tabLogs: "Log Check",
       offlineNotice: "Live monitoring needs the EyeLevel API (`eyelevel serve` or configured API).",
@@ -157,6 +159,8 @@
     zh: {
       pageTitle: "AI 爬虫与曝光监控",
       pageSub: "真实 AI 爬虫来访、官方 IP 核验、WAF 拦截告警与 AI 引流点击。",
+      wipBadge: "开发中",
+      wipNotice: "开发中：爬虫监控目前为早期预览版，功能仍在持续完善中；「页面诊断」功能已可正常使用。",
       tabLive: "实时看板",
       tabLogs: "日志分析",
       offlineNotice: "实时监控需要后端服务（运行 `eyelevel serve` 或配置 API）。",
@@ -1602,7 +1606,9 @@
 
     const header = el("div", "mon-header");
     const titleWrap = el("div", "mon-title-wrap");
-    titleWrap.append(el("h1", "mon-title", mt("pageTitle")), el("p", "mon-sub", mt("pageSub")));
+    const titleRow = el("div", "mon-title-row");
+    titleRow.append(el("h1", "mon-title", mt("pageTitle")), el("span", "wip-tag mon-wip-tag", mt("wipBadge")));
+    titleWrap.append(titleRow, el("p", "mon-sub", mt("pageSub")));
 
     const subTabs = el("div", "tabs");
     subTabs.setAttribute("role", "tablist");
@@ -1624,6 +1630,7 @@
     });
     header.append(titleWrap, subTabs);
     nodes.push(header);
+    nodes.push(el("div", "mon-notice warn", mt("wipNotice")));
 
     if (H.demoMode()) {
       nodes.push(el("div", "mon-notice err", mt("offlineNotice")));

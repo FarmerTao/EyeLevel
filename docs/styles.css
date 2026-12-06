@@ -852,6 +852,9 @@ a.pill, a.button { text-decoration: none; }
 .bar-left { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
 .mode-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--p-line-strong); border-radius: 999px; background: var(--p-sunken); }
 .mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 36px;
   padding: 6px 14px;
   border: 0;
@@ -865,6 +868,26 @@ a.pill, a.button { text-decoration: none; }
 }
 .mode-btn:hover { color: var(--p-ink); }
 .mode-btn[aria-selected="true"] { background: var(--p-accent); color: var(--p-accent-ink); }
+.wip-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1px solid var(--p-warn-line);
+  border-radius: 999px;
+  background: var(--p-warn-bg);
+  color: var(--p-warn);
+  font: 600 10px/1.1 var(--font-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+:lang(zh) .wip-tag { font-family: var(--font-text); font-size: 10.5px; letter-spacing: 0; text-transform: none; }
+.mode-btn[aria-selected="true"] .wip-tag {
+  border-color: rgba(10, 13, 10, 0.28);
+  background: rgba(10, 13, 10, 0.14);
+  color: var(--p-accent-ink);
+}
+.mon-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mon-wip-tag { padding: 3px 8px; font-size: 11px; }
 body.mode-monitor .hero,
 body.mode-monitor .results,
 body.mode-monitor .landing,
@@ -1160,6 +1183,7 @@ body.mode-monitor #monitor-view { display: block !important; }
 .mon-code { margin: 0; padding: 14px 16px; max-height: 360px; overflow: auto; background: var(--p-deep); border: 1px solid var(--p-line); border-radius: var(--radius); color: var(--p-ink); font: 12px/1.65 var(--font-mono); white-space: pre; max-width: 100%; }
 .mon-notice { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--p-line-strong); border-radius: var(--radius); background: var(--p-sunken); color: var(--p-muted); font-size: 13px; line-height: 1.5; }
 .mon-notice.ok { border-color: var(--p-good-line); background: var(--p-good-bg); color: var(--p-good); }
+.mon-notice.warn { border-color: var(--p-warn-line); background: var(--p-warn-bg); color: var(--p-warn); }
 .mon-notice.err { border-color: var(--p-fail-line); background: var(--p-fail-bg); color: var(--p-fail); }
 .mon-file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .mon-file-input { color: var(--p-muted); font-size: 13px; max-width: 100%; }

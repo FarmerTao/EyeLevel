@@ -274,4 +274,8 @@ Report text is written in Chinese in the source and translated through `src/eyel
 
 ## Roadmap
 
-Two layers are live today: **Page audit** (`eyelevel.audit`) and **Crawler & exposure monitor** (`eyelevel.monitor`, tracking real AI crawler visits, official IP verification, WAF blocks and AI referral clicks). The remaining layers have reserved places in `eyelevel layers`: feed and protocol comparison (OpenAI Product Feed, Google Merchant Center), identifier and attribute coverage, and controlled A/B choice simulation.
+**Page audit** (`eyelevel.audit`) is live today. **Crawler & exposure monitor** (`eyelevel.monitor`, tracking real AI crawler visits, official IP verification, WAF blocks and AI referral clicks) is currently **in active development** (early preview). The remaining layers have reserved places in `eyelevel layers`: feed and protocol comparison (OpenAI Product Feed, Google Merchant Center), identifier and attribute coverage, and controlled A/B choice simulation.
+
+## Third-party notices
+
+- **Geist Fonts** (`docs/fonts/Geist-Variable.woff2`, `docs/fonts/GeistMono-Variable.woff2`): licensed under the SIL Open Font License 1.1. See [`docs/fonts/OFL.txt`](docs/fonts/OFL.txt).
